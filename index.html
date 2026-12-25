@@ -215,11 +215,6 @@ details.section>summary .subline{display:block;margin:4px 0 0 21px;color:#565e5a
 .help-content h3:first-child{margin-top:0}
 .help-content p{font-size:15px}
 footer{margin-top:14px;padding-top:10px}
-#moreButton{display:none}
-.file-tools,.file-other{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-.file-tools{position:relative}
-.file-other{display:contents}
-#example{order:1}#open{order:2}#save{order:3}#print{order:4}
 #backTop{font-size:14px}
 #msg{overflow-wrap:anywhere}
 #msg.loaded{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:12;padding:9px 18px;background:var(--ink);color:#fff;border-radius:20px;box-shadow:0 3px 14px #102f3033;pointer-events:none}
@@ -229,13 +224,6 @@ footer{margin-top:14px;padding-top:10px}
  header{gap:12px}
  .brand{font-size:22px}.brand svg{width:37px;height:35px}
  .intro{margin:15px 0 11px;gap:7px}.intro nav{margin:0;gap:16px}
- .file-tools{gap:7px}
- #moreButton{display:inline-flex;justify-content:center;align-items:center;order:4;min-height:40px;padding:6px 12px;font-size:20px}
- .file-other{display:none}
- .file-tools[data-open] .file-other{position:absolute;display:grid;right:0;top:calc(100% + 6px);z-index:15;min-width:186px;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px #102f3026;padding:6px;gap:2px}
- .file-other button{text-align:left;border:none;background:none;min-height:44px}
- .file-other button:hover,.file-other button:focus-visible{background:#e5eee7}
- #open{order:0}
  #backTop{width:40px;height:40px;min-height:40px;padding:0;justify-content:center;right:10px;bottom:calc(10px + env(safe-area-inset-bottom))}
  #backTop .top-label{display:none}
  details.section{margin:11px 0}
@@ -295,9 +283,6 @@ footer{margin-top:14px;padding-top:10px}
 }
 @media print{#estimateHeading{font-size:22pt}#estimateHeading.very-long{font-size:17pt}}
 /* PDF styles */
-#exportPDF{order:4;color:var(--ink);border-color:#85a39b;background:#f1f7f3}
-#exportPDF:hover{background:#e5eee7}
-#print{order:5}
 #report{width:min(94vw,540px);padding:22px;overscroll-behavior:contain}
 #reportHeading{font-size:29px}
 #closeReport{font-size:22px;padding:4px 11px}
@@ -320,14 +305,9 @@ footer{margin-top:14px;padding-top:10px}
 #reportError:empty{display:none}
 @media(max-width:740px){
  #report{padding:16px}
- #exportPDF{order:3}
- #fileTools{gap:6px}
- #fileTools>button{padding:10px 9px}
- #fileTools>#moreButton{padding:5px 8px;font-size:18px}
  #report .report-bottom button{width:100%}
  #report .report-bottom small{max-width:100%}
 }
-@media(max-width:385px){#fileTools>button{padding:10px 7px;font-size:13px}}
 
 /* End PDF styles */
 #shareEstimate{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;color:var(--ink);border-color:#85a39b;background:#f1f7f3}
@@ -373,28 +353,6 @@ footer{margin-top:14px;padding-top:10px}
   #teamDemo #demoPane{padding:12px 0}
  }
 }
-@media screen and (min-width:1161px){
- header:has(#teamPreview) #fileTools{gap:6px}
- header:has(#teamPreview) #fileTools button{padding-inline:9px}
-}
-@media screen and (min-width:1161px) and (max-width:1220px){
- #teamPreview span{display:none}
-}
-@media screen and (max-width:1160px){
- header:has(#teamPreview){grid-template-columns:minmax(0,1fr) auto auto}
- #teamPreview{grid-row:1;grid-column:2}
- header:has(#teamPreview) #shareEstimate{grid-column:3}
-}
-@media screen and (max-width:740px){
- #teamPreview{width:40px;min-height:40px;padding:8px}
- #teamPreview span{display:none}
-}
-@media screen and (max-width:389px){
- header:has(#teamPreview){column-gap:5px}
- header:has(#teamPreview) .brand{font-size:clamp(17px,5.45vw,20px);gap:4px}
- header:has(#teamPreview) .brand svg{width:31px}
-}
-#fileTools{margin-left:auto}
 #spreadsheetInfo{padding:16px;border:1px solid var(--line);border-radius:13px;background:#fff}
 #spreadsheetInfo h3{color:var(--ink);font-size:17px}
 #spreadsheetInfo ul{padding-left:19px;margin:9px 0 0;font-size:15px}
@@ -413,17 +371,12 @@ footer{margin-top:14px;padding-top:10px}
 #report.sharing #reportSummary{display:none}
 #report #reportChoices{margin-top:0}
 #report #reportChoices legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media screen and (max-width:1160px){
- header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
- #fileTools{grid-column:1/-1;grid-row:2;margin-left:0;justify-self:start}
- #shareEstimate{grid-row:1;grid-column:2}
-}
 @media(max-width:740px){
  #shareEstimate{width:40px;min-height:40px;padding:8px}
  #shareEstimate span{display:none}
  #report.sharing .report-bottom button{padding:10px 6px;font-size:13px}
 }
-@media(max-width:365px){#fileTools{gap:4px}#fileTools>button{padding-inline:6px}#reportHeading{font-size:24px}.brand{font-size:20px;gap:6px}}
+@media(max-width:365px){#reportHeading{font-size:24px}.brand{font-size:20px;gap:6px}}
 
 /* The four working sections share a frame. Only their contents are inset. */
 .chapter>summary>svg{display:none}
@@ -824,10 +777,100 @@ body:has(#quickBox[open]){overflow:hidden}
  #variants .rank{line-height:1.25}
  #variants .mark{padding-top:3px}
 }
+/* One set of file controls moves between the header, sidebar and actions dialog. */
+@media screen{
+ #top{display:flex;flex-wrap:nowrap;gap:12px;align-items:center}
+ #top .brand{flex-wrap:nowrap;white-space:nowrap;letter-spacing:-.025em}
+ #top .brand svg{flex:none}
+ #fileTools{display:flex;align-items:center;gap:8px;margin-left:auto}
+ #fileTools button{display:inline-flex;align-items:center;justify-content:center;width:auto;height:42px;padding:0 12px;gap:7px;white-space:nowrap;color:var(--ink);border:1px solid var(--line);background:var(--white)}
+ #fileTools button:hover{border-color:var(--ink);background:var(--tint,#eef5f1)}
+ #fileTools :is(#shareEstimate,#teamToggle[aria-expanded=true]){background:var(--ink);border-color:var(--ink);color:white}
+ #fileTools :is(#shareEstimate,#teamToggle[aria-expanded=true]):hover{filter:brightness(1.13)}
+ #fileTools #moreButton{width:42px;padding:0}
+ #fileTools svg,#fileOther svg,#railFiles svg{width:20px;height:20px;flex-shrink:0}
+ #fileTools #moreButton svg{width:23px}
+ #rail #railFiles{padding:0 0 7px;margin:0 0 7px;border-bottom:1px solid var(--line)}
+ #rail #railFiles button{font-weight:600;gap:8px;font-size:13px;padding:9px 8px;line-height:1.28}
+ #rail #railFiles button span{min-width:0}
+ #rail #railFiles small{display:block;font-weight:400;font-size:12px;color:var(--grey)}
+ #rail #railFiles #new{background:var(--tint,#e6efe8)}
+ #rail #railFiles #new:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+ #rail #railFiles #save:disabled{opacity:.55}
+ #fileOther{width:288px;max-width:96vw;max-height:calc(100dvh - var(--file-top) - 10px);position:fixed;inset:auto;top:var(--file-top);right:var(--file-right);margin:0;padding:7px;background:var(--white);border-radius:16px;border:1px solid var(--line);color:var(--ink);box-shadow:0 12px 44px #122e2930;overscroll-behavior:contain}
+ #fileOther::backdrop{background:#10211e17}
+ body:has(#fileOther[open]){overflow:hidden}
+ #fileOther button{display:flex;align-items:center;gap:13px;text-align:left;width:100%;padding:11px 13px;border:0;background:transparent;color:var(--ink);font-weight:500;min-height:44px}
+ #fileOther button:hover:not(:disabled),#fileOther button:focus-visible{background:var(--tint,#eaf3ed)}
+ #fileOther button:focus-visible{outline-offset:-2px}
+ #fileOther small{font-size:inherit}
+ #fileOther .sheetHeading{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 5px 13px}
+ #fileOther h2{font:600 15px/1.35 'Segoe UI',sans-serif;letter-spacing:normal}
+ #fileOther #closeActions{padding:0;justify-content:center;width:34px;min-height:34px}
+ #fileOther .fileGroup:not(:empty){border-bottom:1px solid var(--line);margin:0 6px 5px;padding-bottom:5px}
+ #fileOther .fileGroup button{padding-inline:7px}
+ #saveState{display:flex;align-items:center;gap:7px;margin-top:6px;color:#49675b;font-size:13px;line-height:1.35}
+ #saveState:empty{display:none}
+ #saveState::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#35805c}
+ #saveState[data-state=busy]{color:#856021}
+ #saveState[data-state=busy]::before{background:#c08522}
+ #saveState[data-state=error]{color:#a53627}
+ #saveState[data-state=error]::before{background:currentColor}
+ #saveState[data-state=info]{color:var(--grey)}
+ #saveState[data-state=info]::before{background:currentColor}
+ body.teamLoading #rail{visibility:hidden}
+}
+@media screen and (min-width:1200px) and (max-height:810px){
+ #rail{top:12px;max-height:calc(100dvh - 24px)}
+ #rail #railRoutes button,#rail #railFiles button{min-height:38px;padding-block:6px}
+ #rail #foldRail{min-height:36px;padding-block:5px}
+ #rail button.main{margin-top:5px}
+}
+@media screen and (min-width:741px) and (max-width:970px){
+ #fileTools :is(#teamPreview,#teamToggle) span{display:none}
+ #top .brand{font-size:22px;gap:6px}
+ #fileTools{gap:6px}
+ #fileTools button{padding-inline:9px}
+}
+@media screen and (max-width:800px){
+ #fileTools #shareEstimate span{display:none}
+}
+@media screen and (max-width:740px){
+ #top{padding:12px 0;gap:5px}
+ #top .brand{font-size:clamp(16px,calc(8vw - 12px),23px);gap:5px}
+ #top .brand svg{width:clamp(27px,8.5vw,36px);height:auto}
+ #fileTools{gap:5px}
+ #fileTools button,#fileTools #moreButton{width:40px;height:40px;min-height:40px;padding:0}
+ #fileTools #exportPDF,#fileTools button span{display:none}
+ #fileOther{inset:auto 0 0;margin:0 auto;width:100%;max-width:560px;max-height:92dvh;border:0;border-radius:23px 23px 0 0;padding:8px 14px calc(13px + env(safe-area-inset-bottom))}
+ #fileOther::backdrop{background:#10211e85}
+ #fileOther::before{content:"";display:block;width:40px;height:4px;margin:0 auto 6px;background:var(--line);border-radius:6px}
+ #fileOther .sheetHeading{padding:4px 5px 10px 12px}
+ #fileOther h2{font:normal 25px/1.15 Georgia,serif;letter-spacing:-.02em}
+ #fileOther #closeActions{background:#f5f4ef;border-radius:50%;width:40px;min-height:40px}
+ #fileOther button{min-height:51px;font-size:16px;gap:15px}
+ #fileOther svg{width:22px;height:22px}
+ #fileOther #new{background:var(--tint,#e6efe8);font-weight:600}
+ #fileOther #new,#fileOther .fileGroup button{padding-inline:12px}
+ #fileOther .fileGroup:not(:empty){margin-inline:0}
+ #fileOther .fileGroup{padding-bottom:6px}
+}
+@media screen and (max-width:740px) and (prefers-reduced-motion:no-preference){
+ #fileOther[open]{animation:showFileActions .18s ease-out}
+ @keyframes showFileActions{from{transform:translateY(60px);opacity:.2}to{transform:none;opacity:1}}
+}
+@media screen and (max-width:360px){
+ #fileTools{gap:3px}
+ #top .brand{font-size:clamp(14px,calc(7vw - 7.5px),17px);gap:3px}
+ #top .brand svg{width:26px}
+ #fileTools button,#fileTools #moreButton{width:37px}
+}
+@media print{#fileOther,#fileTools,#saveState{display:none!important}}
+
 </style></head>
-<body><main><header id="top" tabindex="-1"><div class="brand"><svg viewBox="0 0 56 48" aria-hidden="true" fill="none" stroke-width="3.6"><circle cx="19" cy="28" r="15" stroke="#1d4841"/><circle cx="37" cy="28" r="15" stroke="#b57a38"/><path d="M22 13.3A15 15 0 0 1 32 20.5" stroke="#1d4841"/><path d="M28 0L29.8 5.2 35 7 29.8 8.8 28 14 26.2 8.8 21 7 26.2 5.2Z" fill="#b57a38"/></svg>Свадьба в цифрах</div><div class="file-tools" id="fileTools"><button id="new">Новая смета</button><button id="save" class="main" title="Сохранить смету для продолжения работы (JSON)">Сохранить</button><button id="exportPDF" title="Скачать смету в PDF или Excel" aria-label="Скачать смету в PDF или Excel" aria-haspopup="dialog" aria-controls="report">Скачать</button><button id="moreButton" aria-label="Ещё действия" aria-expanded="false" aria-controls="fileOther">•••</button><div class="file-other" id="fileOther"><button id="open">Открыть</button><button id="example">Пример</button><button id="print">Печать</button></div></div><button id="shareEstimate" aria-label="Поделиться сметой" title="Поделиться сметой" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5 15.4 6.5M8.6 13.5l6.8 4"/></svg><span>Поделиться</span></button><input hidden type="file" id="file" accept=".json,application/json"></header>
+<body><main><header id="top" tabindex="-1"><div class="brand"><svg viewBox="0 0 56 48" aria-hidden="true" fill="none" stroke-width="3.6"><circle cx="19" cy="28" r="15" stroke="#1d4841"/><circle cx="37" cy="28" r="15" stroke="#b57a38"/><path d="M22 13.3A15 15 0 0 1 32 20.5" stroke="#1d4841"/><path d="M28 0L29.8 5.2 35 7 29.8 8.8 28 14 26.2 8.8 21 7 26.2 5.2Z" fill="#b57a38"/></svg>Свадьба в цифрах</div><div class="file-tools screen" id="fileTools"><button type="button" id="exportPDF" aria-label="Скачать PDF / Excel" title="Скачать PDF / Excel" aria-haspopup="dialog" aria-controls="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Скачать PDF / Excel</span></button><button id="shareEstimate" aria-label="Поделиться сметой" title="Поделиться сметой" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5 15.4 6.5M8.6 13.5l6.8 4"/></svg><span>Поделиться</span></button><button type="button" id="moreButton" aria-label="Действия со сметой" title="Действия со сметой" aria-haspopup="dialog" aria-expanded="false" aria-controls="fileOther"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.65" fill="currentColor" stroke="none"/></svg></button></div><input hidden type="file" id="file" accept=".json,application/json"></header>
 <noscript>Для расчёта включите JavaScript в браузере.</noscript>
-<div class="intro spread"><div><div id="badge" class="kicker"></div><h1 id="estimateHeading">Бюджет свадьбы</h1></div><nav><a id="navCompare" href="#sc">Варианты</a><a href="#halls">Банкет</a><a href="#costs">Расходы</a><a href="#plan">Платежи</a><button class="main fastAdd">+ Добавить расход</button><button id="viewButton" aria-haspopup="dialog" aria-label="Настроить вид" title="Настроить вид"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>Настроить вид</span></button></nav></div>
+<div class="intro spread"><div><div id="badge" class="kicker"></div><h1 id="estimateHeading">Бюджет свадьбы</h1><div id="saveState" class="screen" role="status" aria-atomic="true"></div></div><nav><a id="navCompare" href="#sc">Варианты</a><a href="#halls">Банкет</a><a href="#costs">Расходы</a><a href="#plan">Платежи</a><button class="main fastAdd">+ Добавить расход</button><button id="viewButton" aria-haspopup="dialog" aria-label="Настроить вид" title="Настроить вид"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>Настроить вид</span></button></nav></div>
 <details class="section screen" id="parameters"><summary><h2>Параметры свадьбы<small id="paramText"></small></h2></summary><div class="surface setup" id="setup"></div><div class="pBar screen"><button data-plus="guests">Список гостей</button><button data-plus="versions">План и изменения</button><button data-plus="memo">Личные заметки</button><button class="downloadEstimate" aria-haspopup="dialog" aria-controls="report" title="PDF или Excel" disabled>Скачать смету</button><small id="guestNote"></small><small id="baselineNote"></small></div></details><div role="status" id="msg"></div>
 <div id="error" role="alert"></div><div id="starter" class="screen" hidden><div><h3>Начнём планирование свадьбы</h3><p>Проверьте параметры свадьбы и добавьте цены площадки или подрядчиков.</p></div><div class="row"><button data-go="parameters">Бюджет и гости</button><button id="startHall" class="main">Заполнить банкетный зал</button></div></div><div id="dash" aria-live="polite"></div>
 <details id="sc" class="section chapter screen"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="13" rx="1.5"/><rect x="14" y="7" width="7" height="13" rx="1.5"/><path d="M5.5 8h2m9 3h2"/></svg><h2>Сравнение вариантов<small id="compareMeta"></small></h2></summary><div class="hintline"><span id="comparisonHint">Выберите зал и число гостей для сметы. В суммы включён резерв.</span> <button type="button" class="how" data-tip="guests" aria-label="Как считать гостей" aria-haspopup="dialog"></button></div><div class="room-picker" role="group" aria-label="Залы для сравнения"><div class="spread"><b>Залы для сравнения</b><button class="all-rooms" data-show-all aria-controls="venues variants">Показать все</button></div><div class="room-choices"></div></div><div id="variants" class="multi screen"></div><p id="switchTip" class="hint"></p></details>
@@ -847,15 +890,18 @@ body:has(#quickBox[open]){overflow:hidden}
 <div class="help-content"><h3>С чего начать</h3><p>В примере все цены вымышлены. Нажмите «Новая смета». Заполните начальные параметры или пропустите этот шаг. Название, например «Свадьба Ивановых», можно изменить в разделе «Параметры свадьбы». Оно появится в заголовке, в печатной версии и в имени файла JSON. Для разных пар сохраняйте сметы в отдельные файлы. Задайте лимит, резерв и дату свадьбы. Укажите два варианта числа взрослых. Если состав один, повторите число. Включите молодожёнов, если для них оплачивается меню. Разное число детей можно задать в списке гостей.</p><h3>Как сравнить предложения</h3><p>В «Банкет и аренда» нажмите «Услуги, бонусы и платежи». Сервис можно начислять на меню вместе с арендой или на отдельные услуги. Для особых условий минимального заказа выберите «Меню и выбранные услуги». Свяжите бонус с расходом, чтобы он уменьшил стоимость. Кнопка «Копировать зал» позволяет сравнить другую дату.</p><h3>Как учитывать гостей, оплаты и подрядчиков</h3><p>В параметрах откройте «Список гостей». После сохранения подтвердившие попадут в первый вариант, а те, кто думает, добавятся во второй. Число гарантированных порций указывается в условиях зала. В строке расхода откройте «Варианты и платежи», чтобы добавить кандидатов, график взносов или гонорар. Оплаченные взносы уже входят в поле «Внесено». Не вводите их повторно.</p><h3>Как согласовать изменения</h3><p>Сохраните исходные суммы в «План и изменения» до правок. В «Календаре доплат» нажмите «Напоминания», чтобы скачать даты для календаря телефона. JSON содержит контакты, гостей и варианты. Для пересылки итогов выберите PDF. Личные заметки и справочники остаются на устройстве.</p>
 <h3>Как сравнить площадки</h3><p>Заполните «Банкет и аренда». Добавьте до четырёх залов и отметьте те, которые хотите сравнить. Нажмите «Сравнить залы» под карточками, чтобы перейти к итогам. В разделе «Сравнение вариантов» выберите карточку для сметы и календаря. Скрытые залы остаются в файле. Бонусы зала действуют только для выбранного варианта.</p>
 <h3>Расходы и платежи</h3><p>Откройте «Расходы» и найдите статью по названию или имени подрядчика. Нажмите на строку, чтобы изменить цену, срок и аванс. Кнопка «Готово» свернёт поля. Изменения в общей смете нужно применить.</p><p>Кнопка «Внести оплату» в календаре и карточке расхода записывает уже совершённый платёж. Укажите сумму или оставьте весь остаток. Если в графике несколько взносов, выберите нужную дату в календаре. Частичная оплата уменьшает только этот взнос.</p><h3>Категории расходов</h3><p>В «Остальных расходах» добавьте свою категорию или откройте «Управлять категориями», чтобы изменить название или удалить категорию вместе с её расходами. В совместной смете изменения видны участникам после применения.</p>
-<h3>Настроить вид</h3><p>Кнопка с ползунками рядом с навигацией меняет порядок и цвета разделов только в вашем браузере. При открытии сметы все разделы свёрнуты. Нажмите на заголовок, чтобы раскрыть раздел. Чтобы вернуть исходный вид, нажмите «Сбросить» и «Сохранить вид».</p><h3>Шаблоны</h3><p>На вкладке «Шаблоны» можно сохранить оформление вместе с названиями категорий, статей и способом расчёта. Выбранный основной шаблон действует для новых смет в этом браузере. В уже открытой смете можно перенести только вид. Для резервной копии данных используйте JSON.</p>
+<h3>Настроить вид</h3><p>В меню «•••» выберите «Настроить вид», чтобы изменить порядок и цвета разделов. Настройки действуют только в вашем браузере. При открытии сметы все разделы свёрнуты. Нажмите на заголовок, чтобы раскрыть раздел. Чтобы вернуть исходный вид, нажмите «Сбросить» и «Сохранить вид».</p><h3>Шаблоны</h3><p>На вкладке «Шаблоны» можно сохранить оформление вместе с названиями категорий, статей и способом расчёта. Выбранный основной шаблон действует для новых смет в этом браузере. В уже открытой смете можно перенести только вид. Для резервной копии данных используйте JSON.</p>
 <h3>Как считаются платежи</h3><p>Резерв начисляется на полную стоимость до вычета авансов. Расчёты округляются до копеек. Каждый срок относится к остатку по одной строке. Промежуточные платежи добавляйте в деталях статьи. Для напоминаний выгрузите сроки в календарь телефона.</p>
-<h3>Как скачать смету</h3><p>Нажмите «Скачать» вверху страницы. Для печати и просмотра выберите PDF. В Excel попадут суммы, доплаты, сравнение залов и сроки. Таблица отражает расчёт на момент выгрузки. Для продолжения работы в калькуляторе используйте JSON.</p><h3>Как продолжить позже</h3><p>Последний личный черновик сохраняется в этом браузере и открывается при следующем запуске. Для нескольких свадеб и резервной копии нажмите «Сохранить» и скачайте JSON с фотографиями. Для возврата нажмите «Открыть» и выберите этот файл. На телефоне «Открыть», «Пример» и «Печать» находятся в меню «•••».</p>
+<h3>Как скачать смету</h3><p>Выберите «Скачать PDF / Excel» вверху страницы или в меню «•••» на телефоне. Для печати и просмотра выберите PDF. В Excel попадут суммы, доплаты, сравнение залов и сроки. Таблица отражает расчёт на момент выгрузки. Для продолжения работы в калькуляторе используйте JSON.</p><h3>Как продолжить позже</h3><p>Последний личный черновик сохраняется в этом браузере и открывается при следующем запуске. Чтобы сохранить несколько смет с фотографиями, выберите «Сохранить копию (JSON)». Чтобы вернуться к смете, нажмите «Загрузить смету» и выберите этот файл. Обе команды находятся в меню слева, на узком экране — в «•••».</p>
 <h3>Как отправить смету</h3><p>Нажмите «Поделиться» вверху страницы. На телефоне это значок с тремя соединёнными точками. Выберите PDF, Excel или текст. Если устройство поддерживает отправку, выберите мессенджер и получателя в системном меню. Также можно скопировать текст или скачать файл и прикрепить его в чате. Проверьте примечания и фотографии перед отправкой подробной сметы.</p>
 <h3>Фотографии и печать</h3><p>Добавьте до пяти фото на каждый зал и одно на каждую статью расходов. Нажмите на миниатюру, чтобы увеличить, заменить или удалить фото. Если в мессенджере не открывается галерея, попробуйте Chrome на Android или Safari на iPhone. В другом браузере может понадобиться новое приглашение. Поддержка HEIC зависит от браузера. Подробный PDF включает фото выбранного зала и статей расходов. Для печати без фото нажмите «Печать».</p></div></details>
 </div></aside>
 <footer>Последний черновик сохраняется в этом браузере. Для резервной копии скачайте JSON.</footer>
 </main>
-<div id="rail" class="screen" role="navigation" aria-label="Разделы сметы"><button aria-controls="railRoutes" aria-expanded="true" id="foldRail" title="Свернуть меню"><span>Разделы</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Меню"><path d="M14 6l-6 6 6 6M20 6l-6 6 6 6"/></svg></button><div id="railRoutes"></div><button class="main fastAdd" title="Добавить расход" aria-label="Добавить расход">+<span> Добавить расход</span></button></div>
+<dialog id="fileOther" class="screen" aria-labelledby="fileTitle"><div class="sheetHeading"><h2 id="fileTitle">Действия со сметой</h2><button type="button" id="closeActions" aria-label="Закрыть меню" title="Закрыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="fileGroup" id="menuFiles"><button type="button" id="new" aria-label="Новая смета" title="Новая смета"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v10M7 12h10M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"/></svg><span>Новая смета</span></button><button type="button" id="open" aria-label="Загрузить смету" title="Загрузить смету"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2M3 19l3-8h16l-3 9H4a1 1 0 0 1-1-1"/></svg><span>Загрузить смету</span></button><button type="button" id="save" aria-label="Сохранить копию (JSON)" title="Сохранить копию (JSON)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><span>Сохранить копию <small>(JSON)</small></span></button></div><div id="menuExport" class="fileGroup"></div>
+<button type="button" id="print" aria-label="Печать" title="Печать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17 11h1"/></svg><span>Печать</span></button><button type="button" id="example" aria-label="Учебный пример" title="Учебный пример"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>Учебный пример</span></button><button type="button" id="menuView" aria-label="Настроить вид" title="Настроить вид" data-go="view" aria-haspopup="dialog" aria-controls="viewDialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>Настроить вид</span></button></dialog>
+<div id="rail" class="screen" role="navigation" aria-label="Разделы сметы"><button aria-controls="railFiles railRoutes" aria-expanded="true" id="foldRail" title="Свернуть меню"><span>Разделы</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Меню"><path d="M14 6l-6 6 6 6M20 6l-6 6 6 6"/></svg></button><div id="railFiles"></div><div id="railRoutes"></div><button class="main fastAdd" title="Добавить расход" aria-label="Добавить расход">+<span> Добавить расход</span></button></div>
 <div id="dock" role="navigation" class="screen" aria-label="Меню сметы"></div>
 <dialog id="quickBox" class="screen" aria-labelledby="quickTitle"><form id="quickForm" autocomplete="off">
 <div class="spread"><h2 id="quickTitle"></h2><button id="quickClose" type="button" aria-label="Закрыть">×</button></div>
@@ -1348,7 +1394,7 @@ async function validatePhotos(s){
 }
 
 if(!el('teamBar')){
- el('shareEstimate').insertAdjacentHTML('beforebegin','<button id="teamPreview" type="button" class="screen" aria-controls="teamDemo" aria-haspopup="dialog" aria-label="Совместная работа" title="Совместная работа"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1"/></svg><span>Вместе</span></button>')
+ el('fileTools').insertAdjacentHTML('afterbegin','<button id="teamPreview" type="button" class="screen" aria-controls="teamDemo" aria-haspopup="dialog" aria-label="Совместная работа" title="Совместная работа"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1"/></svg><span>Совместная работа</span></button>')
  const demo=el('teamDemo'),pane=el('demoPane');
  const btn=(action,text,cls='')=>'<button type="button" class="'+cls+'" data-demo="'+action+'">'+text+'</button>';
  const row=(a,b)=>'<div class="demoRow"><b>'+a+'</b>'+b+'</div>';
@@ -1446,15 +1492,42 @@ function showHint(key){
  el('hintTitle').textContent=title;el('hintBody').textContent=body;
  el('hintDialog').showModal()
 }
-function setMenu(open){
- el('fileTools').toggleAttribute('data-open',open);
- el('moreButton').setAttribute('aria-expanded',String(open))
+const actionSheet=el('fileOther'),wideFiles=matchMedia('(min-width:1200px)');
+function arrangeActions(){
+ const files=el(wideFiles.matches?'railFiles':'menuFiles');
+ files.append(el('new'),el('open'),el('save'));
+ if(phone.matches)el('menuExport').append(el('exportPDF'));
+ else el('shareEstimate').before(el('exportPDF'));
 }
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&el('fileTools').hasAttribute('data-open')){setMenu(false);el('moreButton').focus()}
-});
-document.addEventListener('focusin',e=>{if(!el('fileTools').contains(e.target))setMenu(false)});
-document.addEventListener('click',e=>{if(!e.target.closest('#moreButton'))setMenu(false)});
+function setMenu(open){
+ if(open&&!actionSheet.open){
+  const pos=el('moreButton').getBoundingClientRect();
+  actionSheet.style.setProperty('--file-right',Math.max(8,document.documentElement.clientWidth-pos.right)+'px');
+  actionSheet.style.setProperty('--file-top',Math.max(8,Math.min(pos.bottom+8,innerHeight-335))+'px');
+  actionSheet.showModal();
+  actionSheet.scrollTop=0
+ }else if(!open&&actionSheet.open)actionSheet.close();
+ el('moreButton').setAttribute('aria-expanded',String(actionSheet.open))
+}
+actionSheet.addEventListener('close',()=>el('moreButton').setAttribute('aria-expanded',String(actionSheet.open)));
+actionSheet.addEventListener('click',e=>{
+ if(e.target.closest('button:not(:disabled)'))setMenu(false);
+ else if(e.target===actionSheet){
+  const r=actionSheet.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)setMenu(false)
+ }
+},true);
+function saveState(state,message){
+ const status=el('saveState');
+ status.dataset.state=state;
+ if(status.textContent!==message)status.textContent=message
+}
+function personalState(state,message){
+ if(!document.body.matches('.teamLive,.teamLoading,.teamGate'))saveState(state,message)
+}
+function updateActionLayout(){setMenu(false);arrangeActions()}
+wideFiles.addEventListener('change',updateActionLayout);
+
 el('hintClose').onclick=()=>el('hintDialog').close();
 el('hintDialog').addEventListener('click',e=>{
  if(e.target!==el('hintDialog'))return;
@@ -1479,7 +1552,7 @@ function updateRoomExtras(v,i){
 }
 const phone=matchMedia('(max-width:740px)');
 let showLegend=false,showStats=false;
-phone.addEventListener('change',()=>setMenu(false));
+phone.addEventListener('change',updateActionLayout);arrangeActions();
 function dashboardState(){
  const breakdown=el('breakdown'),stats=el('stats');
  if(breakdown)showLegend=breakdown.open;
@@ -1818,13 +1891,18 @@ const personal=(()=>{
  let seq=0,unsafe=false;
  function write(clear=false){
   const token=++seq;unsafe=true;
+  personalState('busy','Сохраняем изменения…');
   const owner=data;
   store.write(clear?null:owner).then(()=>{
    if(token!==seq)return;
    unsafe=false;
-   if(owner===data&&!clear&&el('msg').textContent.startsWith('Не удалось сохранить черновик'))setMessage('')
+   if(owner===data)personalState('ok',clear?'':'Сохранено на устройстве');
+   if(owner===data&&!clear&&el('msg').textContent.startsWith('Сохраните копию (JSON) до закрытия'))setMessage('')
   }).catch(()=>{
-   if(token===seq&&owner===data)setMessage('Не удалось сохранить черновик в браузере. Скачайте JSON до закрытия страницы.')
+   if(token===seq&&owner===data){
+    personalState('error',clear?'Не удалось удалить черновик':'Не удалось сохранить черновик');
+    setMessage(clear?'При следующем открытии может восстановиться предыдущая смета.':'Сохраните копию (JSON) до закрытия страницы.')
+   }
   })
  }
  async function load(resumeShared){
@@ -1834,8 +1912,8 @@ const personal=(()=>{
    if(data!==start||seq||!saved)return;
    if(saved.sharedId){resumeShared?.(saved.sharedId);return}
    if(!canResume(saved))return;
-   init(saved);dirty=true;setMessage('Восстановлен личный черновик из этого браузера.',true)
-  }catch{if(start===data)setMessage('В этом браузере недоступно автосохранение. Скачайте JSON перед закрытием.')}
+   init(saved);dirty=true;personalState('ok','Сохранено на устройстве');setMessage('Восстановлен личный черновик из этого браузера.',true)
+  }catch{if(start===data&&!seq){personalState('error','Автосохранение недоступно');setMessage('Сохраните копию (JSON) до закрытия страницы.')}}
  }
  return {write,load,promote:(estimate,sharedId)=>store.replaceIfSame(estimate,{sharedId}),get unsafe(){return unsafe}}
 })();
@@ -2005,7 +2083,7 @@ function refresh(){
  for(const b of document.querySelectorAll('.downloadEstimate'))b.disabled=false;
  panel(s,z);el('shareEstimate').disabled=el('exportPDF').disabled=el('print').disabled=false
 }
-function replaceOK(){return !dirty||confirm('Заменить смету? Несохранённые изменения пропадут.')}
+function replaceOK(){return !dirty||confirm('Заменить текущую смету? Чтобы вернуться к ней позже, сначала сохраните копию (JSON).')}
 for(const id of ['halls','plan','costs','sc']){
  document.querySelector('nav a[href="#'+id+'"]').addEventListener('click',()=>{el(id).open=true});
 }
@@ -2033,7 +2111,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
  if(d.jump){scrollToInvalid(el(d.jump));return}
- if(b.id==='moreButton'){setMenu(!el('fileTools').hasAttribute('data-open'));return}
+ if(b.id==='moreButton'){setMenu(!actionSheet.open);return}
  if(b.id==='startHall'){startHall();return}
  if(d.tip){e.preventDefault();showHint(d.tip);return}
  if(d.photos!==undefined){
@@ -2046,7 +2124,7 @@ document.addEventListener('click',e=>{
  }return}
  if(b.id==='open'){el('file').click();return}
  if(b.id==='save'&&check(data)){
- const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.href=url;a.download=estimateFilename(data);a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);dirty=false;setMessage('Проверьте загрузки. Кнопка «Открыть» загрузит сохранённый файл JSON.');return
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.href=url;a.download=estimateFilename(data);a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);dirty=false;setMessage('Проверьте загрузки. Чтобы открыть JSON, выберите «Загрузить смету».');return
  }
  if(b.id==='print'){window.print();return}
  if(b.id==='compareHalls'){
