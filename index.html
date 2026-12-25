@@ -466,9 +466,8 @@ footer{margin-top:14px;padding-top:10px}
 }
 
 /* Personal layout and category controls */
-#viewButton,.cat-tools,.cat-line,.cat-line button,.pref-heading,.pref-tabs,.move-pair,.pref-row,.color-row,.template-actions{display:flex;align-items:center;gap:8px}
-#viewButton{padding:8px 11px;color:var(--ink);border-color:var(--edge);background:var(--white);font-size:14px;min-height:40px}
-#viewButton svg,.cat-line svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cat-tools,.cat-line,.cat-line button,.pref-heading,.pref-tabs,.move-pair,.pref-row,.color-row,.template-actions{display:flex;align-items:center;gap:8px}
+.cat-line svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .cat-tools{justify-content:space-between;flex-wrap:wrap;margin:8px 0 14px}
 .cat-tools button{border-color:var(--edge);color:var(--ink);padding:9px 12px}
 #manageGroups{border:0;background:transparent;padding-inline:0;text-decoration:underline;text-underline-offset:3px}
@@ -557,8 +556,6 @@ dialog.pref-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 }
 @media screen and (max-width:740px){
  .intro nav{gap:12px;font-size:14px;width:100%}
- #viewButton{margin-left:auto;padding:8px;width:40px;justify-content:center}
- #viewButton span{display:none}
  .cat-tools{gap:4px}
  .cat-tools button{font-size:13px;padding:7px}
 }
@@ -599,7 +596,7 @@ dialog.pref-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 }
 #plusBox[open]{display:flex;flex-direction:column}
 #plusBox::backdrop{background:#102e2bcc}
-#plusBox h2{font-size:clamp(21px,4vw,30px);overflow-wrap:anywhere}
+#plusBox h2{font-size:clamp(21px,4vw,30px);overflow-wrap:anywhere;max-height:18dvh;overflow:auto}
 #plusBox .pTop,#plusBox .pBottom{padding:16px 21px;flex-shrink:0}
 #plusBox .pTop{border-bottom:1px solid var(--line)}
 #plusBox .pBottom{border-top:1px solid var(--line)}
@@ -698,10 +695,11 @@ body:has(#quickBox[open]){overflow:hidden}
  .foldRail #rail button{justify-content:center}
  .foldRail #rail span{display:none}
  .foldRail #foldRail svg{transform:rotate(180deg)}
- .intro nav :is(a,.fastAdd){display:none}
 }
 @media screen and (min-width:741px) and (max-width:1199px){
- .intro nav{gap:12px}
+ .intro nav{gap:14px}
+ .intro nav a[aria-current]{font-weight:600;text-decoration-thickness:2px}
+ .intro nav .fastAdd{margin-left:auto}
 }
 @media(max-width:980px){
  .expenseLine .compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
@@ -715,9 +713,8 @@ body:has(#quickBox[open]){overflow:hidden}
  html{scroll-padding-bottom:85px}
  main{margin-bottom:110px}
  body:not(.hasEdits) #backTop,body:not(.hasEdits) #msg.loaded{bottom:calc(73px + env(safe-area-inset-bottom))}
- .intro nav a:not(#navCompare){display:none}
- .intro nav .fastAdd{padding:9px 10px;margin-left:auto}
- .intro nav #viewButton{margin-left:0}
+ .intro nav a,.viewOnly .intro nav{display:none}
+ .intro nav .fastAdd{width:100%;margin:0;min-height:44px;padding:10px 12px}
  .cashCard{padding:12px 14px;gap:9px}
  .cashCard b{font-size:18px}
  .cashCard small{font-size:13px}
@@ -744,7 +741,6 @@ body:has(#quickBox[open]){overflow:hidden}
 @media screen and (max-width:740px){
  #gr0 .expenseLine:not(.editing):has(.photo-thumb[data-index]){grid-template-columns:80px minmax(0,1fr)}
  #gr0 .expenseLine .photo-thumb[data-index]{max-width:80px;margin-right:0}
- .intro nav .fastAdd{margin-left:0;margin-right:auto}
  body:not(.hasEdits) #backTop{display:none}
 }
 @media screen and (min-width:1200px){
@@ -870,31 +866,31 @@ body:has(#quickBox[open]){overflow:hidden}
 </style></head>
 <body><main><header id="top" tabindex="-1"><div class="brand"><svg viewBox="0 0 56 48" aria-hidden="true" fill="none" stroke-width="3.6"><circle cx="19" cy="28" r="15" stroke="#1d4841"/><circle cx="37" cy="28" r="15" stroke="#b57a38"/><path d="M22 13.3A15 15 0 0 1 32 20.5" stroke="#1d4841"/><path d="M28 0L29.8 5.2 35 7 29.8 8.8 28 14 26.2 8.8 21 7 26.2 5.2Z" fill="#b57a38"/></svg>Свадьба в цифрах</div><div class="file-tools screen" id="fileTools"><button type="button" id="exportPDF" aria-label="Скачать PDF / Excel" title="Скачать PDF / Excel" aria-haspopup="dialog" aria-controls="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Скачать PDF / Excel</span></button><button id="shareEstimate" aria-label="Поделиться сметой" title="Поделиться сметой" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5 15.4 6.5M8.6 13.5l6.8 4"/></svg><span>Поделиться</span></button><button type="button" id="moreButton" aria-label="Действия со сметой" title="Действия со сметой" aria-haspopup="dialog" aria-expanded="false" aria-controls="fileOther"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.65" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.65" fill="currentColor" stroke="none"/></svg></button></div><input hidden type="file" id="file" accept=".json,application/json"></header>
 <noscript>Для расчёта включите JavaScript в браузере.</noscript>
-<div class="intro spread"><div><div id="badge" class="kicker"></div><h1 id="estimateHeading">Бюджет свадьбы</h1><div id="saveState" class="screen" role="status" aria-atomic="true"></div></div><nav><a id="navCompare" href="#sc">Варианты</a><a href="#halls">Банкет</a><a href="#costs">Расходы</a><a href="#plan">Платежи</a><button class="main fastAdd">+ Добавить расход</button><button id="viewButton" aria-haspopup="dialog" aria-label="Настроить вид" title="Настроить вид"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>Настроить вид</span></button></nav></div>
-<details class="section screen" id="parameters"><summary><h2>Параметры свадьбы<small id="paramText"></small></h2></summary><div class="surface setup" id="setup"></div><div class="pBar screen"><button data-plus="guests">Список гостей</button><button data-plus="versions">План и изменения</button><button data-plus="memo">Личные заметки</button><button class="downloadEstimate" aria-haspopup="dialog" aria-controls="report" title="PDF или Excel" disabled>Скачать смету</button><small id="guestNote"></small><small id="baselineNote"></small></div></details><div role="status" id="msg"></div>
-<div id="error" role="alert"></div><div id="starter" class="screen" hidden><div><h3>Начнём планирование свадьбы</h3><p>Проверьте параметры свадьбы и добавьте цены площадки или подрядчиков.</p></div><div class="row"><button data-go="parameters">Бюджет и гости</button><button id="startHall" class="main">Заполнить банкетный зал</button></div></div><div id="dash" aria-live="polite"></div>
+<div class="intro spread"><div><div id="badge" class="kicker"></div><h1 id="estimateHeading">Бюджет свадьбы</h1><div id="saveState" class="screen" role="status" aria-atomic="true"></div></div><nav aria-label="Разделы сметы"><button class="main fastAdd">+ Добавить расход</button></nav></div>
+<details class="section screen" id="parameters"><summary><h2>Параметры свадьбы<small id="paramText"></small></h2></summary><div class="surface setup" id="setup"></div><div class="pBar screen"><button data-plus="guests">Список гостей</button><button data-plus="versions">План и изменения</button><button data-plus="memo">Личные заметки</button><button class="downloadEstimate" aria-haspopup="dialog" aria-controls="report" title="Скачать PDF / Excel" disabled>Скачать PDF / Excel</button><small id="guestNote"></small><small id="baselineNote"></small></div></details><div role="status" id="msg"></div>
+<div id="error" role="alert"></div><div id="starter" class="screen" hidden><div><h3>Начнём планирование свадьбы</h3><p>Проверьте параметры свадьбы и добавьте цены площадки или подрядчиков.</p></div><div class="row"><button data-go="parameters">Параметры свадьбы</button><button id="startHall" class="main">Заполнить банкетный зал</button></div></div><div id="dash" aria-live="polite"></div>
 <details id="sc" class="section chapter screen"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="13" rx="1.5"/><rect x="14" y="7" width="7" height="13" rx="1.5"/><path d="M5.5 8h2m9 3h2"/></svg><h2>Сравнение вариантов<small id="compareMeta"></small></h2></summary><div class="hintline"><span id="comparisonHint">Выберите зал и число гостей для сметы. В суммы включён резерв.</span> <button type="button" class="how" data-tip="guests" aria-label="Как считать гостей" aria-haspopup="dialog"></button></div><div class="room-picker" role="group" aria-label="Залы для сравнения"><div class="spread"><b>Залы для сравнения</b><button class="all-rooms" data-show-all aria-controls="venues variants">Показать все</button></div><div class="room-choices"></div></div><div id="variants" class="multi screen"></div><p id="switchTip" class="hint"></p></details>
 <details id="halls" class="section chapter screen"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16a9 9 0 0 1 18 0H3ZM2 19h20M12 7V4m-1.6 0h3.2M7 12.5a5 5 0 0 1 2.5-2.2"/></svg><h2>Банкет и аренда<small id="hallTotal"></small></h2></summary><div class="hall-intro"><div class="hintline">Укажите только то, за что платите площадке. <button type="button" class="how" data-tip="halls" aria-label="Как сравнивать залы" aria-haspopup="dialog"></button></div><div class="room-actions"><small id="roomCount" role="status"></small><button class="main" id="addRoom" aria-controls="venues">+ Добавить зал</button></div></div><div class="room-picker" role="group" aria-label="Залы для сравнения"><div class="spread"><b>Залы для сравнения</b><button class="all-rooms" data-show-all aria-controls="venues variants">Показать все</button></div><div class="room-choices"></div></div>
 <div class="duo screen" id="venues"></div>
-<button type="button" class="screen" id="compareHalls" aria-controls="sc" hidden>Сравнить залы ↑</button>
+<button type="button" class="screen" id="compareHalls" aria-controls="sc" hidden>Сравнение вариантов ↑</button>
 <details><summary>Как учитываются минимальный заказ и аванс</summary><ol><li>Минимум по меню. Сначала сумма меню увеличивается до минимума, затем начисляется процент на полученную сумму.</li><li>Минимум по меню с сервисом. Процент начисляется на фактическое меню. Сравниваем их сумму с минимумом, добираем разницу. Затем добавляем сборы и аренду.</li><li>Минимум по всему счёту. Сервис считается от фактического меню. Сравниваем сумму всех позиций с минимумом.</li><li>Меню и выбранные услуги. Отметьте, какие доплаты входят в минимум и начислять ли обслуживание на добор. Состав базы обслуживания настраивается отдельно.</li></ol><p>Если условия неизвестны, выберите «Условия неизвестны». При ненулевом минимуме вы увидите предварительный расчёт по наиболее дорогому варианту. Минимум учитывается по меню, а обслуживание начисляется сверху. Если минимального заказа нет, укажите 0 ₽. Сбор со взрослого вводится в рублях. Оплату за фиксированное количество бутылок можно включить в прочие расходы зала.</p><p>Внесённый аванс уже входит в сумму договора. Залог отмечайте в условиях зала, он не увеличивает итог. Возможные потери при отмене учитывайте отдельно. Если при смене зала уже внесённый платёж не вернут, добавьте его отдельной оплаченной строкой в новой смете. Пакеты и нестандартные формулы сверяйте с менеджером.</p></details></details>
 <details class="section chapter screen" id="costs"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V5a1 1 0 0 0-1.2-1L5 6.5A2.5 2.5 0 0 0 3 9v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2H4"/><path d="M21 12h-4a2 2 0 1 0 0 4h4"/></svg><h2>Остальные расходы<small id="otherTotal"></small></h2></summary><div class="hintline">Бонусы выбранного зала уменьшают привязанные расходы. Услуги из банкета второй раз не добавляйте. <button type="button" class="how" data-tip="costs" aria-label="Как заполнять расходы" aria-haspopup="dialog"></button></div>
-<div class="findTools"><div><input id="expenseFind" type="search" autocomplete="off" placeholder="Статья или подрядчик" aria-label="Поиск по расходам и подрядчикам"><button id="resetFind" hidden>Сбросить</button></div><button class="main fastAdd">+ Добавить расход</button></div><small id="findCount" role="status"></small><div class="cat-tools"><button id="manageGroups" aria-haspopup="dialog">Управлять категориями</button><button id="newGroup" aria-haspopup="dialog">+ Добавить категорию</button></div>
+<div class="findTools"><div><input id="expenseFind" type="search" autocomplete="off" placeholder="Статья или подрядчик" aria-label="Поиск по расходам и подрядчикам"><button id="resetFind" hidden>Сбросить</button></div><button class="main fastAdd">+ Добавить расход</button></div><small id="findCount" role="status"></small><div class="cat-tools"><button id="manageGroups" aria-haspopup="dialog">Категории расходов</button><button id="newGroup" aria-haspopup="dialog">+ Добавить категорию</button></div>
 <div id="groups" class="screen"></div></details>
-<details id="plan" class="section chapter"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18m-12.5 5.2 2.2 2.1 4.7-4.6"/></svg><h2>Календарь доплат<small id="dueTotal"></small><small id="nextBill" class="subline"></small></h2></summary><div class="hintline">Здесь только неоплаченные суммы, без резерва. <button type="button" class="how" data-tip="plan" aria-label="Как устроен календарь" aria-haspopup="dialog"></button></div><div class="pBar screen"><button class="downloadEstimate" aria-haspopup="dialog" aria-controls="report" title="PDF или Excel" disabled>Скачать смету</button><button data-plus="export">Напоминания</button></div><div id="calendar"></div></details><div id="paper" class="printOnly"></div>
+<details id="plan" class="section chapter"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18m-12.5 5.2 2.2 2.1 4.7-4.6"/></svg><h2>Календарь доплат<small id="dueTotal"></small><small id="nextBill" class="subline"></small></h2></summary><div class="hintline">Здесь только неоплаченные суммы, без резерва. <button type="button" class="how" data-tip="plan" aria-label="Как устроен календарь" aria-haspopup="dialog"></button></div><div class="pBar screen"><button class="downloadEstimate" aria-haspopup="dialog" aria-controls="report" title="Скачать PDF / Excel" disabled>Скачать PDF / Excel</button><button data-plus="export">Напоминания</button></div><div id="calendar"></div></details><div id="paper" class="printOnly"></div>
 <aside class="guidance screen" aria-label="Анализ и помощь">
 <div class="guidance-rule" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C9 6 10 7 16 8C10 9 9 10 8 16C7 10 6 9 0 8C6 7 7 6 8 0Z"/></svg></div>
 <div class="guidance-panel">
 <details id="analysis"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/></svg><h2>Анализ и рекомендации<small class="subline" id="shortAdvice"></small></h2></summary><div id="sense"></div></details>
 <details id="help"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.7 2.5c-1.2.8-1.7 1.1-1.7 2.4m0 3h.01"/></svg><h2>Помощь и инструкция</h2></summary>
-<div class="help-content"><h3>С чего начать</h3><p>В примере все цены вымышлены. Нажмите «Новая смета». Заполните начальные параметры или пропустите этот шаг. Название, например «Свадьба Ивановых», можно изменить в разделе «Параметры свадьбы». Оно появится в заголовке, в печатной версии и в имени файла JSON. Для разных пар сохраняйте сметы в отдельные файлы. Задайте лимит, резерв и дату свадьбы. Укажите два варианта числа взрослых. Если состав один, повторите число. Включите молодожёнов, если для них оплачивается меню. Разное число детей можно задать в списке гостей.</p><h3>Как сравнить предложения</h3><p>В «Банкет и аренда» нажмите «Услуги, бонусы и платежи». Сервис можно начислять на меню вместе с арендой или на отдельные услуги. Для особых условий минимального заказа выберите «Меню и выбранные услуги». Свяжите бонус с расходом, чтобы он уменьшил стоимость. Кнопка «Копировать зал» позволяет сравнить другую дату.</p><h3>Как учитывать гостей, оплаты и подрядчиков</h3><p>В параметрах откройте «Список гостей». После сохранения подтвердившие попадут в первый вариант, а те, кто думает, добавятся во второй. Число гарантированных порций указывается в условиях зала. В строке расхода откройте «Варианты и платежи», чтобы добавить кандидатов, график взносов или гонорар. Оплаченные взносы уже входят в поле «Внесено». Не вводите их повторно.</p><h3>Как согласовать изменения</h3><p>Сохраните исходные суммы в «План и изменения» до правок. В «Календаре доплат» нажмите «Напоминания», чтобы скачать даты для календаря телефона. JSON содержит контакты, гостей и варианты. Для пересылки итогов выберите PDF. Личные заметки и справочники остаются на устройстве.</p>
-<h3>Как сравнить площадки</h3><p>Заполните «Банкет и аренда». Добавьте до четырёх залов и отметьте те, которые хотите сравнить. Нажмите «Сравнить залы» под карточками, чтобы перейти к итогам. В разделе «Сравнение вариантов» выберите карточку для сметы и календаря. Скрытые залы остаются в файле. Бонусы зала действуют только для выбранного варианта.</p>
-<h3>Расходы и платежи</h3><p>Откройте «Расходы» и найдите статью по названию или имени подрядчика. Нажмите на строку, чтобы изменить цену, срок и аванс. Кнопка «Готово» свернёт поля. Изменения в общей смете нужно применить.</p><p>Кнопка «Внести оплату» в календаре и карточке расхода записывает уже совершённый платёж. Укажите сумму или оставьте весь остаток. Если в графике несколько взносов, выберите нужную дату в календаре. Частичная оплата уменьшает только этот взнос.</p><h3>Категории расходов</h3><p>В «Остальных расходах» добавьте свою категорию или откройте «Управлять категориями», чтобы изменить название или удалить категорию вместе с её расходами. В совместной смете изменения видны участникам после применения.</p>
-<h3>Настроить вид</h3><p>В меню «•••» выберите «Настроить вид», чтобы изменить порядок и цвета разделов. Настройки действуют только в вашем браузере. При открытии сметы все разделы свёрнуты. Нажмите на заголовок, чтобы раскрыть раздел. Чтобы вернуть исходный вид, нажмите «Сбросить» и «Сохранить вид».</p><h3>Шаблоны</h3><p>На вкладке «Шаблоны» можно сохранить оформление вместе с названиями категорий, статей и способом расчёта. Выбранный основной шаблон действует для новых смет в этом браузере. В уже открытой смете можно перенести только вид. Для резервной копии данных используйте JSON.</p>
+<div class="help-content"><h3>С чего начать</h3><p>В примере все цены вымышлены. Нажмите «Новая смета» слева или в верхнем меню «•••». На телефоне в нижнем меню кнопка «Ещё» открывает разделы сметы. Заполните начальные параметры или пропустите этот шаг. Название, например «Свадьба Ивановых», можно изменить в разделе «Параметры свадьбы». Оно появится в заголовке, в печатной версии и в имени файла JSON. Для разных пар сохраняйте сметы в отдельные файлы. Задайте лимит, резерв и дату свадьбы. Укажите два варианта числа взрослых. Если состав один, повторите число. Включите молодожёнов, если для них оплачивается меню. Разное число детей можно задать в списке гостей.</p><h3>Как сравнить предложения</h3><p>В «Банкет и аренда» нажмите «Услуги, бонусы и платежи». Сервис можно начислять на меню вместе с арендой или на отдельные услуги. Для особых условий минимального заказа выберите «Меню и выбранные услуги». Свяжите бонус с расходом, чтобы он уменьшил стоимость. Кнопка «Копировать зал» позволяет сравнить другую дату.</p><h3>Как учитывать гостей, оплаты и подрядчиков</h3><p>В параметрах откройте «Список гостей». После сохранения подтвердившие попадут в первый вариант, а те, кто думает, добавятся во второй. Число гарантированных порций указывается в условиях зала. В строке расхода откройте «Варианты и платежи», чтобы добавить кандидатов, график взносов или гонорар. Оплаченные взносы уже входят в поле «Внесено». Не вводите их повторно.</p><h3>Как согласовать изменения</h3><p>Сохраните исходные суммы в «План и изменения» до правок. В меню выберите «Доплаты». В разделе «Календарь доплат» нажмите «Напоминания», чтобы скачать даты для календаря телефона. JSON содержит контакты, гостей и варианты. Для пересылки итогов выберите PDF. Личные заметки, база залов и база подрядчиков остаются на устройстве.</p>
+<h3>Как сравнить площадки</h3><p>Заполните «Банкет и аренда». Добавьте до четырёх залов и отметьте те, которые хотите сравнить. На телефоне откройте «Ещё» внизу экрана и выберите «Сравнение». В разделе «Сравнение вариантов» выберите зал и число гостей для сметы и календаря. Скрытые залы остаются в файле. Бонусы зала действуют только для выбранного варианта.</p>
+<h3>Расходы и платежи</h3><p>В разделе «Остальные расходы» найдите статью по названию или имени подрядчика. Кнопка «Добавить расход» открывает форму с выбором категории. Внутри категории кнопка «Добавить строку» сразу создаёт статью. Нажмите на строку, чтобы изменить цену, срок и аванс. Кнопка «Готово» свернёт поля. Изменения в общей смете нужно применить.</p><p>Кнопка «Внести оплату» в календаре и карточке расхода записывает уже совершённый платёж. Укажите сумму или оставьте весь остаток. Если в графике несколько взносов, выберите нужную дату в календаре. Частичная оплата уменьшает только этот взнос.</p><h3>Категории расходов</h3><p>В разделе «Остальные расходы» добавьте свою категорию или откройте «Категории расходов», чтобы изменить название или удалить категорию вместе с её расходами. В совместной смете изменения видны участникам после применения.</p>
+<h3>Настроить вид</h3><p>В верхнем меню «•••» выберите «Настроить вид», чтобы изменить порядок и цвета разделов. Настройки действуют только в вашем браузере. При открытии сметы все разделы свёрнуты. Нажмите на заголовок, чтобы раскрыть раздел. Чтобы вернуть исходный вид, нажмите «Сбросить» и «Сохранить вид».</p><h3>Шаблоны</h3><p>На вкладке «Шаблоны» можно сохранить оформление вместе с названиями категорий, статей и способом расчёта. Выбранный основной шаблон действует для новых смет в этом браузере. В уже открытой смете можно перенести только вид. Для резервной копии данных используйте JSON.</p>
 <h3>Как считаются платежи</h3><p>Резерв начисляется на полную стоимость до вычета авансов. Расчёты округляются до копеек. Каждый срок относится к остатку по одной строке. Промежуточные платежи добавляйте в деталях статьи. Для напоминаний выгрузите сроки в календарь телефона.</p>
-<h3>Как скачать смету</h3><p>Выберите «Скачать PDF / Excel» вверху страницы или в меню «•••» на телефоне. Для печати и просмотра выберите PDF. В Excel попадут суммы, доплаты, сравнение залов и сроки. Таблица отражает расчёт на момент выгрузки. Для продолжения работы в калькуляторе используйте JSON.</p><h3>Как продолжить позже</h3><p>Последний личный черновик сохраняется в этом браузере и открывается при следующем запуске. Чтобы сохранить несколько смет с фотографиями, выберите «Сохранить копию (JSON)». Чтобы вернуться к смете, нажмите «Загрузить смету» и выберите этот файл. Обе команды находятся в меню слева, на узком экране — в «•••».</p>
+<h3>Как скачать смету</h3><p>Выберите «Скачать PDF / Excel» вверху страницы или в меню «•••» на телефоне. Для печати и просмотра выберите PDF. В Excel попадут суммы, доплаты, сравнение вариантов и сроки. Таблица отражает расчёт на момент выгрузки. Для продолжения работы в калькуляторе используйте JSON.</p><h3>Как продолжить позже</h3><p>Последний личный черновик сохраняется в этом браузере и открывается при следующем запуске. Чтобы сохранить несколько смет с фотографиями, выберите «Сохранить копию (JSON)». Чтобы вернуться к смете, нажмите «Загрузить смету» и выберите этот файл. Обе команды находятся в меню слева, на узком экране — в верхнем меню «•••».</p>
 <h3>Как отправить смету</h3><p>Нажмите «Поделиться» вверху страницы. На телефоне это значок с тремя соединёнными точками. Выберите PDF, Excel или текст. Если устройство поддерживает отправку, выберите мессенджер и получателя в системном меню. Также можно скопировать текст или скачать файл и прикрепить его в чате. Проверьте примечания и фотографии перед отправкой подробной сметы.</p>
-<h3>Фотографии и печать</h3><p>Добавьте до пяти фото на каждый зал и одно на каждую статью расходов. Нажмите на миниатюру, чтобы увеличить, заменить или удалить фото. Если в мессенджере не открывается галерея, попробуйте Chrome на Android или Safari на iPhone. В другом браузере может понадобиться новое приглашение. Поддержка HEIC зависит от браузера. Подробный PDF включает фото выбранного зала и статей расходов. Для печати без фото нажмите «Печать».</p></div></details>
+<h3>Фотографии и печать</h3><p>Добавьте до пяти фото на каждый зал и одно на каждую статью расходов. Нажмите на миниатюру, чтобы увеличить, заменить или удалить фото. Если в мессенджере не открывается галерея, попробуйте Chrome на Android или Safari на iPhone. В другом браузере может понадобиться новое приглашение. Поддержка HEIC зависит от браузера. Подробный PDF включает фото выбранного зала и статей расходов. Для печати без фото откройте верхнее меню «•••» и нажмите «Печать».</p></div></details>
 </div></aside>
 <footer>Последний черновик сохраняется в этом браузере. Для резервной копии скачайте JSON.</footer>
 </main>
@@ -909,7 +905,7 @@ body:has(#quickBox[open]){overflow:hidden}
 </form></dialog>
 <a href="#top" id="backTop" class="screen" hidden aria-label="В начало"><span aria-hidden="true">↑</span><span class="top-label">В начало</span></a>
 <dialog id="teamDemo" class="screen" aria-labelledby="teamDemoTitle">
- <div class="previewHead"><div><b>Демонстрация</b><h2 id="teamDemoTitle">Совместная смета</h2></div><button id="demoClose" type="button" aria-label="Закрыть" autofocus>×</button></div>
+ <div class="previewHead"><div><b>Демонстрация</b><h2 id="teamDemoTitle">Совместная работа</h2></div><button id="demoClose" type="button" aria-label="Закрыть" autofocus>×</button></div>
  <small>Здесь вымышленные данные. Ваш расчёт не изменится.</small>
  <div id="demoOnline"></div>
  <div id="demoTabs" role="group" aria-label="Возможности совместной работы">
@@ -948,7 +944,7 @@ body:has(#quickBox[open]){overflow:hidden}
 
 <!-- PDF markup -->
 <dialog id="report" class="photo-dialog" aria-labelledby="reportHeading">
- <div class="spread"><h2 id="reportHeading">Скачать смету</h2><button id="closeReport" aria-label="Закрыть окно">×</button></div>
+ <div class="spread"><h2 id="reportHeading">Скачать PDF / Excel</h2><button id="closeReport" aria-label="Закрыть окно">×</button></div>
  <p id="reportSummary" class="hint wrap"></p>
  <div id="shareFormats" role="group" aria-label="Формат сметы">
   <button id="shareAsFile" aria-pressed="true" aria-controls="reportChoices">PDF</button>
@@ -965,7 +961,7 @@ body:has(#quickBox[open]){overflow:hidden}
   <legend>Выберите версию</legend>
   <label><input type="radio" name="reportStyle" value="brief" checked><span><b>Краткая смета</b><small>Одна страница с диаграммой, суммами по категориям, резервом и остатком к оплате.</small></span></label>
   <label><input type="radio" name="reportStyle" value="full"><span><b>Подробная смета</b><small>Сводка, условия зала, все расходы, авансы, календарь доплат и фотографии.</small></span></label>
-  <label><input type="radio" name="reportStyle" value="compare"><span><b>Сравнение залов</b><small>Сводка и все выбранные варианты, без фотографий и личных заметок.</small></span></label>
+  <label><input type="radio" name="reportStyle" value="compare"><span><b>Сравнение вариантов</b><small>Сводка и все выбранные варианты, без фотографий и личных заметок.</small></span></label>
  </fieldset>
  <p id="photoNotice" class="hint" hidden></p>
  <details id="brandOptions"><summary>Оформление для агентства</summary>
@@ -1792,7 +1788,7 @@ function row(t,i){
  return '<div class="expenseLine" id="line'+i+'"><button class="compact" id="compact'+i+'" data-edit="'+i+'"></button><div class="payrow"><div class="expense">'+expensePhoto(id,t)+field('name','Статья','maxlength="60" required')+'</div><label><span>Как считать</span><select id="'+id+'unit" aria-label="Как считать · '+(i+1)+'">'+units.map((u,j)=>'<option value="'+j+'" '+(t.unit===j?'selected':'')+'>'+u+'</option>').join('')+'</select></label>'+field('cost','Цена, ₽','type="number" step="0.01" min="0" max="10000000" required')+field('paid','Внесено, ₽','type="number" step="0.01" min="0" max="100000000" required')+field('due','Срок доплаты','type="date"')+'<div class="total" id="row'+i+'"></div><button class="remove" data-rm="'+i+'" aria-label="Удалить строку '+(i+1)+'">×</button></div><div class="pBar pItem"><button class="pTiny" data-plus="item" data-arg="'+i+'">Варианты и платежи</button><small id="detail'+i+'"></small><button class="doneLine" data-edit="'+i+'">Готово</button><button class="rowPay" data-pay="'+(i+1)+'" hidden></button></div></div>'
 }
 function drawGroups(open=[]){
- el('groups').innerHTML=groupsOf(data).map(({id:g,name:cat})=>'<details class="group" id="gr'+g+'" '+(open.includes(g)?'open':'')+'><summary>'+esc(cat)+'<small id="gs'+g+'"></small></summary>'+data.items.map((t,i)=>t.g===g?row(t,i):'').join('')+'<button data-add="'+g+'">+ Добавить расход</button></details>').join('')
+ el('groups').innerHTML=groupsOf(data).map(({id:g,name:cat})=>'<details class="group" id="gr'+g+'" '+(open.includes(g)?'open':'')+'><summary>'+esc(cat)+'<small id="gs'+g+'"></small></summary>'+data.items.map((t,i)=>t.g===g?row(t,i):'').join('')+'<button data-add="'+g+'">+ Добавить строку</button></details>').join('')
  if(searchBox.value)filterCosts()
 }
 let loadedTimer;
@@ -2000,7 +1996,7 @@ function refresh(){
  el('starter').hidden=!empty;
  if(empty)el('comparisonHint').textContent='Укажите стоимость в разделе «Банкет и аренда», чтобы увидеть итоги по залам.';
  el('compareHalls').hidden=ids.length<2||empty;
- el('compareHalls').textContent='Сравнить залы '+(userView.order.indexOf('sc')<userView.order.indexOf('halls')?'↑':'↓');
+ el('compareHalls').textContent='Сравнение вариантов '+(userView.order.indexOf('sc')<userView.order.indexOf('halls')?'↑':'↓');
 
  el('hallTotal').textContent=empty?'Укажите стоимость':s.rooms[s.h].name+' · '+(z.valid?money(z.room.full):reason(s,s.h,n));
  updatePlus(s,z);compactRows(s,z);
@@ -2084,9 +2080,6 @@ function refresh(){
  panel(s,z);el('shareEstimate').disabled=el('exportPDF').disabled=el('print').disabled=false
 }
 function replaceOK(){return !dirty||confirm('Заменить текущую смету? Чтобы вернуться к ней позже, сначала сохраните копию (JSON).')}
-for(const id of ['halls','plan','costs','sc']){
- document.querySelector('nav a[href="#'+id+'"]').addEventListener('click',()=>{el(id).open=true});
-}
 const printClosed=new Set();
 window.addEventListener('beforeprint',()=>{
  for(const id of ['plan','stats','breakdown']){
@@ -2127,9 +2120,7 @@ document.addEventListener('click',e=>{
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.href=url;a.download=estimateFilename(data);a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);dirty=false;setMessage('Проверьте загрузки. Чтобы открыть JSON, выберите «Загрузить смету».');return
  }
  if(b.id==='print'){window.print();return}
- if(b.id==='compareHalls'){
-  el('sc').open=true;el('sc').querySelector('summary').focus({preventScroll:true});el('sc').scrollIntoView({block:'start'});return
- }
+ if(b.id==='compareHalls'){goToBlock('sc');return}
  if(b.id==='addRoom'){
   const i=data.rooms.length;
   if(i>=letters.length)return;
@@ -2406,7 +2397,7 @@ function buildWeddingReport(s,full,brand){
  const n=s.second?s.m:s.n,z=calc(s,s.h,n),v=s.rooms[s.h],r=z.room;
  if(!z.valid)throw Error('Invalid venue');
  const accent=brand.color,gold='#ad733c',ink='#21322f',gray='#55625e',pale='#f4f3ee',white='#ffffff',rule='#d9dfd9',red='#9b4134';
- const title=s.estimateName||'Бюджет свадьбы',type=brand.compare?'Сравнение залов':full?'Подробная смета':'Краткая смета';
+ const title=s.estimateName||'Бюджет свадьбы',type=brand.compare?'Сравнение вариантов':full?'Подробная смета':'Краткая смета';
  const eventDate=(v.plus?.quoteDay||s.day)?dateString(v.plus?.quoteDay||s.day):'Дата не указана';
  const brandName=brand.name||'Свадьба в цифрах';
  const right=(str,x,y,size,c=ink,bold=false,max=200,bg=white)=>label(str,x,y,size,c,bold,max,'right',bg);
@@ -2628,7 +2619,7 @@ function buildWeddingReport(s,full,brand){
  }
  summary();
  if(full){venue();details();calendar();album()}
- if(brand.compare){section('Сравнение залов');for(const [name,a,k,menu,gap,svc,rent,extra,saved,hall,total,tag] of offerRows(s)){if(y>690)section('Сравнение залов');left(name,y+14,12,ink,true,292);right(typeof total==='number'?humanMoney(total):total,550,y+14,12,accent,true,190);y+=32;left(a+' взр. · '+k+' дет. · '+tag+'   Меню '+humanMoney(menu)+'   Добор '+humanMoney(gap)+'   Сервис '+humanMoney(svc),y,9,gray);y+=15;left('Аренда '+humanMoney(rent)+'   Сборы и прочее '+humanMoney(extra)+'   Бонусы '+humanMoney(saved)+'   Зал '+humanMoney(hall),y,9,gray);sep(y+10);y+=24}}
+ if(brand.compare){section('Сравнение вариантов');for(const [name,a,k,menu,gap,svc,rent,extra,saved,hall,total,tag] of offerRows(s)){if(y>690)section('Сравнение вариантов');left(name,y+14,12,ink,true,292);right(typeof total==='number'?humanMoney(total):total,550,y+14,12,accent,true,190);y+=32;left(a+' взр. · '+k+' дет. · '+tag+'   Меню '+humanMoney(menu)+'   Добор '+humanMoney(gap)+'   Сервис '+humanMoney(svc),y,9,gray);y+=15;left('Аренда '+humanMoney(rent)+'   Сборы и прочее '+humanMoney(extra)+'   Бонусы '+humanMoney(saved)+'   Зал '+humanMoney(hall),y,9,gray);sep(y+10);y+=24}}
  return pdf.finish(title+' · '+type,footer)
 }
 
@@ -2744,7 +2735,7 @@ function syncShare(){
  const isText=reportFormat==='text',excel=reportFormat==='xlsx',pdf=reportFormat==='pdf';
  const direct=sharing&&blockedFormat!==reportFormat&&canSend(reportFormat);
  reportDialog.classList.toggle('sharing',sharing);
- el('reportHeading').textContent=sharing?'Поделиться сметой':'Скачать смету';
+ el('reportHeading').textContent=sharing?'Поделиться сметой':'Скачать PDF / Excel';
  el('shareAsText').hidden=!sharing;el('textPanel').hidden=!isText;
  el('spreadsheetInfo').hidden=!excel;el('sheetChanges').hidden=!data.baselines?.length;
  el('reportChoices').hidden=el('brandOptions').hidden=!pdf;
@@ -2772,7 +2763,7 @@ function reportFile(){
  if(reportFormat==='xlsx')return excelReportFile(data);
  const full=fullReport();
  const blob=buildWeddingReport(data,full,reportOptions());
- const name=estimateFilename(data).slice(0,-5)+(reportDialog.querySelector('[value=compare]').checked?' - Сравнение залов.pdf':full?' - Подробная смета.pdf':' - Краткая смета.pdf');
+ const name=estimateFilename(data).slice(0,-5)+(reportDialog.querySelector('[value=compare]').checked?' - Сравнение вариантов.pdf':full?' - Подробная смета.pdf':' - Краткая смета.pdf');
  return {name,blob}
 }
 el('shareEstimate').onclick=()=>openReport(true);
@@ -2952,7 +2943,6 @@ function loadView(participant){
   if(!saved&&participant)localStorage.setItem(viewKey,JSON.stringify(userView))
  }catch{}
 }
-const navFor=k=>document.querySelector('nav a[href="#'+k+'"]');
 function paintView(p){
  function paint(node,key){
   const [,ink,tint,edge,icon]=palettes[key];
@@ -2967,9 +2957,7 @@ function applyView(reset=false){
  paintView(userView);drawRoutes();
  const holder=el('paper').parentNode;
  for(const k of userView.order){
-  const section=el(k),nav=navFor(k);
-  holder.insertBefore(section,el('paper'));
-  el('viewButton').parentNode.insertBefore(nav,el('viewButton'));
+  holder.insertBefore(el(k),el('paper'));
  }
  if(reset){
   for(const block of document.querySelectorAll('main details[open]'))block.open=false;
@@ -3005,14 +2993,14 @@ function shiftBlock(k,to){
  order.splice(i,1);order.splice(to,0,k);
  renderLayout()
 }
-el('viewButton').onclick=()=>{
+function openView(){
  el('defaultLine').hidden=!!mainTemplate();
  el('useAsDefault').checked=false;
  try{el('useAsDefault').checked=!mainTemplate()&&!localStorage.getItem(settingsKey)}catch{}
  el('viewInfo').textContent=mainTemplate()?'Для новых смет · '+mainTemplate().name:'Только для вас в этом браузере';
  viewDraft=JSON.parse(JSON.stringify(userView));renderLayout();renderColors();viewTab(false);
  viewDialog.showModal()
-};
+}
 el('layoutTab').onclick=()=>viewTab(false);
 el('colorsTab').onclick=()=>{renderColors();viewTab(true)};
 el('viewClose').onclick=()=>viewDialog.close();
@@ -3102,10 +3090,10 @@ function openPlus(mode,i=0){
  if(mode==='versions'){d.title='План '+((s.baselines?.length||0)+1);d.index=(s.baselines?.length||1)-1}
  if(mode==='memo'){s.memoKey??=makeLocalId();d.memo=localRead('memo.'+s.memoKey,'')}
  editPlus={mode,i,s,d,r};
- el('plusTitle').textContent=({hall:'Условия · ',item:'Детали · ',guests:'Список гостей',memo:'Личные заметки',versions:'План и изменения',export:'Напоминания'})[mode]+(r?.name||'');
+ el('plusTitle').textContent=({hall:'Услуги, бонусы и платежи · ',item:'Варианты и платежи · ',guests:'Список гостей',memo:'Личные заметки',versions:'План и изменения',export:'Напоминания'})[mode]+(r?.name||'');
  el('plusSave').hidden=['versions','export'].includes(mode);
  el('plusSave').textContent=mode==='guests'?'Сохранить список':'Сохранить';
- el('plusError').textContent='';renderPlus();plusBox.showModal();plusBody.scrollTop=0;el('plusTabs').scrollLeft=0;el('plusTitle').tabIndex=-1;el('plusTitle').focus({preventScroll:true})
+ el('plusError').textContent='';renderPlus();plusBox.showModal();plusBody.scrollTop=0;el('plusTabs').scrollLeft=0;plusBody.onscroll?.();el('plusTitle').tabIndex=-1;el('plusTitle').focus({preventScroll:true})
 }
 function stepsEditor(r,d){
  return pCard('График платежей',helpPlus('Добавьте взносы до окончательного расчёта. Отметка «Оплачено» прибавляет взнос к уже внесённой сумме. Оставшаяся часть пойдёт на основной срок доплаты.')+
@@ -3123,12 +3111,12 @@ function hallEditor(s,r,d){
  return pCard('Минимум и обслуживание',pGrid(pField('ruleEdit','Что входит в минимум',rules,0,r.rule)+pField('service','Начислять обслуживание на',mode))+
  (r.rule===4?'<h4>В минимум кроме меню входят</h4>'+pc('minRent','Аренда')+pc('minGlass','Сбор со взрослого')+pc('minOther','Прочие расходы зала')+pc('serviceGap','Начислять обслуживание на добор до минимума',true):'')+
  (d.service===2?'<h4>В базу обслуживания входят</h4>'+pc('serviceRent','Аренда')+pc('serviceGlass','Сбор со взрослого')+pc('serviceOther','Прочие расходы зала'):'')+helpPlus('Для отдельных услуг ниже можно выбрать те же правила. Суммы в «Прочие за весь зал» повторно не добавляйте.'))+
- pCard('Доплаты площадке',add+'<div class="pBar">'+['Техника','Продление, ч','Сбор за бутылку','Фуршет','Трансфер','Другая услуга'].map((t,i)=>pb('charge','+ '+t,i)).join('')+'</div>')+
- pCard('Что зал даёт в подарок',helpPlus('Выберите статью из «Остальных расходов». Бонус уменьшит её стоимость только для этого зала. Если уже был аванс, проверьте условия возврата.')+gift+pb('gift','+ Связать со статьёй'))+
+ pCard('Услуги площадки',add+'<div class="pBar">'+['Техника','Продление, ч','Сбор за бутылку','Фуршет','Трансфер','Другая услуга'].map((t,i)=>pb('charge','+ '+t,i)).join('')+'</div>')+
+ pCard('Бонусы зала',helpPlus('Выберите статью из «Остальных расходов». Бонус уменьшит её стоимость только для этого зала. Если уже был аванс, проверьте условия возврата.')+gift+pb('gift','+ Связать со статьёй'))+
  pCard('Порции по договору',helpPlus('Укажите минимальное число оплачиваемых порций. Остальные расходы по-прежнему зависят от числа гостей.')+pGrid(pi('fixedAdults','Взрослых порций')+pi('fixedKids','Детских порций')+pd('freeze','Уточнить число гостей до')))+
  pCard('Возвратный залог',pGrid(pn('hold','Залог, ₽')+pField('holdState','Статус',['Нужно внести','Внесён','Возвращён'])+pd('holdDue','Когда внести')+pd('returnDate','Ожидаем возврат'))+helpPlus('Залог показывается отдельно. Он не увеличивает стоимость свадьбы.'))+
- pCard('Предложение менеджера',pGrid(pd('quoteDay','Дата этого варианта')+pd('until','Цена действует до')+pField('url','Ссылка на предложение','url',450))+pc('relative','Оплатить остаток до мероприятия')+(d.relative?pi('daysBefore','За сколько календарных дней',3650):'')+helpPlus('Если дата варианта не указана, используем дату свадьбы.'))+
- stepsEditor(r,d)+pCard('Спросить у менеджера',helpPlus('Что входит в минимум? На что начисляется сервис? Есть ли сбор за подачу торта, уборку, монтаж и свой алкоголь? До какого часа можно шуметь? Как меняется заказ при отказе гостей?')+pb('copyAsk','Скопировать вопросы'))+
+ pCard('Даты и условия предложения',pGrid(pd('quoteDay','Дата этого варианта')+pd('until','Цена действует до')+pField('url','Ссылка на предложение','url',450))+pc('relative','Оплатить остаток до мероприятия')+(d.relative?pi('daysBefore','За сколько календарных дней',3650):'')+helpPlus('Если дата варианта не указана, используем дату свадьбы.'))+
+ stepsEditor(r,d)+pCard('Вопросы менеджеру',helpPlus('Что входит в минимум? На что начисляется сервис? Есть ли сбор за подачу торта, уборку, монтаж и свой алкоголь? До какого часа можно шуметь? Как меняется заказ при отказе гостей?')+pb('copyAsk','Скопировать вопросы'))+
  libraryEditor('hall')
 }
 function vendorFields(k){
@@ -3143,8 +3131,8 @@ function setContact(r,x){
  if(x.image)r.photos=[x.image];else delete r.photos
 }
 function itemEditor(s,r,d){
- return pCard('Выбранный исполнитель',vendorFields('')+helpPlus('Цена · '+money(r.cost)+' · '+units[r.unit]+'. Изменить цену и фото выбранного исполнителя можно в строке расхода. Контакты и варианты доступны всем участникам сметы.'))+
- pCard('Сравнить предложения',helpPlus('В смету входит только выбранный вариант. Сравнивайте цены за одну и ту же единицу.')+
+ return pCard('Контакты исполнителя',vendorFields('')+helpPlus('Цена · '+money(r.cost)+' · '+units[r.unit]+'. Изменить цену и фото выбранного исполнителя можно в строке расхода. Контакты и варианты доступны всем участникам сметы.'))+
+ pCard('Сравнение предложений',helpPlus('В смету входит только выбранный вариант. Сравнивайте цены за одну и ту же единицу.')+
  d.candidates.map((x,i)=>'<div class="pSub">'+(x.image?'<img alt="Фото кандидата" src="'+esc(x.image)+'">':'')+vendorFields('candidates.'+i+'.')+
  pGrid(pn('candidates.'+i+'.price','Цена, ₽',1e7)+'<label>Фото<input type="file" accept="image/*" data-shot="'+i+'"></label>')+'<div class="pBar">'+pb('pickVendor','Выбрать',i,'main')+pb('dropVendor','Удалить',i)+'</div></div>').join('')+
  pb('vendor','+ Добавить кандидата'))+libraryEditor('item')+
@@ -3169,8 +3157,8 @@ function localRead(key,fallback){
 function localPut(key,x){localStorage.setItem('wc.extra.'+key,JSON.stringify(x))}
 function libraryEditor(mode){
  const rows=localRead(mode,[]);
- return pCard(mode==='hall'?'Библиотека залов':'База подрядчиков',
- helpPlus('Только в этом браузере. В справочник не попадают фотографии, данные гостей, авансы и сроки платежей.')+
+ return pCard(mode==='hall'?'База залов':'База подрядчиков',
+ helpPlus('Только в этом браузере. В базу не попадают фотографии, данные гостей, авансы и сроки платежей.')+
  pb('keep','Сохранить '+(mode==='hall'?'условия зала':'исполнителя'))+
  rows.map((x,i)=>'<div class="pBar"><b>'+esc(x.title)+' · '+esc(x.day)+'</b>'+pb('reuse',mode==='hall'?'В новый зал':'В кандидаты',i)+pb('forget','Удалить',i)+'</div>').join(''))
 }
@@ -3197,20 +3185,36 @@ function signedMoney(n){return (n>0?'+':'')+money(n)}
 function renderPlus(){
  const {mode,s,r,d}=editPlus;
  plusBody.innerHTML=mode==='hall'?hallEditor(s,r,d):mode==='item'?itemEditor(s,r,d):mode==='guests'?guestsEditor(d):mode==='versions'?versionEditor(s,d):mode==='memo'?
- helpPlus('Только в этом браузере. Не передаются другим участникам, в файлы и отчёты. На общем компьютере заметки видны тем, кто пользуется этим профилем.')+'<label>Внутренние заметки<textarea id="privateText" rows="9" maxlength="4000">'+esc(d.memo)+'</textarea></label>':
+ helpPlus('Только в этом браузере. Не передаются другим участникам, в файлы и отчёты. На общем компьютере заметки видны тем, кто пользуется этим профилем.')+'<label>Личные заметки<textarea id="privateText" rows="9" maxlength="4000">'+esc(d.memo)+'</textarea></label>':
  pCard('Календарь телефона',helpPlus('Импортируйте файл в календарь телефона. Для каждой даты добавляется напоминание за день. После изменений обновите события в календаре вручную.')+pb('ics','Скачать календарь .ics'));
  const tabs=el('plusTabs');
  tabs.hidden=!r;
  if(r){
-  const sections=mode==='hall'?['Расчёт','Услуги','Бонусы','Порции','Залог','Даты','Платежи','Вопросы','База залов']:['Контакты','Сравнение','База','Платежи','Гонорар'];
+  const sections=mode==='hall'?['Минимум','Услуги','Бонусы','Порции','Залог','Даты','Платежи','Вопросы','База залов']:['Контакты','Сравнение','База подрядчиков','Платежи','Гонорар'];
   tabs.innerHTML=sections.map((name,i)=>'<button data-tab="'+i+'">'+name+'</button>').join('');
   const cards=[...plusBody.querySelectorAll(':scope > .pCard')];
-  const jump=i=>{const target=cards[i];plusBody.scrollTop+=target.getBoundingClientRect().top-plusBody.getBoundingClientRect().top-10};
-  tabs.onclick=e=>{if(e.target.dataset.tab)jump(+e.target.dataset.tab)};
-  const track=()=>{const pos=Math.max(0,cards.filter(c=>c.getBoundingClientRect().top<=plusBody.getBoundingClientRect().top+25).length-1);[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===pos)));
-   if(tabs.dataset.active!==String(pos)){tabs.dataset.active=String(pos);const t=tabs.children[pos];if(t)tabs.scrollLeft=t.offsetLeft-tabs.offsetLeft-14}};
+  let requested=null;
+  const track=()=>{
+   if(!plusBox.open)return;
+   const y=plusBody.scrollTop,max=plusBody.scrollHeight-plusBody.clientHeight;
+   const top=plusBody.getBoundingClientRect().top;
+   if(requested&&Math.abs(requested.y-y)>1)requested=null;
+   const pos=requested?.index??(y<=1?0:y>=max-1?cards.length-1:Math.max(0,cards.filter(c=>c.getBoundingClientRect().top<=top+25).length-1));
+   for(const [i,b] of [...tabs.children].entries())b.setAttribute('aria-pressed',String(i===pos));
+   const active=tabs.children[pos];
+   if(active){
+    const rect=active.getBoundingClientRect(),bar=tabs.getBoundingClientRect();
+    if(rect.left<bar.left||rect.right>bar.right)tabs.scrollLeft+=rect.left-bar.left-14
+   }
+  };
+  tabs.onclick=e=>{
+   const button=e.target.closest('[data-tab]');if(!button)return;
+   const index=Number(button.dataset.tab);
+   plusBody.scrollTop+=cards[index].getBoundingClientRect().top-plusBody.getBoundingClientRect().top-10;
+   requested={index,y:plusBody.scrollTop};track()
+  };
   plusBody.onscroll=track;track()
- }else plusBody.onscroll=null;
+ }else{tabs.replaceChildren();tabs.onclick=null;plusBody.onscroll=null}
  el('plusLive').textContent='';
  livePlus()
 }
@@ -3353,7 +3357,7 @@ function runPlus(action,i,button){
      next.rooms[j]={...x,visible:true};if(r._id)next.rooms[j]._id=r._id
     }else{
      if(data.rooms.length>=4)return plusError('Уже добавлены четыре зала.');
-     if(!confirm('Добавить зал из справочника? Несохранённые изменения открытой карточки будут отменены.'))return;
+     if(!confirm('Добавить зал из базы залов? Несохранённые изменения открытой карточки будут отменены.'))return;
      next.rooms.push({...x,visible:true})
     }
     return commitPlus(next)
@@ -3367,7 +3371,7 @@ function runPlus(action,i,button){
  const kind={charge:'charges',gift:'gifts',step:'steps',guest:'guests',vendor:'candidates'}[action];
  if(kind)plusBody.querySelector('[data-path^="'+kind+'.'+(d[kind].length-1)+'."]')?.focus();
  if(action==='pickVendor')plusBody.scrollTop=0;
- if(action==='keep')el('plusLive').textContent='Сохранено в справочнике этого браузера';
+ if(action==='keep')el('plusLive').textContent=editPlus.mode==='hall'?'Сохранено в базе залов':'Сохранено в базе подрядчиков';
  if(action==='reuse'&&mode==='item')plusBody.querySelector('[data-path="candidates.'+(d.candidates.length-1)+'.person"]')?.focus()
 }
 el('plusSave').onclick=savePlus;
@@ -3590,7 +3594,7 @@ function financeSummary(s,z,bills){
  const next=!bills.length?'Всё оплачено':!first?'Сроки не указаны':(first.due<todayISO()?'Просрочено · ':'')+dateString(first.due)+' · '+(day.length===1?first.name:'Платежи за день');
  const box=document.createElement('div');box.className='cashPanel';
  el('breakdown').before(box);
- box.innerHTML='<div class="cashCard screen"><div><small>Внесено</small><b>'+money(z.paid)+'</b></div><div><small>Осталось без резерва</small><b>'+money(z.due)+'</b></div><button data-go="plan"><span>'+esc(next)+'</span><strong>'+(first?money(sum(day.map(t=>t.left))):'Календарь')+' →</strong></button></div>';
+ box.innerHTML='<div class="cashCard screen"><div><small>Внесено</small><b>'+money(z.paid)+'</b></div><div><small>Осталось без резерва</small><b>'+money(z.due)+'</b></div><button data-go="plan"><span>'+esc(next)+'</span><strong>'+(first?money(sum(day.map(t=>t.left))):'Календарь доплат')+' →</strong></button></div>';
  box.append(el('breakdown'))
 }
 function comparisonBadges(optionsData){
@@ -3640,7 +3644,7 @@ function compactRows(s,z){
   const pay=line.querySelector('[data-pay]');
   pay.hidden=!bill||!z.valid;
   pay.dataset.step=bill?.stepIndex??-1;
-  pay.textContent=bill?.stepIndex>=0?'Внести взнос':'Внести оплату';
+  pay.textContent='Внести оплату';
   const rest=!a?'Проверьте поля':a.left<0?'Проверьте взнос':!a.left?(a.paid?'Оплачено':a.gift?'В подарок':'Указать цену'):'Осталось '+money(a.left);
   const title=el('compact'+i);
   title.innerHTML='<span class="cName">'+esc(t.name||'Укажите название')+(t.plus?.person?'<small>'+esc(t.plus.person)+'</small>':'')+'</span>'+
@@ -3656,19 +3660,34 @@ function displayLine(i,open){
  if(open){const input=el('x'+i+'name');input.focus();input.select()}
  else el('compact'+i).focus({preventScroll:true})
 }
-const routeNames={top:'Обзор',parameters:'Параметры',sc:'Сравнение',halls:'Залы',costs:'Расходы',plan:'Платежи',guests:'Гости',analysis:'Анализ',help:'Помощь',view:'Настроить вид',more:'Ещё'};
-const routePaths={top:'M3 11 12 3 21 11 M5 10v11h14V10 M10 21v-7h4v7',parameters:'M4 5h16M4 12h16M4 19h16 M8 3v4m8 3v4m-6 3v4',sc:'M4 20V4h6v16z M14 20V9h6v11z',halls:'M2 19h20M4 16h16a8 8 0 0 0-16 0M12 8V5m-2 0h4',costs:'M20 9V6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h15V9H4M20 12h-6v4h6M5 6l11-3v3',plan:'M4 5h16v16H4z M4 10h16M8 3v4m8-4v4M9 15l2 2 4-4',more:'M5 12h.2M12 12h.2M19 12h.2',guests:'M3 21v-2a6 6 0 0 1 12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 4q6 3 0 7m1 3q5 1 4 7',analysis:'M3 3v18h18M8 16v-4m5 4V5m5 11V8',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17v.2',view:'M4 6h16M4 12h16M4 18h16M9 4v4m6 2v4m-6 2v4'};
+const routeNames={top:'Обзор',parameters:'Параметры',sc:'Сравнение',halls:'Залы',costs:'Расходы',plan:'Доплаты',guests:'Гости',analysis:'Анализ',help:'Помощь',view:'Настроить вид',more:'Ещё'};
+const routePaths={top:'M3 11 12 3 21 11 M5 10v11h14V10 M10 21v-7h4v7',parameters:'M8 5H5v16h14V5h-3M8 3h8v4H8zM9 12h6M9 16h4',sc:'M4 20V4h6v16z M14 20V9h6v11z',halls:'M2 19h20M4 16h16a8 8 0 0 0-16 0M12 8V5m-2 0h4',costs:'M20 9V6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h15V9H4M20 12h-6v4h6M5 6l11-3v3',plan:'M4 5h16v16H4z M4 10h16M8 3v4m8-4v4M9 15l2 2 4-4',more:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',guests:'M3 21v-2a6 6 0 0 1 12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 4q6 3 0 7m1 3q5 1 4 7',analysis:'M3 3v18h18M8 16v-4m5 4V5m5 11V8',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17v.2',view:'M4 6h16M4 12h16M4 18h16M9 4v4m6 2v4m-6 2v4'};
+const routeTitles={...routeNames,...viewLabels,parameters:'Параметры свадьбы',guests:'Список гостей',analysis:'Анализ и рекомендации',help:'Помощь и инструкция'};
 function routeButton(k){
- return '<button data-go="'+k+'" title="'+routeNames[k]+'" aria-label="'+routeNames[k]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='more'?3.5:1.75)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+routePaths[k]+'"/></svg><span>'+routeNames[k]+'</span></button>'
+ return '<button data-go="'+k+'" title="'+routeTitles[k]+'" aria-label="'+routeNames[k]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+routePaths[k]+'"/></svg><span>'+routeNames[k]+'</span></button>'
 }
 function drawRoutes(){
+ const shortcuts=document.querySelector('.intro nav');
+ for(const a of shortcuts.querySelectorAll('a'))a.remove();
+ for(const k of userView.order){
+  const link=document.createElement('a');
+  link.href='#'+k;link.textContent=routeNames[k];link.title=routeTitles[k];
+  link.onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();goToBlock(k)}};
+  shortcuts.insertBefore(link,shortcuts.querySelector('.fastAdd'))
+ }
  el('railRoutes').innerHTML=['top','parameters',...userView.order,'guests','analysis','help','view'].map(routeButton).join('');
  el('dock').innerHTML=['top','halls','costs','plan','more'].map(routeButton).join('');
  showRoute()
 }
 function showRoute(){
  const blocks=['parameters',...userView.order,'analysis','help'];
- const current=blocks.find(k=>{const target=el(k),rect=target.getBoundingClientRect();return target.open&&rect.top<innerHeight*.44&&rect.bottom>100})||'top';
+ const chosen=document.activeElement?.closest('summary')?.parentElement;
+ // A short section at the bottom cannot always align with the top of the viewport.
+ const selected=chosen?.open&&blocks.includes(chosen.id)&&chosen.getBoundingClientRect().top>=-1&&chosen.getBoundingClientRect().top<innerHeight-60;
+ const current=selected?chosen.id:window.scrollY<=1?'top':blocks.find(k=>{const target=el(k),rect=target.getBoundingClientRect();return target.open&&rect.top<innerHeight*.44&&rect.bottom>100})||'top';
+ for(const link of document.querySelectorAll('.intro nav a')){
+  if(link.hash==='#'+current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')
+ }
  for(const b of document.querySelectorAll('#railRoutes button,#dock button')){
   const active=b.dataset.go===current||b.dataset.go==='more'&&!['top','halls','costs','plan'].includes(current);
   if(active)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current')
@@ -3688,11 +3707,11 @@ function goToBlock(k){
  if(k==='more'){
   quickForm('Ещё','<div class="moreRoutes">'+['parameters','sc','guests','analysis','help','view'].map(routeButton).join('')+'</div><button type="button" class="main fastAdd">+ Добавить расход</button>','');
  }else if(k==='guests'){if(!readOnlyView())openPlus('guests')}
- else if(k==='view')el('viewButton').click();
+ else if(k==='view')openView();
  else{
   const target=el(k);
   if(k!=='top')target.open=true;
-  (target.querySelector('summary')||target).focus({preventScroll:true});target.scrollIntoView({block:'start'})
+  (target.querySelector('summary')||target).focus({preventScroll:true});target.scrollIntoView({block:'start'});requestRoute()
  }
 }
 document.addEventListener('click',e=>{
@@ -3714,5 +3733,5 @@ personal.load();
 const backTop=el('backTop');
 new IntersectionObserver(([entry])=>{
  backTop.hidden=entry.isIntersecting||entry.boundingClientRect.top>=0;
-}).observe(document.querySelector('nav'));
+}).observe(document.querySelector('.intro'));
 </script></body></html>
