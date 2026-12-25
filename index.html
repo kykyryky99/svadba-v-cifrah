@@ -30,19 +30,24 @@ details.section>summary h2{display:inline;color:#282b2d;vertical-align:middle}
 details.section>summary small{font:500 15px/1.45 'Segoe UI',sans-serif;letter-spacing:normal;color:var(--ink);max-width:100%;overflow-wrap:anywhere;vertical-align:middle}
 .hall-intro{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
 .hall-intro p{margin:0;max-width:800px}
-.hall-intro .room-actions{flex-shrink:0}
-@media(max-width:980px){.hall-intro{flex-direction:column;align-items:stretch;gap:10px}.hall-intro .room-actions{justify-content:space-between}}
+.hall-intro #addRoom{flex-shrink:0;min-height:44px}
+@media(max-width:740px){.hall-intro{flex-direction:column;align-items:stretch;gap:10px}}
 @media(max-width:740px){details.section>summary{padding:12px 14px}details.section>summary small{display:block;margin:4px 0 0 21px;font-size:14px}}
 #calendar{margin-top:14px}
 #calendar tfoot th,#calendar tfoot td{background:#e5eee7;color:var(--ink);border-top:2px solid #76968b;border-bottom:0;font-size:inherit;font-weight:650;white-space:nowrap}
 #calendar tfoot td:nth-child(4){font-weight:750}
 @media print{#calendar tfoot{display:table-row-group}#calendar tbody tr:last-child{break-after:avoid}#calendar tfoot th,#calendar tfoot td{font-size:9pt;color:#111;background:white;border-color:#444}}
 @media print{#plan{display:block!important}#plan>summary{display:block;padding:0;border:0;background:white}#plan>summary h2{color:black}#plan>summary small{display:none}#calendar{margin-top:6px}}
-.room-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.room-actions small{font-variant-numeric:tabular-nums;margin-right:4px}
+.room-count{white-space:nowrap;font-variant-numeric:tabular-nums}
+.viewOnly .room-picker{display:none}
 .room-picker{margin-top:14px}
-.room-picker .spread{margin-bottom:8px;font-size:14px;color:var(--ink)}
-.room-picker .all-rooms{color:var(--ink);border:none;background:none;text-decoration:underline;text-underline-offset:3px;padding:5px 0}
+.room-picker .spread{margin-bottom:8px;min-height:28px;font-size:14px;color:var(--ink);gap:4px 10px;justify-content:space-between}
+.room-picker-title{line-height:1.35}
+@media(max-width:370px){
+ .room-picker .spread{font-size:13px;column-gap:5px}
+ .room-picker .all-rooms{font-size:13px}
+}
+.room-picker .all-rooms{margin-left:auto;min-height:40px;margin-block:-6px;color:var(--ink);border:none;background:none;text-decoration:underline;text-underline-offset:3px;padding:5px 0}
 .room-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:9px}
 .room-choices button{display:flex;align-items:center;text-align:left;gap:9px;min-height:44px;background:var(--white);font-weight:500;overflow-wrap:anywhere}
 .room-choices button::before{content:'';flex:none;width:17px;height:17px;border-radius:5px;border:1px solid #989e97;text-align:center;line-height:17px;background:white}
@@ -869,8 +874,8 @@ body:has(#quickBox[open]){overflow:hidden}
 <div class="intro spread"><div><div id="badge" class="kicker"></div><h1 id="estimateHeading">Бюджет свадьбы</h1><div id="saveState" class="screen" role="status" aria-atomic="true"></div></div><nav aria-label="Разделы сметы"><button class="main fastAdd">+ Добавить расход</button></nav></div>
 <details class="section screen" id="parameters"><summary><h2>Параметры свадьбы<small id="paramText"></small></h2></summary><div class="surface setup" id="setup"></div><div class="pBar screen"><button data-plus="guests">Список гостей</button><button data-plus="versions">План и изменения</button><button data-plus="memo">Личные заметки</button><button class="downloadEstimate" aria-haspopup="dialog" aria-controls="report" title="Скачать PDF / Excel" disabled>Скачать PDF / Excel</button><small id="guestNote"></small><small id="baselineNote"></small></div></details><div role="status" id="msg"></div>
 <div id="error" role="alert"></div><div id="starter" class="screen" hidden><div><h3>Начнём планирование свадьбы</h3><p>Проверьте параметры свадьбы и добавьте цены площадки или подрядчиков.</p></div><div class="row"><button data-go="parameters">Параметры свадьбы</button><button id="startHall" class="main">Заполнить банкетный зал</button></div></div><div id="dash" aria-live="polite"></div>
-<details id="sc" class="section chapter screen"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="13" rx="1.5"/><rect x="14" y="7" width="7" height="13" rx="1.5"/><path d="M5.5 8h2m9 3h2"/></svg><h2>Сравнение вариантов<small id="compareMeta"></small></h2></summary><div class="hintline"><span id="comparisonHint">Выберите зал и число гостей для сметы. В суммы включён резерв.</span> <button type="button" class="how" data-tip="guests" aria-label="Как считать гостей" aria-haspopup="dialog"></button></div><div class="room-picker" role="group" aria-label="Залы для сравнения"><div class="spread"><b>Залы для сравнения</b><button class="all-rooms" data-show-all aria-controls="venues variants">Показать все</button></div><div class="room-choices"></div></div><div id="variants" class="multi screen"></div><p id="switchTip" class="hint"></p></details>
-<details id="halls" class="section chapter screen"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16a9 9 0 0 1 18 0H3ZM2 19h20M12 7V4m-1.6 0h3.2M7 12.5a5 5 0 0 1 2.5-2.2"/></svg><h2>Банкет и аренда<small id="hallTotal"></small></h2></summary><div class="hall-intro"><div class="hintline">Укажите только то, за что платите площадке. <button type="button" class="how" data-tip="halls" aria-label="Как сравнивать залы" aria-haspopup="dialog"></button></div><div class="room-actions"><small id="roomCount" role="status"></small><button class="main" id="addRoom" aria-controls="venues">+ Добавить зал</button></div></div><div class="room-picker" role="group" aria-label="Залы для сравнения"><div class="spread"><b>Залы для сравнения</b><button class="all-rooms" data-show-all aria-controls="venues variants">Показать все</button></div><div class="room-choices"></div></div>
+<details id="sc" class="section chapter screen"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="13" rx="1.5"/><rect x="14" y="7" width="7" height="13" rx="1.5"/><path d="M5.5 8h2m9 3h2"/></svg><h2>Сравнение вариантов<small id="compareMeta"></small></h2></summary><div class="hintline"><span id="comparisonHint">Выберите зал и число гостей для сметы. В суммы включён резерв.</span> <button type="button" class="how" data-tip="guests" aria-label="Как считать гостей" aria-haspopup="dialog"></button></div><div class="room-picker" role="group" aria-label="Залы для сравнения"><div class="spread"><b class="room-picker-title" role="status" aria-atomic="true">Залы для сравнения <span class="room-count"></span></b><button type="button" class="all-rooms" data-show-all hidden aria-controls="venues variants">Показать все</button></div><div class="room-choices"></div></div><div id="variants" class="multi screen"></div><p id="switchTip" class="hint"></p></details>
+<details id="halls" class="section chapter screen"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16a9 9 0 0 1 18 0H3ZM2 19h20M12 7V4m-1.6 0h3.2M7 12.5a5 5 0 0 1 2.5-2.2"/></svg><h2>Банкетные залы<small id="hallTotal"></small></h2></summary><div class="hall-intro"><div class="hintline">Укажите только то, за что платите площадке. <button type="button" class="how" data-tip="halls" aria-label="Как сравнивать залы" aria-haspopup="dialog"></button></div><button type="button" class="main" id="addRoom" aria-controls="venues">+ Добавить зал</button></div><div class="room-picker" role="group" aria-label="Залы для сравнения"><div class="spread"><b class="room-picker-title" role="status" aria-atomic="true">Залы для сравнения <span class="room-count"></span></b><button type="button" class="all-rooms" data-show-all hidden aria-controls="venues variants">Показать все</button></div><div class="room-choices"></div></div>
 <div class="duo screen" id="venues"></div>
 <button type="button" class="screen" id="compareHalls" aria-controls="sc" hidden>Сравнение вариантов ↑</button>
 <details><summary>Как учитываются минимальный заказ и аванс</summary><ol><li>Минимум по меню. Сначала сумма меню увеличивается до минимума, затем начисляется процент на полученную сумму.</li><li>Минимум по меню с сервисом. Процент начисляется на фактическое меню. Сравниваем их сумму с минимумом, добираем разницу. Затем добавляем сборы и аренду.</li><li>Минимум по всему счёту. Сервис считается от фактического меню. Сравниваем сумму всех позиций с минимумом.</li><li>Меню и выбранные услуги. Отметьте, какие доплаты входят в минимум и начислять ли обслуживание на добор. Состав базы обслуживания настраивается отдельно.</li></ol><p>Если условия неизвестны, выберите «Условия неизвестны». При ненулевом минимуме вы увидите предварительный расчёт по наиболее дорогому варианту. Минимум учитывается по меню, а обслуживание начисляется сверху. Если минимального заказа нет, укажите 0 ₽. Сбор со взрослого вводится в рублях. Оплату за фиксированное количество бутылок можно включить в прочие расходы зала.</p><p>Внесённый аванс уже входит в сумму договора. Залог отмечайте в условиях зала, он не увеличивает итог. Возможные потери при отмене учитывайте отдельно. Если при смене зала уже внесённый платёж не вернут, добавьте его отдельной оплаченной строкой в новой смете. Пакеты и нестандартные формулы сверяйте с менеджером.</p></details></details>
@@ -883,8 +888,8 @@ body:has(#quickBox[open]){overflow:hidden}
 <div class="guidance-panel">
 <details id="analysis"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/></svg><h2>Анализ и рекомендации<small class="subline" id="shortAdvice"></small></h2></summary><div id="sense"></div></details>
 <details id="help"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.7 2.5c-1.2.8-1.7 1.1-1.7 2.4m0 3h.01"/></svg><h2>Помощь и инструкция</h2></summary>
-<div class="help-content"><h3>С чего начать</h3><p>В примере все цены вымышлены. Нажмите «Новая смета» слева или в верхнем меню «•••». На телефоне в нижнем меню кнопка «Ещё» открывает разделы сметы. Заполните начальные параметры или пропустите этот шаг. Название, например «Свадьба Ивановых», можно изменить в разделе «Параметры свадьбы». Оно появится в заголовке, в печатной версии и в имени файла JSON. Для разных пар сохраняйте сметы в отдельные файлы. Задайте лимит, резерв и дату свадьбы. Укажите два варианта числа взрослых. Если состав один, повторите число. Включите молодожёнов, если для них оплачивается меню. Разное число детей можно задать в списке гостей.</p><h3>Как сравнить предложения</h3><p>В «Банкет и аренда» нажмите «Услуги, бонусы и платежи». Сервис можно начислять на меню вместе с арендой или на отдельные услуги. Для особых условий минимального заказа выберите «Меню и выбранные услуги». Свяжите бонус с расходом, чтобы он уменьшил стоимость. Кнопка «Копировать зал» позволяет сравнить другую дату.</p><h3>Как учитывать гостей, оплаты и подрядчиков</h3><p>В параметрах откройте «Список гостей». После сохранения подтвердившие попадут в первый вариант, а те, кто думает, добавятся во второй. Число гарантированных порций указывается в условиях зала. В строке расхода откройте «Варианты и платежи», чтобы добавить кандидатов, график взносов или гонорар. Оплаченные взносы уже входят в поле «Внесено». Не вводите их повторно.</p><h3>Как согласовать изменения</h3><p>Сохраните исходные суммы в «План и изменения» до правок. В меню выберите «Доплаты». В разделе «Календарь доплат» нажмите «Напоминания», чтобы скачать даты для календаря телефона. JSON содержит контакты, гостей и варианты. Для пересылки итогов выберите PDF. Личные заметки, база залов и база подрядчиков остаются на устройстве.</p>
-<h3>Как сравнить площадки</h3><p>Заполните «Банкет и аренда». Добавьте до четырёх залов и отметьте те, которые хотите сравнить. На телефоне откройте «Ещё» внизу экрана и выберите «Сравнение». В разделе «Сравнение вариантов» выберите зал и число гостей для сметы и календаря. Скрытые залы остаются в файле. Бонусы зала действуют только для выбранного варианта.</p>
+<div class="help-content"><h3>С чего начать</h3><p>В примере все цены вымышлены. Нажмите «Новая смета» слева или в верхнем меню «•••». На телефоне в нижнем меню кнопка «Ещё» открывает разделы сметы. Заполните начальные параметры или пропустите этот шаг. Название, например «Свадьба Ивановых», можно изменить в разделе «Параметры свадьбы». Оно появится в заголовке, в печатной версии и в имени файла JSON. Для разных пар сохраняйте сметы в отдельные файлы. Задайте лимит, резерв и дату свадьбы. Укажите два варианта числа взрослых. Если состав один, повторите число. Включите молодожёнов, если для них оплачивается меню. Разное число детей можно задать в списке гостей.</p><h3>Как сравнить предложения</h3><p>В разделе «Банкетные залы» нажмите «Услуги, бонусы и платежи». Сервис можно начислять на меню вместе с арендой или на отдельные услуги. Для особых условий минимального заказа выберите «Меню и выбранные услуги». Свяжите бонус с расходом, чтобы он уменьшил стоимость. Кнопка «Копировать зал» позволяет сравнить другую дату.</p><h3>Как учитывать гостей, оплаты и подрядчиков</h3><p>В параметрах откройте «Список гостей». После сохранения подтвердившие попадут в первый вариант, а те, кто думает, добавятся во второй. Число гарантированных порций указывается в условиях зала. В строке расхода откройте «Варианты и платежи», чтобы добавить кандидатов, график взносов или гонорар. Оплаченные взносы уже входят в поле «Внесено». Не вводите их повторно.</p><h3>Как согласовать изменения</h3><p>Сохраните исходные суммы в «План и изменения» до правок. В меню выберите «Доплаты». В разделе «Календарь доплат» нажмите «Напоминания», чтобы скачать даты для календаря телефона. JSON содержит контакты, гостей и варианты. Для пересылки итогов выберите PDF. Личные заметки, база залов и база подрядчиков остаются на устройстве.</p>
+<h3>Как сравнить площадки</h3><p>В разделе «Банкетные залы» добавьте до четырёх залов и отметьте те, которые хотите сравнить. Чтобы вернуть скрытые залы, нажмите «Показать все». На телефоне откройте «Ещё» внизу экрана и выберите «Сравнение». В разделе «Сравнение вариантов» выберите зал и число гостей для сметы и календаря. Скрытые залы остаются в файле. Бонусы зала действуют только для выбранного варианта.</p>
 <h3>Расходы и платежи</h3><p>В разделе «Остальные расходы» найдите статью по названию или имени подрядчика. Кнопка «Добавить расход» открывает форму с выбором категории. Внутри категории кнопка «Добавить строку» сразу создаёт статью. Нажмите на строку, чтобы изменить цену, срок и аванс. Кнопка «Готово» свернёт поля. Изменения в общей смете нужно применить.</p><p>Кнопка «Внести оплату» в календаре и карточке расхода записывает уже совершённый платёж. Укажите сумму или оставьте весь остаток. Если в графике несколько взносов, выберите нужную дату в календаре. Частичная оплата уменьшает только этот взнос.</p><h3>Категории расходов</h3><p>В разделе «Остальные расходы» добавьте свою категорию или откройте «Категории расходов», чтобы изменить название или удалить категорию вместе с её расходами. В совместной смете изменения видны участникам после применения.</p>
 <h3>Настроить вид</h3><p>В верхнем меню «•••» выберите «Настроить вид», чтобы изменить порядок и цвета разделов. Настройки действуют только в вашем браузере. При открытии сметы все разделы свёрнуты. Нажмите на заголовок, чтобы раскрыть раздел. Чтобы вернуть исходный вид, нажмите «Сбросить» и «Сохранить вид».</p><h3>Шаблоны</h3><p>На вкладке «Шаблоны» можно сохранить оформление вместе с названиями категорий, статей и способом расчёта. Выбранный основной шаблон действует для новых смет в этом браузере. В уже открытой смете можно перенести только вид. Для резервной копии данных используйте JSON.</p>
 <h3>Как считаются платежи</h3><p>Резерв начисляется на полную стоимость до вычета авансов. Расчёты округляются до копеек. Каждый срок относится к остатку по одной строке. Промежуточные платежи добавляйте в деталях статьи. Для напоминаний выгрузите сроки в календарь телефона.</p>
@@ -1158,12 +1163,18 @@ function updatePickers(s,ids){
    btn.setAttribute('aria-disabled',String(last));
    btn.title=last?'Оставьте хотя бы один зал':(v.visible?'Скрыть':'Показать')+' зал '+letters[i]
   });
-  picker.querySelector('.all-rooms').disabled=ids.length===s.rooms.length
+  const count=picker.querySelector('.room-count'),text='· '+ids.length+' из '+s.rooms.length;
+  if(count.textContent!==text)count.textContent=text;
+  picker.querySelector('.all-rooms').hidden=ids.length===s.rooms.length
  }
 }
 function filterRooms(button){
- const s=data,top=button.getBoundingClientRect().top;
- if(button.hasAttribute('data-show-all')){
+ const s=data,all=button.hasAttribute('data-show-all');
+ // The show-all button disappears on refresh. Anchor the viewport to the room list instead.
+ const anchor=all?button.closest('.room-picker').querySelector('.room-choices'):button;
+ const top=anchor.getBoundingClientRect().top;
+ const restoreFocus=all&&document.activeElement===button?anchor.children[s.rooms.findIndex(v=>!v.visible)]:null;
+ if(all){
   s.rooms.forEach(v=>v.visible=true)
  }else{
   const i=Number(button.dataset.room),v=s.rooms[i];
@@ -1180,7 +1191,8 @@ function filterRooms(button){
   }
  }
  mark();refresh();
- window.scrollBy(0,button.getBoundingClientRect().top-top)
+ restoreFocus?.focus({preventScroll:true});
+ window.scrollBy(0,anchor.getBoundingClientRect().top-top)
 }
 function emptyRoom(i){
  return {visible:true,name:roomLabel(i),...Object.fromEntries(keys.map(k=>[k,0])),due:'',bonus:''}
@@ -1917,7 +1929,7 @@ function mark(){dirty=true;personal.write()}
 function reason(s,h,n,j=s.second){const v=s.rooms[h];return v.cap>0&&n+childrenAt(s,j)>v.cap?'Недостаточно мест':''}
 function delta(x){return (x<0?'Сверх лимита на ':x>0?'В запасе ':'Ровно в лимит')+(x?money(Math.abs(x)):'')}
 function panel(s,z){
- const names=['Банкет и аренда',...groupsOf(s).map(c=>c.name),'Резерв'];
+ const names=['Банкетный зал',...groupsOf(s).map(c=>c.name),'Резерв'];
  const parts=[...z.parts,z.reserve];
  const over=z.payments.filter(t=>t.left<0);
  const warnings=[];
@@ -1960,7 +1972,6 @@ function refresh(){
  const ids=visibleIds(s);
  Array.from(el('venues').children).forEach((box,i)=>box.hidden=!s.rooms[i].visible);
  el('venues').style.gridTemplateColumns=ids.length>1?'':'1fr';
- el('roomCount').textContent='Показано залов · '+ids.length+' из '+s.rooms.length+(s.rooms.length===letters.length?' · Максимум 4':'');
  el('addRoom').hidden=s.rooms.length>=letters.length;
  updatePickers(s,ids);dashboardState();
  s.rooms.forEach(updateRoomExtras);
@@ -1994,7 +2005,7 @@ function refresh(){
  el('paramText').textContent=[s.limit?'Лимит '+money(s.limit):'',s.day?dateString(s.day):''].filter(Boolean).join(' · ');
  el('otherTotal').textContent=money(rnd(z.base-z.room.full));
  el('starter').hidden=!empty;
- if(empty)el('comparisonHint').textContent='Укажите стоимость в разделе «Банкет и аренда», чтобы увидеть итоги по залам.';
+ if(empty)el('comparisonHint').textContent='Укажите стоимость в разделе «Банкетные залы», чтобы увидеть итоги по залам.';
  el('compareHalls').hidden=ids.length<2||empty;
  el('compareHalls').textContent='Сравнение вариантов '+(userView.order.indexOf('sc')<userView.order.indexOf('halls')?'↑':'↓');
 
@@ -2449,7 +2460,7 @@ function buildWeddingReport(s,full,brand){
    label(humanMoney(value),x+11,y+44,14,ink,true,144)
   });
   y+=94;left('Распределение расходов',y,16,accent,true);
-  let series=['Банкет и аренда',...groupsOf(s).map(c=>c.name),'Резерв'].map((name,i)=>({name,value:[...z.parts,z.reserve][i],color:i===0?accent:i===z.parts.length?'#baa576':chartColor(i,z.parts.length+1)})).filter(row=>row.value>0);
+  let series=['Банкетный зал',...groupsOf(s).map(c=>c.name),'Резерв'].map((name,i)=>({name,value:[...z.parts,z.reserve][i],color:i===0?accent:i===z.parts.length?'#baa576':chartColor(i,z.parts.length+1)})).filter(row=>row.value>0);
   // Keep the summary on one sheet. Every group is itemised in the full report.
   if(series.length>12){
    const reserve=z.reserve?series.pop():null;
@@ -2479,7 +2490,7 @@ function buildWeddingReport(s,full,brand){
  const bills=billsFor([z.payments[0],...expenses]);
  const nameOf=t=>t.masked?'Расход без названия':t.name+(t.plus?.person?' · '+t.plus.person:'');
  function venue(){
-  section('Банкет и аренда');
+  section('Банкетные залы');
   left(v.name,y+13,16,ink,true,428);
   right(v.cap?'Мест · '+v.cap:'',553,y+12,9.5,gray,false,73);
   y+=36;
@@ -2491,11 +2502,11 @@ function buildWeddingReport(s,full,brand){
   ];
   for(const [name,rate,amount] of rows){
    if(!amount)continue;
-   if(y>740)section('Банкет и аренда');
+   if(y>740)section('Банкетные залы');
    left(name,y+10,10,ink,false,203);right(rate,384,y+10,9,gray,false,135);
    right(humanMoney(amount),551,y+10,10,ink,true,157);sep(y+18);y+=25
   }
-  if(y>670)section('Банкет и аренда');
+  if(y>670)section('Банкетные залы');
   box(42,y,511,30,pale);label('Итого за зал',51,y+19,10.5,accent,true);
   right(humanMoney(r.full),544,y+19,11,accent,true,174);y+=46;
   if(v.min){left('Минимальный заказ '+humanMoney(v.min)+' · '+(provisional(v)?'Предварительно по меню, обслуживание сверху':rules[v.rule]),y,9.5,gray);y+=18}
@@ -2554,7 +2565,7 @@ function buildWeddingReport(s,full,brand){
  }
  function details(){
   const items=expenses.filter(t=>t.amt||t.paid||t.gift||t.photos?.length);
-  const groups=[['Банкет и аренда',[z.payments[0]]],...groupsOf(s).map(({name,id:g})=>[name,items.filter(t=>t.g===g)])].filter(([,list])=>list.length);
+  const groups=[['Банкетный зал',[z.payments[0]]],...groupsOf(s).map(({name,id:g})=>[name,items.filter(t=>t.g===g)])].filter(([,list])=>list.length);
   if(784-y<210)section('Расходы по статьям');
   else {y+=25;left('Расходы по статьям',y,16,accent,true);y+=16}
   tableHead();
@@ -2713,7 +2724,7 @@ function messageForChat(){
  lines.push('Итого с резервом — '+money(z.total));
  if(data.limit)lines.push('Лимит — '+money(data.limit),delta(z.free));
  lines.push('','Расходы по категориям');
- z.parts.forEach((value,i)=>{if(value)lines.push((i?groupsOf(data)[i-1].name:'Банкет и аренда')+' — '+money(value))});
+ z.parts.forEach((value,i)=>{if(value)lines.push((i?groupsOf(data)[i-1].name:'Банкетный зал')+' — '+money(value))});
  if(z.reserve)lines.push('Резерв '+data.buffer+'% — '+money(z.reserve));
  lines.push('','Уже внесено — '+money(z.paid),'Осталось оплатить — '+money(z.due));
  const due=billsFor(z.payments).filter(t=>t.left>0&&t.due).map(t=>t.due).sort()[0];
@@ -2812,7 +2823,7 @@ el('sendReport').onclick=async()=>{
 
 // End PDF scripts
 // View preferences stay in this browser, separate from the estimate and its exports.
-const viewLabels={sc:'Сравнение вариантов',halls:'Банкет и аренда',costs:'Остальные расходы',plan:'Календарь доплат'};
+const viewLabels={sc:'Сравнение вариантов',halls:'Банкетные залы',costs:'Остальные расходы',plan:'Календарь доплат'};
 const sections=Object.keys(viewLabels);
 const palettes={
  emerald:['Изумрудная','#1d4841','#e6eeea','#b4c9bf','#f2ce90'],
@@ -3137,7 +3148,7 @@ function itemEditor(s,r,d){
  pGrid(pn('candidates.'+i+'.price','Цена, ₽',1e7)+'<label>Фото<input type="file" accept="image/*" data-shot="'+i+'"></label>')+'<div class="pBar">'+pb('pickVendor','Выбрать',i,'main')+pb('dropVendor','Удалить',i)+'</div></div>').join('')+
  pb('vendor','+ Добавить кандидата'))+libraryEditor('item')+
  stepsEditor(r,d)+pCard('Гонорар организатора',pc('fee','Считать процент вместо цены статьи')+
- (d.fee?pGrid(pn('rate','Ставка, %',100)+pn('minimum','Не меньше, ₽'))+helpPlus('Выберите базу расчёта. Резерв, возвратный залог и другие процентные гонорары не учитываются.')+pc('includeHall','Банкет и аренда')+s.items.map((x,i)=>x===r||x.plus?.fee?'':'<label class="pTick"><input type="checkbox" data-fee="'+i+'" '+(d.include?.includes(x.ref)?'checked':'')+'>'+esc(x.name)+'</label>').join(''):''))
+ (d.fee?pGrid(pn('rate','Ставка, %',100)+pn('minimum','Не меньше, ₽'))+helpPlus('Выберите базу расчёта. Резерв, возвратный залог и другие процентные гонорары не учитываются.')+pc('includeHall','Банкетный зал')+s.items.map((x,i)=>x===r||x.plus?.fee?'':'<label class="pTick"><input type="checkbox" data-fee="'+i+'" '+(d.include?.includes(x.ref)?'checked':'')+'>'+esc(x.name)+'</label>').join(''):''))
 }
 function guestTotals(g){
  return [0,1,2].map(j=>g.filter(x=>x.status===j).reduce((a,x)=>[a[0]+x.a,a[1]+x.k],[0,0]))
