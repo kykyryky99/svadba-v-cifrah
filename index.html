@@ -327,7 +327,7 @@ footer{margin-top:14px;padding-top:10px}
  #report .report-bottom button{width:100%}
  #report .report-bottom small{max-width:100%}
 }
-@media(max-width:385px){#exportPDF span{display:none}#fileTools>button{padding:10px 7px;font-size:13px}}
+@media(max-width:385px){#fileTools>button{padding:10px 7px;font-size:13px}}
 
 /* End PDF styles */
 #shareEstimate{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;color:var(--ink);border-color:#85a39b;background:#f1f7f3}
@@ -395,8 +395,14 @@ footer{margin-top:14px;padding-top:10px}
  header:has(#teamPreview) .brand svg{width:31px}
 }
 #fileTools{margin-left:auto}
+#spreadsheetInfo{padding:16px;border:1px solid var(--line);border-radius:13px;background:#fff}
+#spreadsheetInfo h3{color:var(--ink);font-size:17px}
+#spreadsheetInfo ul{padding-left:19px;margin:9px 0 0;font-size:15px}
+#spreadsheetInfo li{margin:5px 0}
+#spreadsheetInfo li::marker{color:var(--ink)}
+#spreadsheetInfo .hint{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
 #shareFormats{display:flex;padding:4px;gap:4px;background:#eeeee7;border-radius:12px;margin:14px 0}
-#shareFormats button{flex:1;padding:10px 6px;border:0;background:transparent;color:var(--ink)}
+#shareFormats button{flex:1;min-height:42px;padding:10px 6px;border:0;background:transparent;color:var(--ink)}
 #shareFormats button[aria-pressed=true]{background:var(--white);box-shadow:0 1px 5px #163c3620}
 #shareText{width:100%;display:block;min-height:170px;height:clamp(170px,33dvh,265px);resize:vertical;font:15px/1.5 'Segoe UI',sans-serif;color:#223a35;background:#f7f6f1;border:1px solid var(--line);border-radius:11px;padding:12px;margin:6px 0 12px}
 #shareText:focus-visible{outline:2px solid #b37a46}
@@ -405,8 +411,8 @@ footer{margin-top:14px;padding-top:10px}
 #report.sharing .report-bottom{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
 #report.sharing #reportHint{grid-column:1/-1;max-width:none;line-height:1.45}
 #report.sharing #reportSummary{display:none}
-#report.sharing #reportChoices{margin-top:0}
-#report.sharing #reportChoices legend{display:none}
+#report #reportChoices{margin-top:0}
+#report #reportChoices legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media screen and (max-width:1160px){
  header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
  #fileTools{grid-column:1/-1;grid-row:2;margin-left:0;justify-self:start}
@@ -417,7 +423,7 @@ footer{margin-top:14px;padding-top:10px}
  #shareEstimate span{display:none}
  #report.sharing .report-bottom button{padding:10px 6px;font-size:13px}
 }
-@media(max-width:365px){#reportHeading{font-size:24px}.brand{font-size:20px;gap:6px}}
+@media(max-width:365px){#fileTools{gap:4px}#fileTools>button{padding-inline:6px}#reportHeading{font-size:24px}.brand{font-size:20px;gap:6px}}
 
 /* The four working sections share a frame. Only their contents are inset. */
 .chapter>summary>svg{display:none}
@@ -619,37 +625,242 @@ dialog.pref-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 }
 @media(max-width:370px){.intro nav{gap:8px;font-size:13px}.cat-tools{justify-content:flex-start}.pref-row{grid-template-columns:24px minmax(0,1fr) 76px}}
 
+#plusBox{width:min(94vw,730px);max-width:96vw;height:auto;max-height:92dvh;background:var(--white);border:0;border-radius:20px;box-shadow:0 12px 64px #0e373b33;color:inherit;padding:0;overflow:hidden}
+#plusTabs:not([hidden]){display:flex;gap:6px;flex-shrink:0;overflow:auto;padding:9px 14px;background:#edf3ef;scrollbar-width:thin}
+#plusTabs button{flex:none;padding:9px 12px;border-color:transparent;border-radius:20px;font-size:13px}
+#plusTabs button[aria-pressed=true]{background:var(--ink);color:white}
+#parameters>.pBar{padding:0 18px 16px;margin:0}
+#plusTabs:focus{outline:none}
+#plusTabs button:focus-visible{outline-offset:-3px}
+#plusBox .pTop{background:#f4f7f5}
+#plusBody .pCard{scroll-margin:10px}
+#plusBox .pSub .pTick{margin-top:5px}
+#plan>.pBar{margin:8px 0}
+.pItem{margin-top:-3px;padding-bottom:3px}
+.pTiny{background:#edf4ef;padding:7px 12px;text-decoration:none}
+@media(max-width:540px){
+ #parameters>.pBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 13px 13px}
+ #parameters>.pBar button{padding-inline:6px;font-size:13px}
+ #parameters>.pBar small{grid-column:1/-1}
+ #venues .room>.pBar button{flex:1 1 124px;padding:8px}
+}
+#plusBox[open]{display:flex;flex-direction:column}
+#plusBox::backdrop{background:#102e2bcc}
+#plusBox h2{font-size:clamp(21px,4vw,30px);overflow-wrap:anywhere}
+#plusBox .pTop,#plusBox .pBottom{padding:16px 21px;flex-shrink:0}
+#plusBox .pTop{border-bottom:1px solid var(--line)}
+#plusBox .pBottom{border-top:1px solid var(--line)}
+#plusBody{padding:15px 20px;overflow:auto;overscroll-behavior:contain}
+.pCard{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff;margin-bottom:12px;min-width:0;overflow-wrap:anywhere}
+.pCard h3{color:var(--ink);margin-bottom:10px;font-size:17px}
+.pCard h4{margin:12px 0 0}.pCard p,.pCard label{margin-bottom:9px}
+.pSub{border-left:3px solid #82a79d;background:#f4f7f5;padding:12px;border-radius:0 12px 12px 0;margin:12px 0;overflow-wrap:anywhere}
+.pSub img{width:128px;border-radius:12px;max-height:180px;object-fit:cover}
+.pGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:9px 0}
+.pTick{display:flex;align-items:center;gap:8px;cursor:pointer;margin:8px 0;min-height:30px}
+.pTick input{width:19px;height:19px;accent-color:var(--ink);flex:none}
+.pInfo{background:#e8f1ec;color:#16473e;font-weight:600;padding:11px 15px;border-radius:12px;margin:12px 0;overflow-wrap:anywhere}
+.pBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;overflow-wrap:anywhere}
+.pBar small,.pBar b{min-width:0;overflow-wrap:anywhere}
+.pBar small:empty{display:none}.pBar .main{margin-left:auto}
+.pTiny{border:0;background:transparent;padding:6px 2px;color:var(--ink);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.pItem{margin:0 0 10px;gap:5px 13px}.pItem small{font-size:13px}
+#plusBody textarea{font:inherit;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;resize:vertical}
+#plusError{color:#a63626;font-weight:600;font-size:14px}
+#plusLive{font-size:14px;color:var(--ink);font-weight:600}
+#plusBox .pBottom .pBar{margin-top:5px}
+#calendar tr.late td:last-child{color:#a53125;font-weight:700}
+@media(max-width:540px){#plusBox .pTop,#plusBox .pBottom,#plusBody{padding:11px 12px}.pCard{padding:11px}.pGrid{grid-template-columns:1fr}.pBar button{min-height:40px}.pItem{margin:0 0 8px}.pSub{padding:9px}#plusBox .pTop h2{font-size:21px}}
+@media print{.pBar,#plusBox{display:none!important}}
+
+/* Overview, sections and compact expenses */
+#rail,#dock{display:none}
+#quickBox{width:min(94vw,480px);max-width:96vw;max-height:92dvh;border:0;border-radius:20px;background:var(--white);padding:22px;color:inherit;box-shadow:0 12px 64px #0e373b33}
+#quickBox::backdrop{background:#10211e99}
+body:has(#quickBox[open]){overflow:hidden}
+#quickForm h2{color:var(--ink);font-size:30px}
+#quickClose{font-size:22px;padding:4px;width:40px;height:40px}
+#quickContent{margin:14px 0;display:grid;gap:12px;overflow-wrap:anywhere}
+#quickContent label{font-size:14px;color:var(--ink);display:grid;gap:5px;min-width:0}
+#quickContent input,#quickContent select{font-size:16px;width:100%;height:44px}
+#quickContent input:user-invalid{border-color:#ad3829;background:#fff2ed}
+#quickContent p,#quickContent small{font-size:14px;color:#565e58}
+.qBalance{font-size:27px;font-weight:600;color:var(--ink)}
+#quickSubmit{width:100%;min-height:46px;font-size:16px}
+#quickError:not(:empty){color:#9c3827;margin:10px 0}
+.qGrid,.moreRoutes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qRates{display:flex;align-items:end;gap:4px}
+.qRates button{flex:1;padding:10px 3px;height:44px}
+#skipStart{border:0;text-decoration:underline;text-underline-offset:3px;color:var(--ink);background:none}
+#rail button,#dock button,.moreRoutes button{color:var(--ink);display:flex;align-items:center;text-align:left;gap:10px;padding:11px 10px;font-size:14px;font-weight:500;min-height:44px}
+#rail button:not(.main),#dock button{border:0;background:transparent}
+#rail button[aria-current],#dock button[aria-current],#rail button:not(.main):hover{background:var(--tint,#e6efe8);font-weight:650}
+#rail svg,#dock svg,.moreRoutes svg{width:21px;height:21px;flex-shrink:0}
+#rail button.main{color:white;justify-content:center;gap:4px;font-weight:600;margin-top:12px}
+.cashPanel{display:grid;align-content:start;min-width:0;gap:10px}
+.cashCard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--white);border:1px solid var(--line);border-radius:17px;padding:15px 20px;overflow-wrap:anywhere}
+.cashCard small,.cashCard b{display:block;color:var(--ink)}
+.cashCard b{font-size:21px}
+.cashCard button{background:var(--tint,#edf4ef);color:var(--ink);display:flex;gap:5px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left;grid-column:1/-1;border:0;min-height:42px}
+.cashCard button:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.cashCard button span{font-weight:500}
+#calendar .payBill{display:block;padding:7px 10px;font-size:13px;color:var(--ink);margin:5px 0 0 auto;background:var(--tint,#edf4ef);white-space:normal}
+#variants .rank{font-size:13px;line-height:1.35;color:#595950}
+#variants .win{font-weight:650;color:var(--ink)}
+#variants .venuePrice{border-top:1px solid var(--line);padding-top:6px;line-height:1.45;width:100%;font-size:13px}
+.findTools,.findTools>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.findTools{margin:14px 0 5px}
+.findTools>div{flex:1 1 270px}
+#expenseFind{flex:1 1 145px;font-size:16px;min-height:44px}
+#findCount{color:var(--ink)}
+.filtered{display:none!important}
+.expenseLine{border-top:1px solid var(--line);padding:10px 0;min-width:0}
+.expenseLine .payrow{border:0;padding:0;align-items:end}
+.expenseLine .payrow label>span{display:block;font-size:13px}
+.expenseLine.editing .pItem{margin:7px 0 0}
+.expenseLine.editing .compact,.expenseLine:not(.editing) .doneLine,.expenseLine.editing .rowPay{display:none}
+.expenseLine:not(.editing){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 10px}
+.expenseLine:not(.editing) :is(.payrow,.expense){display:contents}
+.expenseLine:not(.editing) .payrow :is(label,.total,.remove),.expenseLine:not(.editing) .pItem small{display:none}
+.expenseLine:not(.editing) .photo-thumb{grid-area:1/1}
+.expenseLine .compact{grid-area:1/2;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr)) auto;gap:6px 12px;font-size:15px;align-items:center;line-height:1.35;padding:6px 4px;min-height:49px;overflow-wrap:anywhere;text-align:left;background:transparent;border:0}
+.expenseLine .compact:hover{background:var(--tint,#edf4ef)}
+.compact small{font-weight:400;display:block;font-size:13px;margin-top:3px}
+.compact .cDue{color:var(--ink);font-size:14px}
+.compact .editLabel{font-weight:500;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.expenseLine:not(.editing) .pItem{grid-area:1/3;display:flex;flex-direction:column-reverse;gap:3px;margin:0;padding:0}
+.expenseLine .rowPay,.expenseLine .doneLine{color:var(--ink);background:var(--tint,#edf4ef);padding:7px 12px;min-height:36px;font-size:13px}
+.expenseLine .doneLine{margin-left:auto}
+.expenseLine:not(.editing) .pTiny{padding:3px}
+.viewOnly :is(.fastAdd,.payBill,.rowPay,.editLabel,[data-go=guests]),.teamGate :is(#rail,#dock){display:none!important}
+.viewOnly .compact{pointer-events:none}
+@media screen and (min-width:1200px){
+ body:not(.teamGate) main{width:min(1140px,calc(100% - 254px));margin-left:max(228px,calc((100% - 920px)/2))}
+ #rail{display:block;position:fixed;top:24px;left:max(15px,calc((100% - 1340px)/2));width:184px;padding:7px;background:var(--white);border:1px solid var(--line);border-radius:17px;max-height:calc(100dvh - 48px);overflow:auto;scrollbar-width:thin}
+ #rail button{width:100%}
+ #rail #foldRail{justify-content:space-between;border-bottom:1px solid var(--line);border-radius:0;margin-bottom:6px;font-weight:650}
+ #rail #foldRail svg{width:17px}
+ .foldRail #rail{width:61px}
+ body.foldRail main{width:min(1140px,calc(100% - 120px));margin-left:max(94px,calc((100% - 1060px)/2))}
+ .foldRail #rail button{justify-content:center}
+ .foldRail #rail span{display:none}
+ .foldRail #foldRail svg{transform:rotate(180deg)}
+ .intro nav :is(a,.fastAdd){display:none}
+}
+@media screen and (min-width:741px) and (max-width:1199px){
+ .intro nav{gap:12px}
+}
+@media(max-width:980px){
+ .expenseLine .compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .compact .cName{grid-column:1/-1}
+ .compact .editLabel{display:none}
+}
+@media screen and (max-width:740px){
+ #dock{display:grid;position:fixed;z-index:16;bottom:0;left:0;right:0;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -4px 18px #162b220b}
+ #dock button{flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:5px 1px;font-size:12px;font-weight:500}
+ body.hasEdits #dock,body:has(:is(input,textarea,select):focus) #dock{display:none}
+ html{scroll-padding-bottom:85px}
+ main{margin-bottom:110px}
+ body:not(.hasEdits) #backTop,body:not(.hasEdits) #msg.loaded{bottom:calc(73px + env(safe-area-inset-bottom))}
+ .intro nav a:not(#navCompare){display:none}
+ .intro nav .fastAdd{padding:9px 10px;margin-left:auto}
+ .intro nav #viewButton{margin-left:0}
+ .cashCard{padding:12px 14px;gap:9px}
+ .cashCard b{font-size:18px}
+ .cashCard small{font-size:13px}
+ .cashCard button{padding:9px 10px;font-size:13px}
+ #dash .duo{gap:10px}
+ #quickBox{padding:16px}
+ .findTools>.fastAdd{width:100%}
+ .expenseLine:not(.editing){grid-template-columns:45px minmax(0,1fr);gap:4px 8px;padding:12px 0}
+ .expenseLine:not(.editing) .photo-thumb{align-self:start;margin-top:2px;max-width:45px;height:48px}
+ .expenseLine .compact{padding:0 0 3px;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+ .compact .cName{font-size:16px;color:var(--ink)}
+ .compact .cDue,.compact .cAmount{font-size:14px}
+ .compact .cName:after{content:' ›';color:var(--ink)}
+ .compact .cName small{display:inline;margin-left:7px}
+ .expenseLine:not(.editing) .pItem{grid-area:2/1/3/-1;flex-direction:row;justify-content:space-between;gap:3px}
+ .expenseLine :is(.rowPay,.doneLine){min-height:40px;padding:7px 9px}
+ #calendar .payBill{padding:7px;min-height:40px}
+ #calendar tr>:last-child{text-align:right}
+ #quickContent .qGrid{gap:9px}
+}
+@media(max-width:360px){#dock button{font-size:11px}.qRates{gap:2px}.moreRoutes button{padding:6px;gap:4px;font-size:13px}.qRates button{font-size:12px}.intro nav .fastAdd{font-size:13px}}
+@media print{.fastAdd,.findTools,#findCount,#rail,#dock,#quickBox,.cashCard,#calendar .payBill{display:none!important}}
+
+@media screen and (max-width:740px){
+ #gr0 .expenseLine:not(.editing):has(.photo-thumb[data-index]){grid-template-columns:80px minmax(0,1fr)}
+ #gr0 .expenseLine .photo-thumb[data-index]{max-width:80px;margin-right:0}
+ .intro nav .fastAdd{margin-left:0;margin-right:auto}
+ body:not(.hasEdits) #backTop{display:none}
+}
+@media screen and (min-width:1200px){
+ #backTop{display:none}
+ .intro nav{display:none}
+}
+@media(max-width:370px){
+ #quickContent .qGrid{grid-template-columns:1fr}
+ .compact .cAmount,.compact .cDue{font-size:13px}
+}
+@media screen and (min-width:741px) and (max-width:979px){
+ .expenseLine .payrow label>span{display:block}
+}
+
+.viewOnly .compact:disabled{opacity:1}
+.viewOnly .cName:after{display:none}
+#quickBox .qGrid:has(#qPart){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media screen and (max-width:740px) and (min-height:680px){
+ body.hasEdits:not(:has(:is(input,textarea,select):focus)) #dock{display:grid}
+ body.hasEdits:not(:has(:is(input,textarea,select):focus)) #editBar{bottom:calc(62px + env(safe-area-inset-bottom));padding-bottom:10px}
+ body.hasEdits:not(:has(:is(input,textarea,select):focus)) #backTop{display:none}
+ body.hasEdits:not(:has(:is(input,textarea,select):focus)) #msg.loaded{bottom:calc(var(--editHeight,140px) + 72px + env(safe-area-inset-bottom))}
+ html:has(body.hasEdits):not(:has(input:focus,textarea:focus,select:focus)){scroll-padding-bottom:calc(var(--editHeight,140px) + 78px + env(safe-area-inset-bottom))}
+}
+
+@media screen and (max-width:740px){
+ #variants .option{gap:4px;padding:9px}
+ #variants .option.selected{padding:8px}
+ #variants .venuePrice{padding-top:4px;line-height:1.32}
+ #variants .rank{line-height:1.25}
+ #variants .mark{padding-top:3px}
+}
 </style></head>
-<body><main><header id="top" tabindex="-1"><div class="brand"><svg viewBox="0 0 56 48" aria-hidden="true" fill="none" stroke-width="3.6"><circle cx="19" cy="28" r="15" stroke="#1d4841"/><circle cx="37" cy="28" r="15" stroke="#b57a38"/><path d="M22 13.3A15 15 0 0 1 32 20.5" stroke="#1d4841"/><path d="M28 0L29.8 5.2 35 7 29.8 8.8 28 14 26.2 8.8 21 7 26.2 5.2Z" fill="#b57a38"/></svg>Свадьба в цифрах</div><div class="file-tools" id="fileTools"><button id="new">Новая смета</button><button id="save" class="main">Сохранить</button><button id="exportPDF" aria-label="Скачать PDF" aria-haspopup="dialog"><span>Скачать </span>PDF</button><button id="moreButton" aria-label="Ещё действия" aria-expanded="false" aria-controls="fileOther">•••</button><div class="file-other" id="fileOther"><button id="open">Открыть</button><button id="example">Пример</button><button id="print">Печать</button></div></div><button id="shareEstimate" aria-label="Поделиться сметой" title="Поделиться сметой" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5 15.4 6.5M8.6 13.5l6.8 4"/></svg><span>Поделиться</span></button><input hidden type="file" id="file" accept=".json,application/json"></header>
+<body><main><header id="top" tabindex="-1"><div class="brand"><svg viewBox="0 0 56 48" aria-hidden="true" fill="none" stroke-width="3.6"><circle cx="19" cy="28" r="15" stroke="#1d4841"/><circle cx="37" cy="28" r="15" stroke="#b57a38"/><path d="M22 13.3A15 15 0 0 1 32 20.5" stroke="#1d4841"/><path d="M28 0L29.8 5.2 35 7 29.8 8.8 28 14 26.2 8.8 21 7 26.2 5.2Z" fill="#b57a38"/></svg>Свадьба в цифрах</div><div class="file-tools" id="fileTools"><button id="new">Новая смета</button><button id="save" class="main" title="Сохранить смету для продолжения работы (JSON)">Сохранить</button><button id="exportPDF" title="Скачать смету в PDF или Excel" aria-label="Скачать смету в PDF или Excel" aria-haspopup="dialog" aria-controls="report">Скачать</button><button id="moreButton" aria-label="Ещё действия" aria-expanded="false" aria-controls="fileOther">•••</button><div class="file-other" id="fileOther"><button id="open">Открыть</button><button id="example">Пример</button><button id="print">Печать</button></div></div><button id="shareEstimate" aria-label="Поделиться сметой" title="Поделиться сметой" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5 15.4 6.5M8.6 13.5l6.8 4"/></svg><span>Поделиться</span></button><input hidden type="file" id="file" accept=".json,application/json"></header>
 <noscript>Для расчёта включите JavaScript в браузере.</noscript>
-<div class="intro spread"><div><div id="badge" class="kicker"></div><h1 id="estimateHeading">Бюджет свадьбы</h1></div><nav><a id="navCompare" href="#sc">Варианты</a><a href="#halls">Банкет</a><a href="#costs">Расходы</a><a href="#plan">Платежи</a><button id="viewButton" aria-haspopup="dialog" aria-label="Настроить вид" title="Настроить вид"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>Настроить вид</span></button></nav></div>
-<details class="section screen" id="parameters"><summary><h2>Параметры свадьбы<small id="paramText"></small></h2></summary><div class="surface setup" id="setup"></div></details><div role="status" id="msg"></div>
-<div id="error" role="alert"></div><div id="starter" class="screen" hidden><div><h3>Начнём планирование свадьбы</h3><p>Укажите бюджет и число гостей, затем добавьте условия площадки.</p></div><button id="startHall" class="main">Заполнить банкетный зал</button></div><div id="dash" aria-live="polite"></div>
-<details id="sc" class="section chapter screen"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="13" rx="1.5"/><rect x="14" y="7" width="7" height="13" rx="1.5"/><path d="M5.5 8h2m9 3h2"/></svg><h2>Сравнение вариантов<small id="compareMeta"></small></h2></summary><div class="hintline"><span id="comparisonHint">Выберите зал и число гостей для сметы. В суммы включён резерв.</span> <button type="button" class="how" data-tip="guests" aria-label="Как считать гостей" aria-haspopup="dialog"></button></div><div class="room-picker" role="group" aria-label="Залы для сравнения"><div class="spread"><b>Залы для сравнения</b><button class="all-rooms" data-show-all aria-controls="venues variants">Показать все</button></div><div class="room-choices"></div></div><div id="variants" class="multi screen"></div></details>
+<div class="intro spread"><div><div id="badge" class="kicker"></div><h1 id="estimateHeading">Бюджет свадьбы</h1></div><nav><a id="navCompare" href="#sc">Варианты</a><a href="#halls">Банкет</a><a href="#costs">Расходы</a><a href="#plan">Платежи</a><button class="main fastAdd">+ Добавить расход</button><button id="viewButton" aria-haspopup="dialog" aria-label="Настроить вид" title="Настроить вид"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>Настроить вид</span></button></nav></div>
+<details class="section screen" id="parameters"><summary><h2>Параметры свадьбы<small id="paramText"></small></h2></summary><div class="surface setup" id="setup"></div><div class="pBar screen"><button data-plus="guests">Список гостей</button><button data-plus="versions">План и изменения</button><button data-plus="memo">Личные заметки</button><button class="downloadEstimate" aria-haspopup="dialog" aria-controls="report" title="PDF или Excel" disabled>Скачать смету</button><small id="guestNote"></small><small id="baselineNote"></small></div></details><div role="status" id="msg"></div>
+<div id="error" role="alert"></div><div id="starter" class="screen" hidden><div><h3>Начнём планирование свадьбы</h3><p>Проверьте параметры свадьбы и добавьте цены площадки или подрядчиков.</p></div><div class="row"><button data-go="parameters">Бюджет и гости</button><button id="startHall" class="main">Заполнить банкетный зал</button></div></div><div id="dash" aria-live="polite"></div>
+<details id="sc" class="section chapter screen"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="13" rx="1.5"/><rect x="14" y="7" width="7" height="13" rx="1.5"/><path d="M5.5 8h2m9 3h2"/></svg><h2>Сравнение вариантов<small id="compareMeta"></small></h2></summary><div class="hintline"><span id="comparisonHint">Выберите зал и число гостей для сметы. В суммы включён резерв.</span> <button type="button" class="how" data-tip="guests" aria-label="Как считать гостей" aria-haspopup="dialog"></button></div><div class="room-picker" role="group" aria-label="Залы для сравнения"><div class="spread"><b>Залы для сравнения</b><button class="all-rooms" data-show-all aria-controls="venues variants">Показать все</button></div><div class="room-choices"></div></div><div id="variants" class="multi screen"></div><p id="switchTip" class="hint"></p></details>
 <details id="halls" class="section chapter screen"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16a9 9 0 0 1 18 0H3ZM2 19h20M12 7V4m-1.6 0h3.2M7 12.5a5 5 0 0 1 2.5-2.2"/></svg><h2>Банкет и аренда<small id="hallTotal"></small></h2></summary><div class="hall-intro"><div class="hintline">Укажите только то, за что платите площадке. <button type="button" class="how" data-tip="halls" aria-label="Как сравнивать залы" aria-haspopup="dialog"></button></div><div class="room-actions"><small id="roomCount" role="status"></small><button class="main" id="addRoom" aria-controls="venues">+ Добавить зал</button></div></div><div class="room-picker" role="group" aria-label="Залы для сравнения"><div class="spread"><b>Залы для сравнения</b><button class="all-rooms" data-show-all aria-controls="venues variants">Показать все</button></div><div class="room-choices"></div></div>
 <div class="duo screen" id="venues"></div>
 <button type="button" class="screen" id="compareHalls" aria-controls="sc" hidden>Сравнить залы ↑</button>
-<details><summary>Как учитываются минимальный заказ и аванс</summary><ol><li>Минимум по меню. Сначала сумма меню увеличивается до минимума, затем начисляется процент на полученную сумму.</li><li>Минимум по меню с сервисом. Процент начисляется на фактическое меню. Сравниваем их сумму с минимумом, добираем разницу. Затем добавляем сборы и аренду.</li><li>Минимум по всему счёту. Сервис считается от фактического меню. Сравниваем сумму всех позиций с минимумом.</li></ol><p>Если условия неизвестны, выберите «Условия неизвестны». При ненулевом минимуме вы увидите предварительный расчёт по наиболее дорогому варианту. Минимум учитывается по меню, а обслуживание начисляется сверху. Если минимального заказа нет, укажите 0 ₽. Сбор со взрослого вводится в рублях. Оплату за фиксированное количество бутылок можно включить в прочие расходы зала.</p><p>Внесённый аванс уже входит в сумму договора. Возвратный залог и возможные потери при отмене учитывайте отдельно. Если при смене зала уже внесённый платёж не вернут, добавьте его отдельной оплаченной строкой в новой смете. Пакеты и нестандартные формулы сверяйте с менеджером.</p></details></details>
-<details class="section chapter screen" id="costs"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V5a1 1 0 0 0-1.2-1L5 6.5A2.5 2.5 0 0 0 3 9v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2H4"/><path d="M21 12h-4a2 2 0 1 0 0 4h4"/></svg><h2>Остальные расходы<small id="otherTotal"></small></h2></summary><div class="hintline">Суммы общие для всех залов. Услуги из банкета второй раз не добавляйте. <button type="button" class="how" data-tip="costs" aria-label="Как заполнять расходы" aria-haspopup="dialog"></button></div>
-<div class="cat-tools"><button id="manageGroups" aria-haspopup="dialog">Управлять категориями</button><button id="newGroup" aria-haspopup="dialog">+ Добавить категорию</button></div>
+<details><summary>Как учитываются минимальный заказ и аванс</summary><ol><li>Минимум по меню. Сначала сумма меню увеличивается до минимума, затем начисляется процент на полученную сумму.</li><li>Минимум по меню с сервисом. Процент начисляется на фактическое меню. Сравниваем их сумму с минимумом, добираем разницу. Затем добавляем сборы и аренду.</li><li>Минимум по всему счёту. Сервис считается от фактического меню. Сравниваем сумму всех позиций с минимумом.</li><li>Меню и выбранные услуги. Отметьте, какие доплаты входят в минимум и начислять ли обслуживание на добор. Состав базы обслуживания настраивается отдельно.</li></ol><p>Если условия неизвестны, выберите «Условия неизвестны». При ненулевом минимуме вы увидите предварительный расчёт по наиболее дорогому варианту. Минимум учитывается по меню, а обслуживание начисляется сверху. Если минимального заказа нет, укажите 0 ₽. Сбор со взрослого вводится в рублях. Оплату за фиксированное количество бутылок можно включить в прочие расходы зала.</p><p>Внесённый аванс уже входит в сумму договора. Залог отмечайте в условиях зала, он не увеличивает итог. Возможные потери при отмене учитывайте отдельно. Если при смене зала уже внесённый платёж не вернут, добавьте его отдельной оплаченной строкой в новой смете. Пакеты и нестандартные формулы сверяйте с менеджером.</p></details></details>
+<details class="section chapter screen" id="costs"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V5a1 1 0 0 0-1.2-1L5 6.5A2.5 2.5 0 0 0 3 9v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2H4"/><path d="M21 12h-4a2 2 0 1 0 0 4h4"/></svg><h2>Остальные расходы<small id="otherTotal"></small></h2></summary><div class="hintline">Бонусы выбранного зала уменьшают привязанные расходы. Услуги из банкета второй раз не добавляйте. <button type="button" class="how" data-tip="costs" aria-label="Как заполнять расходы" aria-haspopup="dialog"></button></div>
+<div class="findTools"><div><input id="expenseFind" type="search" autocomplete="off" placeholder="Статья или подрядчик" aria-label="Поиск по расходам и подрядчикам"><button id="resetFind" hidden>Сбросить</button></div><button class="main fastAdd">+ Добавить расход</button></div><small id="findCount" role="status"></small><div class="cat-tools"><button id="manageGroups" aria-haspopup="dialog">Управлять категориями</button><button id="newGroup" aria-haspopup="dialog">+ Добавить категорию</button></div>
 <div id="groups" class="screen"></div></details>
-<details id="plan" class="section chapter"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18m-12.5 5.2 2.2 2.1 4.7-4.6"/></svg><h2>Календарь доплат<small id="dueTotal"></small><small id="nextBill" class="subline"></small></h2></summary><div class="hintline">Здесь только расходы с остатком к оплате, без резерва. <button type="button" class="how" data-tip="plan" aria-label="Как устроен календарь" aria-haspopup="dialog"></button></div><div id="calendar"></div></details><div id="paper" class="printOnly"></div>
+<details id="plan" class="section chapter"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18m-12.5 5.2 2.2 2.1 4.7-4.6"/></svg><h2>Календарь доплат<small id="dueTotal"></small><small id="nextBill" class="subline"></small></h2></summary><div class="hintline">Здесь только неоплаченные суммы, без резерва. <button type="button" class="how" data-tip="plan" aria-label="Как устроен календарь" aria-haspopup="dialog"></button></div><div class="pBar screen"><button class="downloadEstimate" aria-haspopup="dialog" aria-controls="report" title="PDF или Excel" disabled>Скачать смету</button><button data-plus="export">Напоминания</button></div><div id="calendar"></div></details><div id="paper" class="printOnly"></div>
 <aside class="guidance screen" aria-label="Анализ и помощь">
 <div class="guidance-rule" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C9 6 10 7 16 8C10 9 9 10 8 16C7 10 6 9 0 8C6 7 7 6 8 0Z"/></svg></div>
 <div class="guidance-panel">
 <details id="analysis"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/></svg><h2>Анализ и рекомендации<small class="subline" id="shortAdvice"></small></h2></summary><div id="sense"></div></details>
 <details id="help"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.7 2.5c-1.2.8-1.7 1.1-1.7 2.4m0 3h.01"/></svg><h2>Помощь и инструкция</h2></summary>
-<div class="help-content"><h3>С чего начать</h3><p>В примере все цены вымышлены. Нажмите «Новая смета». В «Параметрах свадьбы» можно указать название, например «Свадьба Ивановых». Оно появится в заголовке, в печатной версии и в имени файла JSON. Для разных пар сохраняйте сметы в отдельные файлы. Задайте лимит, резерв и дату свадьбы. Укажите два варианта числа взрослых. Если состав один, повторите число. Включите молодожёнов, если для них оплачивается меню. Число детей общее для обоих вариантов.</p>
-<h3>Как сравнить площадки</h3><p>Заполните «Банкет и аренда». Добавьте до четырёх залов и отметьте те, которые хотите сравнить. Нажмите «Сравнить залы» под карточками, чтобы перейти к итогам. В разделе «Сравнение вариантов» выберите карточку для сметы и календаря. Скрытые залы остаются в файле. Переключение залов не меняет общие расходы.</p>
-<h3>Категории расходов</h3><p>В «Остальных расходах» добавьте свою категорию или откройте «Управлять категориями», чтобы изменить название или удалить категорию вместе с её расходами. В совместной смете изменения видны участникам после применения.</p>
+<div class="help-content"><h3>С чего начать</h3><p>В примере все цены вымышлены. Нажмите «Новая смета». Заполните начальные параметры или пропустите этот шаг. Название, например «Свадьба Ивановых», можно изменить в разделе «Параметры свадьбы». Оно появится в заголовке, в печатной версии и в имени файла JSON. Для разных пар сохраняйте сметы в отдельные файлы. Задайте лимит, резерв и дату свадьбы. Укажите два варианта числа взрослых. Если состав один, повторите число. Включите молодожёнов, если для них оплачивается меню. Разное число детей можно задать в списке гостей.</p><h3>Как сравнить предложения</h3><p>В «Банкет и аренда» нажмите «Услуги, бонусы и платежи». Сервис можно начислять на меню вместе с арендой или на отдельные услуги. Для особых условий минимального заказа выберите «Меню и выбранные услуги». Свяжите бонус с расходом, чтобы он уменьшил стоимость. Кнопка «Копировать зал» позволяет сравнить другую дату.</p><h3>Как учитывать гостей, оплаты и подрядчиков</h3><p>В параметрах откройте «Список гостей». После сохранения подтвердившие попадут в первый вариант, а те, кто думает, добавятся во второй. Число гарантированных порций указывается в условиях зала. В строке расхода откройте «Варианты и платежи», чтобы добавить кандидатов, график взносов или гонорар. Оплаченные взносы уже входят в поле «Внесено». Не вводите их повторно.</p><h3>Как согласовать изменения</h3><p>Сохраните исходные суммы в «План и изменения» до правок. В «Календаре доплат» нажмите «Напоминания», чтобы скачать даты для календаря телефона. JSON содержит контакты, гостей и варианты. Для пересылки итогов выберите PDF. Личные заметки и справочники остаются на устройстве.</p>
+<h3>Как сравнить площадки</h3><p>Заполните «Банкет и аренда». Добавьте до четырёх залов и отметьте те, которые хотите сравнить. Нажмите «Сравнить залы» под карточками, чтобы перейти к итогам. В разделе «Сравнение вариантов» выберите карточку для сметы и календаря. Скрытые залы остаются в файле. Бонусы зала действуют только для выбранного варианта.</p>
+<h3>Расходы и платежи</h3><p>Откройте «Расходы» и найдите статью по названию или имени подрядчика. Нажмите на строку, чтобы изменить цену, срок и аванс. Кнопка «Готово» свернёт поля. Изменения в общей смете нужно применить.</p><p>Кнопка «Внести оплату» в календаре и карточке расхода записывает уже совершённый платёж. Укажите сумму или оставьте весь остаток. Если в графике несколько взносов, выберите нужную дату в календаре. Частичная оплата уменьшает только этот взнос.</p><h3>Категории расходов</h3><p>В «Остальных расходах» добавьте свою категорию или откройте «Управлять категориями», чтобы изменить название или удалить категорию вместе с её расходами. В совместной смете изменения видны участникам после применения.</p>
 <h3>Настроить вид</h3><p>Кнопка с ползунками рядом с навигацией меняет порядок и цвета разделов только в вашем браузере. При открытии сметы все разделы свёрнуты. Нажмите на заголовок, чтобы раскрыть раздел. Чтобы вернуть исходный вид, нажмите «Сбросить» и «Сохранить вид».</p><h3>Шаблоны</h3><p>На вкладке «Шаблоны» можно сохранить оформление вместе с названиями категорий, статей и способом расчёта. Выбранный основной шаблон действует для новых смет в этом браузере. В уже открытой смете можно перенести только вид. Для резервной копии данных используйте JSON.</p>
-<h3>Как считаются платежи</h3><p>Резерв начисляется на полную стоимость до вычета авансов. Расчёты округляются до копеек. Каждый срок относится к остатку по одной строке. Несколько платежей за услугу можно разделить на строки. Календарь не отправляет напоминания.</p>
-<h3>Как продолжить позже</h3><p>Последний личный черновик сохраняется в этом браузере и открывается при следующем запуске. Для нескольких свадеб и резервной копии нажмите «Сохранить» и скачайте JSON с фотографиями. Для возврата нажмите «Открыть» и выберите этот файл. На телефоне «Открыть», «Пример» и «Печать» находятся в меню «•••».</p>
-<h3>Как отправить смету</h3><p>Нажмите «Поделиться» вверху страницы. На телефоне это значок с тремя соединёнными точками. Выберите PDF или текст. Если устройство поддерживает отправку, выберите мессенджер и получателя в системном меню. Также можно скопировать текст или скачать PDF и прикрепить его в чате. Проверьте примечания и фотографии перед отправкой подробной сметы.</p>
+<h3>Как считаются платежи</h3><p>Резерв начисляется на полную стоимость до вычета авансов. Расчёты округляются до копеек. Каждый срок относится к остатку по одной строке. Промежуточные платежи добавляйте в деталях статьи. Для напоминаний выгрузите сроки в календарь телефона.</p>
+<h3>Как скачать смету</h3><p>Нажмите «Скачать» вверху страницы. Для печати и просмотра выберите PDF. В Excel попадут суммы, доплаты, сравнение залов и сроки. Таблица отражает расчёт на момент выгрузки. Для продолжения работы в калькуляторе используйте JSON.</p><h3>Как продолжить позже</h3><p>Последний личный черновик сохраняется в этом браузере и открывается при следующем запуске. Для нескольких свадеб и резервной копии нажмите «Сохранить» и скачайте JSON с фотографиями. Для возврата нажмите «Открыть» и выберите этот файл. На телефоне «Открыть», «Пример» и «Печать» находятся в меню «•••».</p>
+<h3>Как отправить смету</h3><p>Нажмите «Поделиться» вверху страницы. На телефоне это значок с тремя соединёнными точками. Выберите PDF, Excel или текст. Если устройство поддерживает отправку, выберите мессенджер и получателя в системном меню. Также можно скопировать текст или скачать файл и прикрепить его в чате. Проверьте примечания и фотографии перед отправкой подробной сметы.</p>
 <h3>Фотографии и печать</h3><p>Добавьте до пяти фото на каждый зал и одно на каждую статью расходов. Нажмите на миниатюру, чтобы увеличить, заменить или удалить фото. Если в мессенджере не открывается галерея, попробуйте Chrome на Android или Safari на iPhone. В другом браузере может понадобиться новое приглашение. Поддержка HEIC зависит от браузера. Подробный PDF включает фото выбранного зала и статей расходов. Для печати без фото нажмите «Печать».</p></div></details>
 </div></aside>
 <footer>Последний черновик сохраняется в этом браузере. Для резервной копии скачайте JSON.</footer>
 </main>
+<div id="rail" class="screen" role="navigation" aria-label="Разделы сметы"><button aria-controls="railRoutes" aria-expanded="true" id="foldRail" title="Свернуть меню"><span>Разделы</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Меню"><path d="M14 6l-6 6 6 6M20 6l-6 6 6 6"/></svg></button><div id="railRoutes"></div><button class="main fastAdd" title="Добавить расход" aria-label="Добавить расход">+<span> Добавить расход</span></button></div>
+<div id="dock" role="navigation" class="screen" aria-label="Меню сметы"></div>
+<dialog id="quickBox" class="screen" aria-labelledby="quickTitle"><form id="quickForm" autocomplete="off">
+<div class="spread"><h2 id="quickTitle"></h2><button id="quickClose" type="button" aria-label="Закрыть">×</button></div>
+<div id="quickContent"></div><p role="alert" id="quickError"></p><button id="quickSubmit" class="main" type="submit"></button>
+</form></dialog>
 <a href="#top" id="backTop" class="screen" hidden aria-label="В начало"><span aria-hidden="true">↑</span><span class="top-label">В начало</span></a>
 <dialog id="teamDemo" class="screen" aria-labelledby="teamDemoTitle">
  <div class="previewHead"><div><b>Демонстрация</b><h2 id="teamDemoTitle">Совместная смета</h2></div><button id="demoClose" type="button" aria-label="Закрыть" autofocus>×</button></div>
@@ -691,14 +902,24 @@ dialog.pref-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 
 <!-- PDF markup -->
 <dialog id="report" class="photo-dialog" aria-labelledby="reportHeading">
- <div class="spread"><h2 id="reportHeading">Скачать PDF</h2><button id="closeReport" aria-label="Закрыть окно">×</button></div>
+ <div class="spread"><h2 id="reportHeading">Скачать смету</h2><button id="closeReport" aria-label="Закрыть окно">×</button></div>
  <p id="reportSummary" class="hint wrap"></p>
- <div id="shareFormats" role="group" aria-label="Формат сметы" hidden><button id="shareAsFile" aria-pressed="true">Файл PDF</button><button id="shareAsText" aria-pressed="false">Текст</button></div>
+ <div id="shareFormats" role="group" aria-label="Формат сметы">
+  <button id="shareAsFile" aria-pressed="true" aria-controls="reportChoices">PDF</button>
+  <button id="shareAsExcel" aria-pressed="false" aria-controls="spreadsheetInfo">Excel</button>
+  <button id="shareAsText" aria-pressed="false" aria-controls="textPanel" hidden>Текст</button>
+ </div>
+ <section id="spreadsheetInfo" hidden>
+  <h3>Таблица Excel · .xlsx</h3>
+  <ul><li>Смета с авансами и остатком к оплате</li><li>График доплат и важные даты</li><li>Сравнение выбранных залов</li><li id="sheetChanges">Изменения относительно последнего плана</li></ul>
+  <p class="hint">В таблице будут названия всех статей, даже скрытых в PDF. Фотографии и личные заметки в неё не входят.</p>
+ </section>
  <div id="textPanel" hidden><label>Текст для мессенджера<textarea readonly id="shareText" spellcheck="false"></textarea></label></div>
  <fieldset id="reportChoices">
   <legend>Выберите версию</legend>
   <label><input type="radio" name="reportStyle" value="brief" checked><span><b>Краткая смета</b><small>Одна страница с диаграммой, суммами по категориям, резервом и остатком к оплате.</small></span></label>
   <label><input type="radio" name="reportStyle" value="full"><span><b>Подробная смета</b><small>Сводка, условия зала, все расходы, авансы, календарь доплат и фотографии.</small></span></label>
+  <label><input type="radio" name="reportStyle" value="compare"><span><b>Сравнение залов</b><small>Сводка и все выбранные варианты, без фотографий и личных заметок.</small></span></label>
  </fieldset>
  <p id="photoNotice" class="hint" hidden></p>
  <details id="brandOptions"><summary>Оформление для агентства</summary>
@@ -759,6 +980,7 @@ dialog.pref-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
  <div class="spread"><button id="categoryCancel" type="button">К списку</button><button id="categorySubmit" class="main">Сохранить</button></div>
  </form>
 </dialog>
+<dialog id="plusBox" aria-labelledby="plusTitle"><div class="pTop"><h2 id="plusTitle"></h2></div><div id="plusTabs" hidden></div><div id="plusBody"></div><div class="pBottom"><div role="status" id="plusLive"></div><div role="alert" id="plusError"></div><div class="pBar"><button id="plusCancel">Закрыть</button><button class="main" id="plusSave">Сохранить</button></div></div></dialog>
 <script>
 'use strict';
 
@@ -773,17 +995,108 @@ function percentKopecks(amount,percent){
  return Math.floor(amount/10000)*rate+Math.floor(((amount%10000)*rate+5000)/10000)
 }
 const sample={n:40,m:30,k:0,rooms:[{name:'Терраса',p:4000,kid:0,min:140000,rule:0,svc:10,glass:300,flat:0,extra:0,paid:0,cap:60},{name:'Сад',p:5100,kid:0,min:0,rule:0,svc:0,glass:0,flat:0,extra:0,paid:0,cap:50}]};
-const rules=['Только меню, затем сервис','Меню вместе с сервисом','Весь счёт с доплатами','Условия неизвестны'];
+const rules=['Только меню, затем сервис','Меню вместе с сервисом','Весь счёт с доплатами','Условия неизвестны','Меню и выбранные услуги'];
 const provisional=v=>v.min>0&&v.rule===3;
-function compute(v,n,k){
- // For non-negative fees, a menu-only minimum before service is the highest of the three totals.
- const rule=v.rule===3?0:v.rule;
- const menu=rnd(n*v.p+k*v.kid),up=rnd(rule===0?Math.max(0,v.min-menu):0);
- const service=percentKopecks(kopecks(menu+up),v.svc)/100,drink=rnd(v.glass*n),extras=rnd(drink+v.flat+v.extra);
- const gap=rnd(rule===0?up:Math.max(0,v.min-menu-service-(rule===2?extras:0)));
- const full=rnd(menu+service+extras+gap);
- return {menu,gap,service,drink,flat:v.flat,extra:v.extra,full,paid:v.paid,left:rnd(full-v.paid),person:rnd(full/(n+k)),ok:v.cap===0||n+k<=v.cap};
+// Optional contract fields also validated by the collaboration server.
+function validPlus(s){
+ const amount=(x,max=1e8)=>Number.isFinite(x)&&x>=0&&x<=max&&Math.round(x*100)/100===x;
+ const whole=(x,max=1000)=>Number.isInteger(x)&&x>=0&&x<=max;
+ const text=(x,n=120)=>typeof x==='string'&&x.length<=n&&!/[\x00-\x1f]/.test(x);
+ const date=x=>x===''||(text(x,10)&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x);
+ const list=(a,n,f)=>Array.isArray(a)&&a.length<=n&&a.every(f);
+ const id=x=>typeof x==='string'&&/^[a-f0-9]{24}$/.test(x);
+ const bool=x=>typeof x==='boolean';
+ const url=x=>text(x,450)&&(!x||/^https?:\/\/[^\s]+$/i.test(x));
+ const obj=(o,tests)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).every(k=>Object.hasOwn(tests,k)&&tests[k](o[k]));
+ const req=(o,t)=>obj(o,t)&&Object.keys(t).every(k=>k in o);
+ const contact={person:x=>text(x,70),phone:x=>text(x,48),url};
+ const vendor=o=>req(o,{...contact,desc:x=>text(x,160),price:x=>amount(x,1e7),image:x=>x===''||(text(x,400000)&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(x))});
+ const common={steps:x=>list(x,24,p=>req(p,{due:date,value:amount,done:bool})&&p.value>0&&p.due)};
+ const refs=new Set();
+ for(const x of [...s.rooms,...s.items])if(x.ref!==undefined){
+  if(!id(x.ref)||refs.has(x.ref))return false;
+  refs.add(x.ref)
+ }
+ const extra=o=>req(o,{name:x=>text(x,55)&&x.trim(),qty:x=>amount(x,1000),rate:x=>amount(x,1e7),service:bool,inMin:bool,mode:x=>whole(x,3)});
+ const room={...common,service:x=>whole(x,2),serviceRent:bool,serviceOther:bool,serviceGlass:bool,serviceGap:bool,minRent:bool,minOther:bool,minGlass:bool,
+  charges:a=>list(a,25,extra),gifts:a=>list(a,150,x=>req(x,{ref:id,value:amount}))&&new Set(a.map(x=>x.ref)).size===a.length,
+  hold:amount,holdDue:date,returnDate:date,holdState:x=>whole(x,2),fixedAdults:whole,fixedKids:whole,freeze:date,url,until:date,quoteDay:date,daysBefore:x=>whole(x,3650),relative:bool};
+ const item={...common,...contact,desc:x=>text(x,160),candidates:a=>list(a,8,vendor),fee:bool,rate:x=>amount(x,100),minimum:amount,includeHall:bool,include:a=>list(a,150,id)};
+ const row=x=>req(x,{name:y=>text(y,100),value:y=>amount(y,1e14)});
+ return s.rooms.every(r=>r.plus===undefined||obj(r.plus,room))&&s.items.every(r=>r.plus===undefined||obj(r.plus,item))&&
+ (s.guests===undefined||list(s.guests,1000,g=>req(g,{name:x=>text(x,80),a:whole,k:whole,status:x=>whole(x,2)})))&&
+ (s.k2===undefined||whole(s.k2))&&
+ (s.baselines===undefined||list(s.baselines,10,b=>req(b,{title:x=>text(x,80),day:date,rows:a=>list(a,152,row),total:x=>amount(x,1e14)})))&&
+ (s.memoKey===undefined||id(s.memoKey))
 }
+function whenDay(day,offset=0){
+ if(!day)return '';
+ const time=new Date(day+'T12:00:00Z');time.setUTCDate(time.getUTCDate()+offset);
+ return Number.isFinite(+time)&&time.getUTCFullYear()>0&&time.getUTCFullYear()<10000?time.toISOString().slice(0,10):''
+}
+function todayISO(){const d=new Date();return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function childrenAt(s,j=s.second){return j?(s.k2??s.k):s.k}
+function breakdown(v,n,k){
+ const p=v.plus||{},rule=v.rule===3?0:v.rule;
+ const a=Math.max(n,p.fixedAdults||0),c=Math.max(k,p.fixedKids||0);
+ const menu=rnd(a*v.p+c*v.kid),drink=rnd(v.glass*n);
+ const charges=(p.charges||[]).map(x=>({...x,amt:rnd(x.rate*[x.qty,n+k,n,k][x.mode])}));
+ const more=rnd(charges.reduce((r,x)=>r+x.amt,0)),extras=rnd(drink+v.flat+v.extra+more);
+ const minimumBase=rnd(menu+(rule===4?((p.minRent?v.flat:0)+(p.minOther?v.extra:0)+(p.minGlass?drink:0)+charges.reduce((r,x)=>r+(x.inMin?x.amt:0),0)):0));
+ const up=rule===0||rule===4?rnd(Math.max(0,v.min-minimumBase)):0;
+ const base=rnd(menu+(rule===4&&p.serviceGap===false?0:up)+(p.service===1?v.flat:p.service===2?
+  (p.serviceRent?v.flat:0)+(p.serviceOther?v.extra:0)+(p.serviceGlass?drink:0)+charges.reduce((r,x)=>r+(x.service?x.amt:0),0):0));
+ const service=percentKopecks(kopecks(base),v.svc)/100;
+ const gap=rule===1||rule===2?rnd(Math.max(0,v.min-menu-service-(rule===2?extras:0))):up;
+ const full=rnd(menu+service+extras+gap);
+ return {menu,gap,service,drink,flat:v.flat,extra:rnd(v.extra+more),full,paid:v.paid,left:rnd(full-v.paid),person:rnd(full/(n+k)),ok:v.cap===0||n+k<=v.cap,a,c,charges,base}
+}
+function scheduleFor(t){
+ let left=Math.max(0,t.left),first=true;
+ const bills=[];
+ for(const a of (t.plus?.steps||[]).filter(x=>!x.done).sort((a,b)=>a.due.localeCompare(b.due))){
+  if(!left)break;
+  const amount=Math.min(left,a.value);
+  bills.push({...t,stepIndex:t.plus.steps.indexOf(a),due:a.due,amt:rnd(amount+(first?t.paid:0)),left:amount,paid:first?t.paid:0});
+  first=false;left=rnd(left-amount)
+ }
+ if(left)bills.push({...t,stepIndex:-1,amt:rnd(left+(first?t.paid:0)),left,paid:first?t.paid:0});
+ return bills
+}
+function billsFor(payments){
+ return payments.flatMap((t,paymentIndex)=>scheduleFor({...t,paymentIndex})).sort((a,b)=>(a.due||'z').localeCompare(b.due||'z'))
+}
+function estimateDetail(s,h,n,j=s.second){
+ const k=childrenAt(s,j),v=s.rooms[h],p=v.plus||{},room=compute(v,n,k);
+ const gifts=new Map((p.gifts||[]).map(x=>[x.ref,x.value]));
+ const lines=s.items.map(t=>{
+  const gross=unitCost(t,n,k),gift=gifts.has(t.ref)?Math.min(gross,gifts.get(t.ref)||gross):0;
+  return {...t,gift,amt:rnd(gross-gift)}
+ });
+ for(const t of lines)if(t.plus?.fee){
+  const f=t.plus,eligible=new Set(f.include);
+  const feeBase=sum([f.includeHall?room.full:0,...lines.filter(x=>!x.plus?.fee&&eligible.has(x.ref)).map(x=>x.amt)]);
+  const gross=Math.max(f.minimum||0,percentKopecks(kopecks(feeBase),f.rate||0)/100);
+  t.gift=gifts.has(t.ref)?Math.min(gross,gifts.get(t.ref)||gross):0;
+  t.amt=rnd(gross-t.gift);t.feeBase=feeBase
+ }
+ const parts=[room.full,...groupsOf(s).map(({id:g})=>sum(lines.filter(t=>g===t.g).map(t=>t.amt)))];
+ const base=sum(parts),reserve=percentKopecks(kopecks(base),s.buffer)/100,total=sum([base,reserve]);
+ const day=p.quoteDay||s.day;
+ const payments=[{name:'Банкет · '+v.name,amt:room.full,paid:v.paid,due:p.relative&&day?whenDay(day,-(p.daysBefore||0)):v.due,plus:p},...lines].map(t=>({...t,left:rnd(t.amt-t.paid)}));
+ const paid=sum(payments.map(t=>t.paid)),due=sum(payments.map(t=>Math.max(0,t.left)));
+ return {room,parts,base,reserve,total,free:rnd(s.limit-total),paid,due,payments,n,h,k,valid:room.ok,hold:p.holdState?0:p.hold||0,saved:sum(lines.map(x=>x.gift))}
+}
+
+function compute(v,n,k){return breakdown(v,n,k)}
+
+
+
+
+
+
+
+
 
 const letters='АБВГ';
 const roomLabel=i=>'Зал '+letters[i];
@@ -839,7 +1152,7 @@ function bonusText(v){
 
 const keys=['p','kid','min','rule','svc','glass','flat','extra','paid','cap'];
 const valid=(x,top=100000000,min=0,whole=false)=>Number.isFinite(x)&&x>=min&&x<=top&&(whole?Number.isInteger(x):rnd(x)===x);
-function validate(s){return s&&valid(s.n,1000,1,true)&&valid(s.m,1000,1,true)&&valid(s.k,1000,0,true)&&Array.isArray(s.rooms)&&s.rooms.length>=1&&s.rooms.length<=letters.length&&s.rooms.every(v=>v&&typeof v.name==='string'&&v.name.trim()&&v.name.length<=42&&keys.every(a=>a==='rule'?valid(v[a],3,0,true):a==='cap'?valid(v[a],2000,0,true):valid(v[a],a==='svc'?100:100000000)))}
+function validate(s){return s&&valid(s.n,1000,1,true)&&valid(s.m,1000,1,true)&&valid(s.k,1000,0,true)&&Array.isArray(s.rooms)&&s.rooms.length>=1&&s.rooms.length<=letters.length&&s.rooms.every(v=>v&&typeof v.name==='string'&&v.name.trim()&&v.name.length<=42&&keys.every(a=>a==='rule'?valid(v[a],4,0,true):a==='cap'?valid(v[a],2000,0,true):valid(v[a],a==='svc'?100:100000000)))}
 
 function num(id,t,x,top=100000000,min=0,step='0.01'){return '<label>'+t+'<input autocomplete="off" type="number" id="'+id+'" min="'+min+'" max="'+top+'" step="'+step+'" required value="'+x+'"></label>'}
 const cameraIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h3.5L9 4h6l1.5 2.5H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>';
@@ -1009,7 +1322,7 @@ async function addPhotoFiles(files,task){
  if(errors.length)alert(errors.join('\n'))
 };
 async function validatePhotos(s){
- const files=[];
+ const files=s.items.flatMap(t=>(t.plus?.candidates||[]).map(x=>x.image).filter(Boolean));
  for(const [entries,limit] of [[s.rooms,5],[s.items,1]]){
   for(const entry of entries){
    if(entry.photos===undefined)continue;
@@ -1061,7 +1374,7 @@ if(!el('teamBar')){
    guests.map(name=>row(name,btn('remove-'+name,'Удалить','danger'))).join('')+
    (link?row('Ссылка на 24 часа',btn('revoke','Отозвать','danger')):'')+
    actions(btn('invite','Пригласить участника','main'));
-  if(tab==='invite')html='<h3>Пригласить в эту смету</h3>'+desc('По одноразовой ссылке участник сможет менять расходы и видеть фотографии и историю. Ссылка действует 24 часа.')+
+  if(tab==='invite')html='<h3>Пригласить в эту смету</h3>'+desc('Владелец может пригласить редактора или дать доступ только для просмотра и согласования. Ссылка действует 24 часа.')+
    (link?info('Пример ссылки готов. В демонстрации отправка отключена.')+actions(btn('join','Посмотреть вход'),btn('revoke','Отозвать ссылку','danger')):actions(btn('issue','Получить ссылку','main')))+
    desc('Управлять доступом можно в разделе «Участники».');
   if(tab==='list')html='<h3>Мои сметы</h3>'+desc('Совместные сметы, открытые в этом браузере.')+row('Анна и Илья',btn('draft','Открыть'))+row('Свадьба Ивановых',btn('other','Открыть'));
@@ -1119,11 +1432,11 @@ if(!el('teamBar')){
 
 }
 const tips={
- guests:['Как считать гостей','Укажите два варианта числа взрослых. Если рассматриваете один состав, введите одинаковые значения. Детей укажите отдельно, их число одинаково для обоих вариантов. Включите молодожёнов во взрослых, если они оплачиваются как гости.'],
+ guests:['Как считать гостей','Укажите два варианта числа взрослых. Если рассматриваете один состав, введите одинаковые значения. Для разных составов с детьми нажмите «Список гостей». Включите молодожёнов, если они оплачиваются как гости.'],
  halls:['Как сравнивать залы','Отметьте нужные залы галочками. Данные скрытых залов сохранятся. В разделе «Сравнение вариантов» выберите карточку для сметы и календаря. Добавляйте к банкету только то, что выставляет площадка.'],
- extras:['Дополнительные условия','Укажите, какие позиции входят в минимальный заказ. Сбор со взрослого вводится в рублях. Фиксированный сбор за бутылки добавьте в прочие расходы зала. Вместимость учитывает и детей. При нуле количество мест не проверяется. Бонусы видны в сравнении и не меняют стоимость.'],
+ extras:['Дополнительные условия','В разделе «Услуги, бонусы и платежи» настройте базу обслуживания и минимума, продление и сбор за бутылку. Текстовые примечания не меняют итог. Для скидки свяжите бонус с расходом.'],
  costs:['Как заполнять расходы','Укажите полную стоимость или ставку с человека, внесённую часть и срок доплаты. Дату можно оставить пустой. Если расхода нет, оставьте ноль. Кнопка с камерой добавляет фото к статье.'],
- plan:['Как устроен календарь','Срок относится ко всей неоплаченной части строки. Для нескольких платежей разделите сумму на отдельные строки. Платежи без даты идут в конце. В итогах только расходы с остатком к оплате. Резерв в календарь не входит.']
+ plan:['Как устроен календарь','Добавьте промежуточные взносы в деталях статьи или зала. Основной срок применяется к остатку после них. Нажмите «Внести оплату», чтобы записать всю сумму или её часть. В итогах только статьи с доплатами. Резерв и залог показаны отдельно.']
 };
 function hintButton(key){
  return '<button type="button" class="how" data-tip="'+key+'" aria-label="'+tips[key][0]+'" aria-haspopup="dialog"></button>'
@@ -1154,11 +1467,11 @@ function startHall(){
  field.focus({preventScroll:true});field.select();
  el('halls').scrollIntoView({block:'start'})
 }
-const moneyEntered=s=>s.rooms.some(v=>v.visible&&(v.p||v.kid||v.min||v.flat||v.extra||v.paid||v.glass))||s.items.some(t=>t.cost||t.paid);
+const moneyEntered=s=>s.rooms.some(v=>v.visible&&(v.p||v.kid||v.min||v.flat||v.extra||v.paid||v.glass||v.plus?.charges?.some(x=>x.rate)||v.plus?.hold))||s.items.some(t=>t.cost||t.paid||t.plus?.fee);
 const pluralHalls=n=>n===1?'1 зал':n+' зала';
 function updateRoomExtras(v,i){
  const id='v'+i,details=el(id+'extras');
- const count=[v.min>0||v.rule>0,v.cap,v.extra,v.glass,v.due,v.bonus.trim()].filter(Boolean).length;
+ const count=[v.min>0||v.rule>0,v.cap,v.extra,v.glass,v.due,v.bonus.trim(),v.plus?.charges?.length,v.plus?.gifts?.length,v.plus?.hold].filter(Boolean).length;
  el(id+'extraCount').textContent=count?'Заполнено · '+count:'';
  const hasMinimum=v.min>0;
  if(hasMinimum&&(details.dataset.minimum==='no'||document.activeElement===el(id+'min')))details.open=true;
@@ -1178,6 +1491,7 @@ function syncDashboard(){
 }
 function scrollToInvalid(input){
  if(!input)return;
+ if(input.closest('.expenseLine')){resetSearch();input.closest('.expenseLine').classList.add('editing')}
  for(let parent=input.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
  input.focus({preventScroll:true});input.scrollIntoView({block:'center',inline:'nearest'})
 }
@@ -1220,10 +1534,11 @@ function highlightFields(s,errors){
   if(!v.visible)return;
   const id='v'+i;
   if(provisional(v))hint(id+'rule','Уточните у зала, что входит в минимальный заказ. Пока считаем по меню.');
-  if(v.cap>0&&n+s.k>v.cap)hint(id+'cap','На '+(n+s.k)+' чел. не хватает мест. Проверьте вместимость или число гостей.');
-  if(!errors.length&&v.paid>compute(v,n,s.k).full)hint(id+'paid','Внесено больше стоимости банкета. Проверьте аванс.')
+  if(v.cap>0&&n+childrenAt(s)>v.cap)hint(id+'cap','На '+(n+childrenAt(s))+' чел. не хватает мест. Проверьте вместимость или число гостей.');
+  if(!errors.length&&v.paid>compute(v,n,childrenAt(s)).full)hint(id+'paid','Внесено больше стоимости банкета. Проверьте аванс.')
  });
- if(!errors.length)s.items.forEach((t,i)=>{if(t.paid>unitCost(t,n,s.k))hint('x'+i+'paid','Внесено больше стоимости. Проверьте аванс.')});
+ const lineAmounts=errors.length?[]:calc(s,s.h,n).payments;
+ if(!errors.length)s.items.forEach((t,i)=>{if(t.paid>lineAmounts[i+1].amt)hint('x'+i+'paid','Внесено больше стоимости. Проверьте аванс.')});
  const sections=new Set();
  for(const field of document.querySelectorAll('.field-problem'))if(!issues.has(field)){
   el(field.id+'Issue')?.remove();field.classList.remove('field-problem');
@@ -1262,7 +1577,7 @@ function box(v,i){let b='v'+i;return '<section class="surface room"><div id="'+b
  num(b+'glass','Сбор со взрослого, ₽',v.glass)+num(b+'extra','Прочие за весь зал, ₽',v.extra)+
  num(b+'cap','Мест в зале',v.cap,2000,0,'1')+'<label>Срок доплаты<input type="date" id="'+b+'due" value="'+esc(v.due)+'"></label>'+
  '<label class="wide">Бонусы и примечания<input type="text" autocomplete="off" maxlength="240" id="'+b+'bonus" value="'+esc(v.bonus)+'" placeholder="Торт и декор в подарок"></label></div><div class="room-meta"><div class="hintline">Как учитывать условия '+hintButton('extras')+'</div></div></details>'+
- '<details class="roomcalc" id="rcBox'+i+'"><summary><span id="rcSummary'+i+'"></span><small>Расчёт</small></summary><div id="rc'+i+'"></div></details></section>'}
+ '<div class="pBar"><button data-plus="hall" data-arg="'+i+'">Услуги, бонусы и платежи</button><button id="dup'+i+'" data-plus="dup" data-arg="'+i+'">Копировать зал</button><small id="hallPlus'+i+'"></small></div><details class="roomcalc" id="rcBox'+i+'"><summary><span id="rcSummary'+i+'"></span><small>Расчёт</small></summary><div id="rc'+i+'"></div></details></section>'}
 
 
 const categories=['Команда и программа','Образы и кольца','Декор и церемония','Угощения и подарки','Поездки и проживание','Другие расходы'];
@@ -1375,15 +1690,15 @@ return s}
 let data=initial(true),dirty=false;
 const sum=arr=>arr.reduce((a,b)=>a+kopecks(b),0)/100;
 const unitCost=(item,n,k)=>rnd(item.cost*[1,n+k,n,k][item.unit]);
-function calc(s,h,n){
- const v=s.rooms[h],room=compute(v,n,s.k);
- const lines=s.items.map(t=>({...t,amt:unitCost(t,n,s.k)}));
- const parts=[room.full,...groupsOf(s).map(({id:g})=>sum(lines.filter(t=>g===t.g).map(t=>t.amt)))];
- const base=sum(parts),reserve=percentKopecks(kopecks(base),s.buffer)/100,total=sum([base,reserve]);
- const payments=[{name:'Банкет · '+v.name,amt:room.full,paid:v.paid,due:v.due},...lines].map(t=>({...t,left:rnd(t.amt-t.paid)}));
- const paid=sum(payments.map(t=>t.paid)),due=sum(payments.map(t=>Math.max(0,t.left)));
- return {room,parts,base,reserve,total,free:rnd(s.limit-total),paid,due,payments,n,h,valid:room.ok};
-}
+function calc(s,h,n,j=s.second){return estimateDetail(s,h,n,j)}
+
+
+
+
+
+
+
+
 function costCut(s,z){
  let low=0,high=kopecks(z.base);
  const limit=kopecks(s.limit);
@@ -1392,19 +1707,20 @@ function costCut(s,z){
 }
 function maxGuests(s,h){
  const v=s.rooms[h];
- let lo=0,hi=Math.min(1000,v.cap?v.cap-s.k:1000);
+ let lo=0,hi=Math.min(1000,v.cap?v.cap-childrenAt(s):1000);
  while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(calc(s,h,mid).free>=0)lo=mid;else hi=mid-1}
  return lo
 }
 const okDate=t=>typeof t==='string'&&(!t||(/^\d{4}-\d{2}-\d{2}$/.test(t)&&!isNaN(Date.parse(t))&&new Date(t).toISOString().slice(0,10)===t));
-function check(s){return s&&(s.viewRef===undefined||(typeof s.viewRef==='string'&&/^[0-9a-f]{24}$/.test(s.viewRef)))&&s.version==='wedding-3'&&(s.estimateName===undefined||(typeof s.estimateName==='string'&&s.estimateName.length<=80&&!/[\r\n]/.test(s.estimateName)))&&typeof s.example==='boolean'&&validate(s)&&valid(s.h,s.rooms.length-1,0,true)&&s.rooms[s.h].visible===true&&[0,1].includes(s.second)&&valid(s.limit,1e9)&&valid(s.buffer,100)&&okDate(s.day)&&s.rooms.every(v=>typeof v.visible==='boolean'&&okDate(v.due)&&typeof v.bonus==='string'&&v.bonus.length<=240)&&Array.isArray(s.items)&&s.items.length<=150&&validGroups(s)&&s.items.every(t=>t&&valid(t.unit,3,0,true)&&typeof t.name==='string'&&t.name.trim()&&t.name.length<=60&&valid(t.cost,1e7)&&valid(t.paid,1e8)&&okDate(t.due))}
+function check(s){return s&&(s.viewRef===undefined||(typeof s.viewRef==='string'&&/^[0-9a-f]{24}$/.test(s.viewRef)))&&s.version==='wedding-3'&&(s.estimateName===undefined||(typeof s.estimateName==='string'&&s.estimateName.length<=80&&!/[\r\n]/.test(s.estimateName)))&&typeof s.example==='boolean'&&validate(s)&&validPlus(s)&&valid(s.h,s.rooms.length-1,0,true)&&s.rooms[s.h].visible===true&&[0,1].includes(s.second)&&valid(s.limit,1e9)&&valid(s.buffer,100)&&okDate(s.day)&&s.rooms.every(v=>typeof v.visible==='boolean'&&okDate(v.due)&&typeof v.bonus==='string'&&v.bonus.length<=240)&&Array.isArray(s.items)&&s.items.length<=150&&validGroups(s)&&s.items.every(t=>t&&valid(t.unit,3,0,true)&&typeof t.name==='string'&&t.name.trim()&&t.name.length<=60&&valid(t.cost,1e7)&&valid(t.paid,1e8)&&okDate(t.due))}
 function row(t,i){
  let id='x'+i;
  const field=(k,l,attr)=>'<label><span>'+l+'</span><input aria-label="'+l+' · '+(i+1)+'" id="'+id+k+'" value="'+esc(t[k])+'" '+attr+'></label>';
- return '<div class="payrow"><div class="expense">'+expensePhoto(id,t)+field('name','Статья','maxlength="60" required')+'</div><label><span>Как считать</span><select id="'+id+'unit" aria-label="Как считать · '+(i+1)+'">'+units.map((u,j)=>'<option value="'+j+'" '+(t.unit===j?'selected':'')+'>'+u+'</option>').join('')+'</select></label>'+field('cost','Цена, ₽','type="number" step="0.01" min="0" max="10000000" required')+field('paid','Внесено, ₽','type="number" step="0.01" min="0" max="100000000" required')+field('due','Срок доплаты','type="date"')+'<div class="total" id="row'+i+'"></div><button class="remove" data-rm="'+i+'" aria-label="Удалить строку '+(i+1)+'">×</button></div>'
+ return '<div class="expenseLine" id="line'+i+'"><button class="compact" id="compact'+i+'" data-edit="'+i+'"></button><div class="payrow"><div class="expense">'+expensePhoto(id,t)+field('name','Статья','maxlength="60" required')+'</div><label><span>Как считать</span><select id="'+id+'unit" aria-label="Как считать · '+(i+1)+'">'+units.map((u,j)=>'<option value="'+j+'" '+(t.unit===j?'selected':'')+'>'+u+'</option>').join('')+'</select></label>'+field('cost','Цена, ₽','type="number" step="0.01" min="0" max="10000000" required')+field('paid','Внесено, ₽','type="number" step="0.01" min="0" max="100000000" required')+field('due','Срок доплаты','type="date"')+'<div class="total" id="row'+i+'"></div><button class="remove" data-rm="'+i+'" aria-label="Удалить строку '+(i+1)+'">×</button></div><div class="pBar pItem"><button class="pTiny" data-plus="item" data-arg="'+i+'">Варианты и платежи</button><small id="detail'+i+'"></small><button class="doneLine" data-edit="'+i+'">Готово</button><button class="rowPay" data-pay="'+(i+1)+'" hidden></button></div></div>'
 }
 function drawGroups(open=[]){
- el('groups').innerHTML=groupsOf(data).map(({id:g,name:cat})=>'<details class="group" id="gr'+g+'" '+(open.includes(g)?'open':'')+'><summary>'+esc(cat)+'<small id="gs'+g+'"></small></summary><div class="payrow head"><span>Статья</span><span>Как считать</span><span>Цена, ₽</span><span>Внесено, ₽</span><span>Срок доплаты</span><span>Сумма</span></div>'+data.items.map((t,i)=>t.g===g?row(t,i):'').join('')+'<button data-add="'+g+'">+ Добавить расход</button></details>').join('')
+ el('groups').innerHTML=groupsOf(data).map(({id:g,name:cat})=>'<details class="group" id="gr'+g+'" '+(open.includes(g)?'open':'')+'><summary>'+esc(cat)+'<small id="gs'+g+'"></small></summary>'+data.items.map((t,i)=>t.g===g?row(t,i):'').join('')+'<button data-add="'+g+'">+ Добавить расход</button></details>').join('')
+ if(searchBox.value)filterCosts()
 }
 let loadedTimer;
 function setMessage(text,transient=false){
@@ -1417,6 +1733,7 @@ function setMessage(text,transient=false){
 function init(s){
  if(!document.body.classList.contains('teamLive'))loadView(s.viewRef?'file'+s.viewRef:null);
  resetReport();
+ searchBox.value='';priorGroups=null;el('findCount').textContent='';el('resetFind').hidden=true;
  data=s;dirty=false;updateEstimateTitle(s);
  el('setup').innerHTML='<label class="estimate-label wide">Название сметы<input id="estimateName" type="text" maxlength="80" autocomplete="off" placeholder="Свадьба Ивановых" value="'+esc(s.estimateName||'')+'"></label>'+num('limit','Лимит, ₽',s.limit,1e9)+num('buffer','Резерв, %',s.buffer,100)+num('n','Взрослых (план)',s.n,1000,1,'1')+'<div class="guest-option"><div><label for="m">Взрослых (вариант)</label>'+hintButton('guests')+'</div><input id="m" type="number" min="1" max="1000" step="1" required autocomplete="off" value="'+s.m+'"></div>'+num('k','Детей',s.k,1000,0,'1')+'<label>Дата свадьбы<input type="date" id="day" value="'+esc(s.day)+'"></label>';
  el('dash').replaceChildren();
@@ -1446,7 +1763,7 @@ function pull(){
  let s=data;
  for(const id of ['limit','buffer','n','m','k'])s[id]=val(id);
  s.day=el('day').value;
- s.rooms.forEach((v,i)=>{if(!v.visible)return;const id='v'+i;for(const k of keys)v[k]=val(id+k);v.name=el(id+'name').value.trim();v.due=el(id+'due').value;v.bonus=el(id+'bonus').value});
+ s.rooms.forEach((v,i)=>{if(!v.visible)return;const id='v'+i;for(const k of keys)v[k]=val(id+k);v.name=el(id+'name').value.trim();if(!el(id+'due').disabled)v.due=el(id+'due').value;v.bonus=el(id+'bonus').value});
  s.items.forEach((t,i)=>{const id='x'+i;for(const k of ['cost','unit','paid'])t[k]=val(id+k);t.name=el(id+'name').value.trim();t.due=el(id+'due').value;
   const thumb=el(id+'thumb'),label=(t.photos?.length?'Открыть фото':'Добавить фото')+' · '+t.name;
   if(thumb.title!==label){thumb.title=label;(thumb.querySelector('input')||thumb).setAttribute('aria-label',label)}});
@@ -1523,7 +1840,7 @@ const personal=(()=>{
  return {write,load,promote:(estimate,sharedId)=>store.replaceIfSame(estimate,{sharedId}),get unsafe(){return unsafe}}
 })();
 function mark(){dirty=true;personal.write()}
-function reason(s,h,n){const v=s.rooms[h];return v.cap>0&&n+s.k>v.cap?'Недостаточно мест':''}
+function reason(s,h,n,j=s.second){const v=s.rooms[h];return v.cap>0&&n+childrenAt(s,j)>v.cap?'Недостаточно мест':''}
 function delta(x){return (x<0?'Сверх лимита на ':x>0?'В запасе ':'Ровно в лимит')+(x?money(Math.abs(x)):'')}
 function panel(s,z){
  const names=['Банкет и аренда',...groupsOf(s).map(c=>c.name),'Резерв'];
@@ -1531,13 +1848,14 @@ function panel(s,z){
  const over=z.payments.filter(t=>t.left<0);
  const warnings=[];
  if(!s.rooms[z.h].cap&&s.rooms[z.h].p)warnings.push('Вместимость зала не указана.');
+ const hp=s.rooms[z.h].plus||{};if(hp.until&&hp.until<todayISO())warnings.push('Срок предложения истёк. Подтвердите цену зала.');if(hp.freeze&&hp.freeze<=todayISO())warnings.push('Проверьте число гарантированных порций по договору.');if(z.room.a>z.n||z.room.c>z.k)warnings.push('Меню рассчитано на '+(z.room.a+z.room.c)+' порций по договору.');if(z.saved)warnings.push('Учтены бонусы зала · '+money(z.saved)+'.');
  if(!s.rooms[z.h].p&&z.room.full>0)warnings.push('Меню взрослого указано по 0 ₽.');
- if(s.k&&!s.rooms[z.h].kid&&z.room.full>0)warnings.push('Детское меню указано по 0 ₽.');
+ if(childrenAt(s)&&!s.rooms[z.h].kid&&z.room.full>0)warnings.push('Детское меню указано по 0 ₽.');
  if(over.length)warnings.push('Взнос выше стоимости в строках «'+over.map(t=>esc(t.name)).join('», «')+'». Лишние взносы не уменьшают другие платежи. Уточните возврат.');
  const deposits=s.rooms.flatMap((v,i)=>v.visible&&i!==z.h&&v.paid?[roomTitle(v,i)+' — '+money(v.paid)]:[]);
  if(deposits.length)warnings.push('Авансы за другие залы не учтены в выбранном варианте. '+deposits.join('. ')+'. Уточните условия возврата.');
- if(s.day&&z.payments.some(t=>t.left>0&&t.due>s.day))warnings.push('Есть доплаты после даты свадьбы. Проверьте сроки.');
- el('dash').innerHTML='<div class="duo"><div class="tile hero"><small>Всего с резервом · '+(z.n+s.k)+' чел. · '+esc(s.rooms[z.h].name)+'</small><div class="big">'+money(z.total)+'</div><div class="balance">'+(s.limit?delta(z.free):'Укажите лимит для сравнения')+'</div><div class="track">'+parts.map((p,i)=>'<span style="background:'+(i===0?'#99c9b9':chartColor(i,parts.length))+';width:'+p/(z.total||1)*100+'%"></span>').join('')+'</div><details id="stats"><summary>Расходы и оплаты</summary><div class="statgrid">'+[['Расходы',z.base],['Резерв '+s.buffer+'%',z.reserve],['Уже внесено',z.paid],['Осталось оплатить',z.due]].map(([l,x])=>'<div><small>'+l+'</small><b>'+money(x)+'</b></div>').join('')+'</div><p><small>Нужно с учётом резерва · '+money(rnd(z.due+z.reserve))+'</small></p></details></div><details id="breakdown" class="tile legend"><summary>На что уйдут деньги</summary>'+parts.map((p,i)=>p||!i?'<div><span><i style="background:'+chartColor(i,parts.length)+'"></i>'+esc(names[i])+'</span><b>'+money(p)+'</b></div>':'').join('')+'</details></div>'+(warnings.length?note(warnings.join(' ')):'');
+ if((hp.quoteDay||s.day)&&billsFor(z.payments).some(t=>t.left>0&&t.due>(hp.quoteDay||s.day)))warnings.push('Есть доплаты после даты свадьбы. Проверьте сроки.');
+ el('dash').innerHTML='<div class="duo"><div class="tile hero"><small>Всего с резервом · '+(z.n+childrenAt(s))+' чел. · '+esc(s.rooms[z.h].name)+'</small><div class="big">'+money(z.total)+'</div><div class="balance">'+(s.limit?delta(z.free):'Укажите лимит для сравнения')+'</div><div class="track">'+parts.map((p,i)=>'<span style="background:'+(i===0?'#99c9b9':chartColor(i,parts.length))+';width:'+p/(z.total||1)*100+'%"></span>').join('')+'</div><details id="stats"><summary>Расходы и оплаты</summary><div class="statgrid">'+[['Расходы',z.base],['Резерв '+s.buffer+'%',z.reserve],['Уже внесено',z.paid],['Осталось оплатить',z.due]].map(([l,x])=>'<div><small>'+l+'</small><b>'+money(x)+'</b></div>').join('')+'</div><p><small>Нужно с учётом резерва · '+money(rnd(z.due+z.reserve))+'</small></p></details></div><details id="breakdown" class="tile legend"><summary>На что уйдут деньги</summary>'+parts.map((p,i)=>p||!i?'<div><span><i style="background:'+chartColor(i,parts.length)+'"></i>'+esc(names[i])+'</span><b>'+money(p)+'</b></div>':'').join('')+'</details></div>'+(warnings.length?note(warnings.join(' ')):'');
  const headline=el('dash').querySelector('.big'),stats=el('stats').querySelector('.statgrid');
  if(headline.textContent.length>12){
   headline.classList.add('long-amount');headline.style.setProperty('--amount-length',headline.textContent.length)
@@ -1546,15 +1864,15 @@ function panel(s,z){
  if(width>10){
   stats.classList.add('large-amounts');stats.style.setProperty('--amount-width','max(calc(50% - 5px),'+(width*1.2)+'ch)')
  }
- const bills=z.payments.filter(t=>t.left>0).sort((a,b)=>(a.due||'z').localeCompare(b.due||'z'));
+ const bills=billsFor(z.payments);
  const paymentTotals=list=>'<tfoot><tr><th scope="row">Итого</th>'+
   ['amt','paid','left'].map(key=>'<td>'+money(sum(list.map(t=>t[key])))+'</td>').join('')+
   '<td></td></tr></tfoot>';
- const table=(list,withTotals=false)=>'<div class="scroll"><table><thead><tr><th>Статья</th><th>Полная сумма</th><th>Внесено</th><th>Доплата</th><th>Срок</th></tr></thead><tbody>'+list.map(t=>'<tr><td>'+esc(t.name)+(customGroupName(s,t)?'<small class="payment-category">'+esc(customGroupName(s,t))+'</small>':'')+'</td><td>'+money(t.amt)+'</td><td>'+money(t.paid)+'</td><td class="'+(t.left<0?'bad':'')+'">'+(t.left<0?'Проверить':money(t.left))+'</td><td>'+dateString(t.due)+'</td></tr>').join('')+'</tbody>'+(withTotals?paymentTotals(list):'')+'</table></div>';
- syncDashboard();updateNext(bills);
+ const table=(list,withTotals=false)=>'<div class="scroll"><table><thead><tr><th>Статья</th><th>Полная сумма</th><th>Внесено</th><th>Доплата</th><th>Срок</th></tr></thead><tbody>'+list.map(t=>'<tr class="'+(t.due&&t.due<todayISO()&&t.left>0?'late':'')+'"><td>'+esc(t.name)+(customGroupName(s,t)?'<small class="payment-category">'+esc(customGroupName(s,t))+'</small>':'')+'</td><td>'+money(t.amt)+'</td><td>'+money(t.paid)+'</td><td class="'+(t.left<0?'bad':'')+'">'+(t.left<0?'Проверить':money(t.left))+'</td><td>'+dateString(t.due)+(withTotals?'<button class="screen payBill" data-pay="'+t.paymentIndex+'" data-step="'+t.stepIndex+'" aria-label="Внести оплату · '+esc(t.name)+' · '+money(t.left)+'">Внести оплату</button>':'')+'</td></tr>').join('')+'</tbody>'+(withTotals?paymentTotals(list):'')+'</table></div>';
+ syncDashboard();updateNext(bills);financeSummary(s,z,bills);
  el('dueTotal').textContent=z.due?'Осталось оплатить · '+money(z.due):'Нет доплат';
- el('calendar').innerHTML='<div class="surface">'+(bills.length?table(bills,true):'Нет неоплаченных позиций.')+'</div>';
- el('paper').innerHTML='<h2>Состав сметы</h2><p>Дата свадьбы · '+(s.day?dateString(s.day):'не указана')+' · Лимит '+money(s.limit)+' · Взрослых '+z.n+' · Детей '+s.k+'</p>'+(s.rooms[z.h].bonus.trim()?'<p class="wrap"><b>Бонусы и примечания · '+esc(s.rooms[z.h].name)+'</b><br>'+bonusText(s.rooms[z.h])+'</p>':'')+table(z.payments.filter(t=>t.amt||t.paid))+'<p>Минимальный заказ учтён. Стоимость услуг указана до резерва.</p>'
+ el('calendar').innerHTML=calendarExtra(s,z,bills)+'<div class="surface">'+(bills.length?table(bills,true):'Нет неоплаченных позиций.')+'</div>';
+ el('paper').innerHTML='<h2>Состав сметы</h2><p>Дата свадьбы · '+((hp.quoteDay||s.day)?dateString(hp.quoteDay||s.day):'не указана')+' · Лимит '+money(s.limit)+' · Взрослых '+z.n+' · Детей '+childrenAt(s)+'</p>'+(s.rooms[z.h].bonus.trim()?'<p class="wrap"><b>Бонусы и примечания · '+esc(s.rooms[z.h].name)+'</b><br>'+bonusText(s.rooms[z.h])+'</p>':'')+table(z.payments.filter(t=>t.amt||t.paid))+'<p>Минимальный заказ учтён. Стоимость услуг указана до резерва.</p>'
 }
 
 function pendingDashboard(reason=''){
@@ -1572,9 +1890,10 @@ function refresh(){
  el('addRoom').hidden=s.rooms.length>=letters.length;
  updatePickers(s,ids);dashboardState();
  s.rooms.forEach(updateRoomExtras);
- const oneGroup=s.n===s.m;
+ const oneGroup=s.n===s.m&&childrenAt(s,1)===s.k;
+ el('switchTip').textContent='';el('guestNote').textContent='';el('baselineNote').textContent='';
  el('compareHalls').hidden=true;
- el('comparisonHint').textContent=oneGroup?'Выберите зал для сметы. В суммы включён резерв.':'Выберите зал и число гостей для сметы. В суммы включён резерв.';
+ el('comparisonHint').textContent=(oneGroup?'Выберите зал. ':'Выберите зал и число гостей. ')+(ids.length>1?'Разница указана для одного состава гостей, с резервом.':'В итог включён резерв.');
  el('starter').hidden=true;el('shortAdvice').textContent='';
  el('compareMeta').textContent=pluralHalls(ids.length);
  el('paramText').textContent='';el('otherTotal').textContent='';el('nextBill').textContent='';
@@ -1583,6 +1902,7 @@ function refresh(){
  const errors=invalidFields();
  highlightFields(s,errors);
  const ok=check(s)&&!errors.length;
+ for(const b of document.querySelectorAll('.downloadEstimate'))b.disabled=true;
  el('save').disabled=!ok;el('shareEstimate').disabled=el('exportPDF').disabled=el('print').disabled=true;
  if(!ok){
  el('sense').textContent=el('calendar').textContent=el('comparisonHint').textContent='Исправьте отмеченные поля, чтобы продолжить расчёт.';
@@ -1593,7 +1913,7 @@ function refresh(){
   const first=errors[0];
   fieldNotice(fieldLabel(first),fieldProblemText(first)+(errors.length>1?' Всего полей с ошибками — '+errors.length+'.':''),first.id,'Перейти к полю')
  }else el('error').innerHTML=note('Проверьте значения в смете. Расчёт приостановлен.');
- document.querySelectorAll('.group summary small,.payrow .total').forEach(t=>t.textContent='—');return
+ compactRows(s,null);document.querySelectorAll('.group summary small,.payrow .total').forEach(t=>t.textContent='—');return
  }
  const n=s.second?s.m:s.n,z=calc(s,s.h,n);
  const empty=!moneyEntered(s)&&z.valid;
@@ -1605,7 +1925,8 @@ function refresh(){
  el('compareHalls').textContent='Сравнить залы '+(userView.order.indexOf('sc')<userView.order.indexOf('halls')?'↑':'↓');
 
  el('hallTotal').textContent=empty?'Укажите стоимость':s.rooms[s.h].name+' · '+(z.valid?money(z.room.full):reason(s,s.h,n));
- s.items.forEach((t,i)=>{const a=unitCost(t,n,s.k);el('row'+i).innerHTML=money(a)+(a<t.paid?'<div class="warning">Проверить взнос</div>':'')});
+ updatePlus(s,z);compactRows(s,z);
+ s.items.forEach((t,i)=>{const a=z.payments[i+1].amt;el('row'+i).innerHTML=money(a)+(a<t.paid?'<div class="warning">Проверить взнос</div>':'')});
  groupsOf(s).forEach(({id},i)=>el('gs'+id).textContent=money(z.parts[i+1]));
  if(empty){
   el('dueTotal').textContent='Нет доплат';el('calendar').textContent='Добавьте расходы, чтобы увидеть календарь.';
@@ -1614,23 +1935,23 @@ function refresh(){
   for(const i of ids){el('rcSummary'+i).textContent='Банкет';el('rc'+i).textContent='Укажите стоимость услуг зала.'}
   return
  }
- let options=[],notes=[];
+ let options=[],notes=[],choices=[];
  for(const h of ids){
  const v=s.rooms[h],u=calc(s,h,n),r=u.room;
  let who=roomTitle(v,h)+(provisional(v)?' · Предварительно':'');
  el('rcSummary'+h).textContent=r.ok?(provisional(v)?'Предварительно · ':'Банкет · ')+money(r.full):reason(s,h,n);
- el('rc'+h).innerHTML=!r.ok?reason(s,h,n):'Взрослых — '+n+', детей — '+s.k+'<br>Меню '+money(r.menu)+' · Добор '+money(r.gap)+' · Сервис '+money(r.service)+' · Сбор '+money(r.drink)+' · Аренда и прочее '+money(rnd(r.flat+r.extra));
+ el('rc'+h).innerHTML=!r.ok?reason(s,h,n):'Взрослых — '+n+', детей — '+childrenAt(s)+'<br>Меню '+money(r.menu)+' · Добор '+money(r.gap)+' · Сервис '+money(r.service)+' · Сбор '+money(r.drink)+' · Аренда и прочее '+money(rnd(r.flat+r.extra));
  const limit=s.limit&&u.base&&(v.cap||v.p||v.glass||s.items.some(t=>t.cost&&(t.unit===1||t.unit===2)))?maxGuests(s,h):null;
- if(limit!==null)notes.push(who+' — '+(limit?'до '+limit+' взрослых'+(s.k?' и '+s.k+' детей':'')+(limit===1000?' (предел расчёта)':''):'при заданных условиях нет подходящего числа взрослых'));
- const arr=[s.n,s.m].map(q=>calc(s,h,q));
- arr.forEach((x,j)=>{if(oneGroup&&j!==s.second)return;const active=s.h===h&&s.second===j;options.push('<button aria-pressed="'+active+'" data-h="'+h+'" data-j="'+j+'" class="option '+(active?'selected':'')+'" '+(!x.valid?'disabled':'')+'><em>'+who+'</em><strong>'+(oneGroup?'':'Вариант '+(j+1)+' · ')+(x.n+s.k)+' чел.</strong>'+(x.valid?'<b>'+money(x.total)+'</b><span class="'+(x.free<0?'bad':'good')+'">'+(s.limit?delta(x.free):'Лимит не задан')+'</span>'+bonusText(v)+'<span class="mark">'+(active?'✓ В смете':'Выбрать')+'</span>':reason(s,h,x.n)+bonusText(v))+'</button>')});
+ if(limit!==null)notes.push(who+' — '+(limit?'до '+limit+' взрослых'+(childrenAt(s)?' и '+childrenAt(s)+' детей':'')+(limit===1000?' (предел расчёта)':''):'при заданных условиях нет подходящего числа взрослых'));
+ const arr=[s.n,s.m].map((q,j)=>calc(s,h,q,j));
+ arr.forEach((x,j)=>{if(oneGroup&&j!==s.second)return;choices.push({x,h,j});const active=s.h===h&&s.second===j;options.push('<button aria-pressed="'+active+'" data-h="'+h+'" data-j="'+j+'" class="option '+(active?'selected':'')+'" '+(!x.valid?'disabled':'')+'><em>'+who+'</em><strong>'+(oneGroup?'':'Вариант '+(j+1)+' · ')+(x.n+x.k)+' чел.</strong>'+(x.valid?'<b>'+money(x.total)+'</b><span class="'+(x.free<0?'bad':'good')+'">'+(s.limit?delta(x.free):'Лимит не задан')+'</span>'+(x.saved?'<span>Бонусы · '+money(x.saved)+'</span>':'')+(v.plus?.quoteDay?'<span>'+dateString(v.plus.quoteDay)+'</span>':'')+bonusText(v)+'<span class="mark">'+(active?'✓ В смете':'Выбрать')+'</span>':reason(s,h,x.n,j)+bonusText(v))+'</button>')});
  }
  const count=options.length;
- el('compareMeta').textContent=oneGroup?pluralHalls(ids.length)+' · '+(n+s.k)+' чел.':pluralHalls(ids.length)+' · '+count+(count===1?' вариант':count<5?' варианта':' вариантов');
- el('variants').innerHTML=options.join('');
+ el('compareMeta').textContent=oneGroup?pluralHalls(ids.length)+' · '+(n+childrenAt(s))+' чел.':pluralHalls(ids.length)+' · '+count+(count===1?' вариант':count<5?' варианта':' вариантов');
+ el('variants').innerHTML=options.join('');comparisonBadges(choices);
  el('variants').style.maxWidth=ids.length>1?'':'650px';
  el('variants').style.gridTemplateColumns=count===1?'1fr':count===2?'repeat(2,minmax(0,1fr))':'';
- const other=calc(s,s.h,s.second?s.n:s.m);
+ const other=calc(s,s.h,s.second?s.n:s.m,1-s.second);
  const change=rnd(other.total-z.total);
 
  let message=[],shortAdvice='';
@@ -1641,11 +1962,11 @@ function refresh(){
  let advice='Чтобы оставить всех гостей, сократите расходы до начисления резерва минимум на <b>'+money(cut)+'</b>.';
  if(roomLimit>0&&roomLimit<n){
  let rr=calc(s,s.h,roomLimit);
- advice+=' Другой вариант — '+roomLimit+' взрослых'+(s.k?' и '+s.k+' детей':'')+' при тех же ценах. С резервом выйдет <b>'+money(rr.total)+'</b>.'
+ advice+=' Другой вариант — '+roomLimit+' взрослых'+(childrenAt(s)?' и '+childrenAt(s)+' детей':'')+' при тех же ценах. С резервом выйдет <b>'+money(rr.total)+'</b>.'
  }else if(!roomLimit)advice+=' Одного сокращения списка взрослых недостаточно.';
  message.push(advice)
  }
- if(z.valid&&other.valid&&other.n!==n)message.push('В этом же зале при '+other.n+' взрослых итог '+(change===0?'не изменится':(change<0?'уменьшится':'увеличится')+' на '+money(Math.abs(change)))+'.');
+ if(z.valid&&other.valid&&(other.n!==n||other.k!==z.k))message.push('В этом же зале при '+other.n+' взрослых и '+other.k+' детей итог '+(change===0?'не изменится':(change<0?'уменьшится':'увеличится')+' на '+money(Math.abs(change)))+'.');
  if(z.valid&&z.room.full>0){
   const diffs=ids.flatMap(h=>{const v=s.rooms[h];
    if(h===s.h)return [];
@@ -1656,10 +1977,10 @@ function refresh(){
   });
   if(diffs.length)message.push('<b>Разница с выбранным залом при том же числе гостей</b><br>'+diffs.join('<br>'))
  }
- if(ids.length>1&&s.n!==s.m){
+ if(ids.length>1&&s.n!==s.m&&s.k===childrenAt(s,1)){
   let prev='',pts=[];
   for(let i=Math.min(s.n,s.m);i<=Math.max(s.n,s.m);i++){
-   const costs=ids.map(h=>compute(s.rooms[h],i,s.k)).map(r=>r.ok&&r.full>0?r.full:Infinity);
+   const costs=ids.map(h=>estimateDetail(s,h,i)).map(r=>r.valid&&r.room.full>0?r.total:Infinity);
    if(costs.filter(Number.isFinite).length<2)break;
    const best=Math.min(...costs);
    const winners=costs.flatMap((cost,h)=>cost===best?[letters[ids[h]]]:[]).join(', ');
@@ -1667,6 +1988,7 @@ function refresh(){
    prev=winners;
   }
   message.push(...pts.slice(0,3))
+  if(pts.length)el('switchTip').textContent=(ids.some(i=>provisional(s.rooms[i]))?'Предварительно · ':'')+pts.join(' ');
  }
  if(!message.length&&!notes.length)message.push(!z.valid?'Проверьте вместимость выбранного зала.':s.limit?'Расходы с резервом укладываются в лимит.':'Укажите лимит в параметрах свадьбы, чтобы оценить бюджет.');
  el('shortAdvice').textContent=shortAdvice;
@@ -1675,11 +1997,12 @@ function refresh(){
  if(!z.valid){
   el('calendar').textContent='Сначала выберите зал, в котором хватит мест для всех гостей.';
   pendingDashboard(el('calendar').textContent);
-  fieldNotice('В зале «'+selected.name+'» не хватает мест','Вы указали '+selected.cap+' мест на '+(n+s.k)+' чел. Проверьте вместимость, измените число гостей или выберите другой зал.','v'+s.h+'cap','Проверить вместимость');return
+  fieldNotice('В зале «'+selected.name+'» не хватает мест','Вы указали '+selected.cap+' мест на '+(n+childrenAt(s))+' чел. Проверьте вместимость, измените число гостей или выберите другой зал.','v'+s.h+'cap','Проверить вместимость');return
  }
  if(provisional(selected)){
   fieldNotice('Предварительный расчёт · '+selected.name,'Уточните у ресторана, что входит в минимальный заказ. Пока минимум относится к меню, а обслуживание начисляется сверху.','v'+s.h+'rule','Уточнить условия',true)
  }
+ for(const b of document.querySelectorAll('.downloadEstimate'))b.disabled=false;
  panel(s,z);el('shareEstimate').disabled=el('exportPDF').disabled=el('print').disabled=false
 }
 function replaceOK(){return !dirty||confirm('Заменить смету? Несохранённые изменения пропадут.')}
@@ -1698,7 +2021,7 @@ window.addEventListener('afterprint',()=>{
  printClosed.clear()
 });
 document.addEventListener('input',e=>{
- if(e.target.closest('#viewDialog,#categoryDialog'))return;
+ if(e.target.closest('#viewDialog,#categoryDialog,#plusBox,#quickBox,#expenseFind'))return;
  if(e.target.closest('#report'))return;
  if(e.target.id==='estimateName'){
   const name=e.target.value.trim();
@@ -1718,7 +2041,7 @@ document.addEventListener('click',e=>{
   return
  }
  if(b.id==='new'||b.id==='example'){if(replaceOK()){
-  if(b.id==='new')newPersonal();
+  if(b.id==='new')startEstimate();
   else{init(initial(b.id==='example'));personal.write(true);window.scrollTo(0,0)}
  }return}
  if(b.id==='open'){el('file').click();return}
@@ -1742,12 +2065,13 @@ document.addEventListener('click',e=>{
   filterRooms(b);return
  }else if(d.h!==undefined){data.h=+d.h;data.second=+d.j}
  else if(d.add!==undefined||d.rm!==undefined){
+ if(searchBox.value)resetSearch();
  const groups=openGroups();
  if(d.add!==undefined){
  if(data.items.length>=150){alert('В одной смете может быть до 150 строк.');return}
  data.items.push({g:+d.add,name:'Новая статья',cost:0,unit:0,paid:0,due:''})
- }else{const t=data.items[+d.rm];if((t.paid||t.cost||t.photos?.length)&&!confirm('Удалить «'+t.name+'» вместе с данными о платежах'+(t.photos?.length?' и фото':'')+'?'))return;data.items.splice(+d.rm,1)}
- drawGroups(groups);if(d.add!==undefined)el('x'+(data.items.length-1)+'name').select()
+ }else{const t=data.items[+d.rm];if((t.paid||t.cost||t.photos?.length||t.plus)&&!confirm('Удалить «'+t.name+'» вместе с данными о платежах'+(t.photos?.length?' и фото':'')+'?'))return;data.items.splice(+d.rm,1)}
+ drawGroups(d.add!==undefined?[...groups,+d.add]:groups);if(d.add!==undefined)displayLine(data.items.length-1,true)
  }else return;
  mark();refresh()
 });
@@ -2004,14 +2328,14 @@ function buildWeddingReport(s,full,brand){
  const n=s.second?s.m:s.n,z=calc(s,s.h,n),v=s.rooms[s.h],r=z.room;
  if(!z.valid)throw Error('Invalid venue');
  const accent=brand.color,gold='#ad733c',ink='#21322f',gray='#55625e',pale='#f4f3ee',white='#ffffff',rule='#d9dfd9',red='#9b4134';
- const title=s.estimateName||'Бюджет свадьбы',type=full?'Подробная смета':'Краткая смета';
- const eventDate=s.day?dateString(s.day):'Дата не указана';
+ const title=s.estimateName||'Бюджет свадьбы',type=brand.compare?'Сравнение залов':full?'Подробная смета':'Краткая смета';
+ const eventDate=(v.plus?.quoteDay||s.day)?dateString(v.plus?.quoteDay||s.day):'Дата не указана';
  const brandName=brand.name||'Свадьба в цифрах';
  const right=(str,x,y,size,c=ink,bold=false,max=200,bg=white)=>label(str,x,y,size,c,bold,max,'right',bg);
  const left=(str,y,size=10,c=ink,bold=false,max=511)=>label(str,42,y,size,c,bold,max);
  const sep=y=>line(42,y,553,y,rule);
  const humanMoney=value=>money(value).replace(/\s/g,' ');
- const printedDate=eventDate+'   /   '+(n+s.k)+' чел.'+(s.k?'   /   Взрослых '+n+'   /   Детей '+s.k:'');
+ const printedDate=eventDate+'   /   '+(n+childrenAt(s))+' чел.'+(childrenAt(s)?'   /   Взрослых '+n+'   /   Детей '+childrenAt(s):'');
  let y=0;
  function header(){
   start();
@@ -2083,27 +2407,31 @@ function buildWeddingReport(s,full,brand){
   if(z.payments.some(p=>p.left<0))left('Есть переплата. Она не уменьшает сумму по другим договорам.',y+80,9,red,true)
  }
  const expenses=z.payments.slice(1).map((t,i)=>({...t,index:i,masked:brand.hidden.has(i)}));
- const bills=[z.payments[0],...expenses].filter(t=>t.left>0).sort((a,b)=>(a.due||'z').localeCompare(b.due||'z'));
- const nameOf=t=>t.masked?'Расход без названия':t.name;
+ const bills=billsFor([z.payments[0],...expenses]);
+ const nameOf=t=>t.masked?'Расход без названия':t.name+(t.plus?.person?' · '+t.plus.person:'');
  function venue(){
   section('Банкет и аренда');
   left(v.name,y+13,16,ink,true,428);
   right(v.cap?'Мест · '+v.cap:'',553,y+12,9.5,gray,false,73);
   y+=36;
   const rows=[
-   ['Меню для взрослых',n+' × '+humanMoney(v.p),rnd(n*v.p)],
-   ['Детское меню',s.k+' × '+humanMoney(v.kid),rnd(s.k*v.kid)],
-   ['Доплата до минимума','',r.gap],['Обслуживание',v.svc+'%',r.service],
-   ['Сбор со взрослого',n+' × '+humanMoney(v.glass),r.drink],['Аренда','',v.flat],['Прочие расходы зала','',v.extra]
+   ['Меню для взрослых',r.a+' × '+humanMoney(v.p),rnd(r.a*v.p)],
+   ['Детское меню',r.c+' × '+humanMoney(v.kid),rnd(r.c*v.kid)],
+   ['Доплата до минимума','',r.gap],['Обслуживание',v.svc+'% от '+humanMoney(r.base),r.service],
+   ['Сбор со взрослого',n+' × '+humanMoney(v.glass),r.drink],['Аренда','',v.flat],['Прочие расходы зала','',v.extra],...r.charges.map(x=>[x.name,'',x.amt])
   ];
   for(const [name,rate,amount] of rows){
    if(!amount)continue;
+   if(y>740)section('Банкет и аренда');
    left(name,y+10,10,ink,false,203);right(rate,384,y+10,9,gray,false,135);
    right(humanMoney(amount),551,y+10,10,ink,true,157);sep(y+18);y+=25
   }
+  if(y>670)section('Банкет и аренда');
   box(42,y,511,30,pale);label('Итого за зал',51,y+19,10.5,accent,true);
   right(humanMoney(r.full),544,y+19,11,accent,true,174);y+=46;
   if(v.min){left('Минимальный заказ '+humanMoney(v.min)+' · '+(provisional(v)?'Предварительно по меню, обслуживание сверху':rules[v.rule]),y,9.5,gray);y+=18}
+  if(v.plus?.hold){left('Возвратный залог отдельно · '+humanMoney(v.plus.hold)+' · '+(['внести','внесён','возвращён'][v.plus.holdState||0]),y,10,accent);y+=18}
+  if(z.saved){left('Учтены бонусы зала · '+humanMoney(z.saved),y,10,accent);y+=18}
   if(v.bonus.trim()){
    left('Бонусы и примечания',y,10,accent,true);y+=15;
    wrap(v.bonus,10,509).forEach(str=>{left(str,y,10);y+=14});y+=4
@@ -2142,7 +2470,7 @@ function buildWeddingReport(s,full,brand){
  function rowContent(t,dated){
   const cat=dated&&customGroupName(s,t);
    const text=wrap((cat?cat+' · ':'')+nameOf(t),9.5,176);
-  const hint=!dated&&t.unit&&!t.masked?humanMoney(t.cost)+' · '+units[t.unit].toLowerCase():'';
+  const hint=!dated&&!t.masked&&t.gift?'Бонус · '+humanMoney(t.gift):!dated&&!t.masked&&t.plus?.fee?t.plus.rate+'% от '+humanMoney(t.feeBase):!dated&&t.unit&&!t.masked?humanMoney(t.cost)+' · '+units[t.unit].toLowerCase():'';
   return {text,hint,height:text.length*12+(hint?11:0)+(dated?14:10-tighten)}
  }
  function tableRow(t,info){
@@ -2156,7 +2484,7 @@ function buildWeddingReport(s,full,brand){
   sep(y+height);y+=height
  }
  function details(){
-  const items=expenses.filter(t=>t.amt||t.paid||t.photos?.length);
+  const items=expenses.filter(t=>t.amt||t.paid||t.gift||t.photos?.length);
   const groups=[['Банкет и аренда',[z.payments[0]]],...groupsOf(s).map(({name,id:g})=>[name,items.filter(t=>t.g===g)])].filter(([,list])=>list.length);
   if(784-y<210)section('Расходы по статьям');
   else {y+=25;left('Расходы по статьям',y,16,accent,true);y+=16}
@@ -2222,6 +2550,7 @@ function buildWeddingReport(s,full,brand){
  }
  summary();
  if(full){venue();details();calendar();album()}
+ if(brand.compare){section('Сравнение залов');for(const [name,a,k,menu,gap,svc,rent,extra,saved,hall,total,tag] of offerRows(s)){if(y>690)section('Сравнение залов');left(name,y+14,12,ink,true,292);right(typeof total==='number'?humanMoney(total):total,550,y+14,12,accent,true,190);y+=32;left(a+' взр. · '+k+' дет. · '+tag+'   Меню '+humanMoney(menu)+'   Добор '+humanMoney(gap)+'   Сервис '+humanMoney(svc),y,9,gray);y+=15;left('Аренда '+humanMoney(rent)+'   Сборы и прочее '+humanMoney(extra)+'   Бонусы '+humanMoney(saved)+'   Зал '+humanMoney(hall),y,9,gray);sep(y+10);y+=24}}
  return pdf.finish(title+' · '+type,footer)
 }
 
@@ -2247,22 +2576,22 @@ function reportOptions(){
  const hidden=new Set([...el('hiddenItems').querySelectorAll('input:checked')].map(e=>Number(e.value)));
  const n=data.second?data.m:data.n,z=calc(data,data.h,n),v=data.rooms[data.h];
  const photos=(v.photos?.length||0)+data.items.filter((t,i)=>!hidden.has(i)&&t.photos?.length).length;
- el('reportSummary').textContent=(provisional(v)?'Предварительно · ':'')+(data.estimateName||'Бюджет свадьбы')+' · '+v.name+' · '+(n+data.k)+' чел. · '+money(z.total);
- el('hideOptions').hidden=(sharing&&shareTextMode)||!full||!el('hiddenItems').childElementCount;
- el('photoNotice').hidden=(sharing&&shareTextMode)||!full;
+ el('reportSummary').textContent=(provisional(v)?'Предварительно · ':'')+(data.estimateName||'Бюджет свадьбы')+' · '+v.name+' · '+(n+childrenAt(data))+' чел. · '+money(z.total);
+ el('hideOptions').hidden=reportFormat!=='pdf'||!full||!el('hiddenItems').childElementCount;
+ el('photoNotice').hidden=reportFormat!=='pdf'||!full;
  el('photoNotice').textContent=(photos?'Фото в документе · '+photos+'. ':'Включённых фотографий нет. ')+(v.bonus.trim()?'В PDF войдут примечания выбранного зала.':'');
- return {name:el('agencyName').value.trim(),contact:el('agencyContact').value.trim(),color:el('agencyColor').value,logo:agencyLogo,hidden}
+ return {compare:reportDialog.querySelector('[value=compare]').checked,name:el('agencyName').value.trim(),contact:el('agencyContact').value.trim(),color:el('agencyColor').value,logo:agencyLogo,hidden}
 }
 function openReport(toShare=false){
  if(el('exportPDF').disabled||reportDialog.open)return;
  if(toShare!==sharing)reportDialog.querySelector('[value=brief]').checked=true;
- sharing=toShare;shareTextMode=false;blockedFormat='';
+ sharing=toShare;reportFormat='pdf';blockedFormat='';
  el('shareFeedback').textContent='';
  el('reportError').textContent='';
  const checked=new Set([...el('hiddenItems').querySelectorAll('input:checked')].map(e=>e.item));
  el('hiddenItems').replaceChildren();
  data.items.forEach((t,i)=>{
-  if(!(t.cost||t.paid||t.photos?.length))return;
+  if(!(t.plus?.fee||t.cost||t.paid||t.photos?.length))return;
   const label=document.createElement('label'),check=document.createElement('input');
   check.type='checkbox';check.value=i;check.item=t;check.checked=checked.has(t);
   label.append(check,document.createTextNode(t.name+' · '+groupName(data,t.g)));
@@ -2273,9 +2602,9 @@ function openReport(toShare=false){
 function setReportBusy(value){
  reportBusy=value;el('sendReport').disabled=value||sharePending;
  el('logoChoose').disabled=el('logoRemove').disabled=el('downloadReport').disabled=value;
- el('downloadReport').textContent=value?'Подготовка…':'Скачать PDF'
+ el('downloadReport').textContent=value?'Подготовка…':'Скачать '+(reportFormat==='xlsx'?'Excel':'PDF')
 }
-el('exportPDF').onclick=()=>openReport(false);
+for(const b of document.querySelectorAll('#exportPDF,.downloadEstimate'))b.onclick=()=>openReport(false);
 el('closeReport').onclick=()=>reportDialog.close();
 el('reportChoices').onchange=el('hiddenItems').onchange=reportOptions;
 el('logoChoose').onclick=()=>el('logoFile').click();
@@ -2291,83 +2620,87 @@ el('logoFile').onchange=async e=>{
  }catch(error){el('reportError').textContent=error.message}
  finally{if(reportVersion===version)setReportBusy(false)}
 };
+function downloadAttachment({name,blob}){
+ const link=document.createElement('a'),url=URL.createObjectURL(blob);
+ link.href=url;link.download=name;document.body.append(link);
+ try{link.click()}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+}
 el('downloadReport').onclick=()=>{
- if(reportBusy||el('exportPDF').disabled)return;
- el('reportError').textContent='';
- setReportBusy(true);
- try{
-  const {name,blob}=reportFile();
-  const link=document.createElement('a'),url=URL.createObjectURL(blob);
-  link.href=url;
-  link.download=name;
-  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-  reportDialog.close()
- }catch(error){
-  console.error(error);el('reportError').textContent='Не удалось создать PDF. Попробуйте краткую смету или откройте «Печать».'
+ if(reportBusy||el('exportPDF').disabled||reportFormat==='text')return;
+ el('reportError').textContent='';setReportBusy(true);
+ try{downloadAttachment(reportFile());reportDialog.close()}catch(error){
+  console.error(error);el('reportError').textContent=reportFormat==='xlsx'?'Не удалось создать таблицу Excel. Попробуйте ещё раз.':'Не удалось создать PDF. Попробуйте краткую смету или откройте «Печать».'
  }finally{setReportBusy(false)}
 };
 
 // Sharing uses the system picker only in direct response to a button press.
-let sharing=false,shareTextMode=false,sharePending=false,blockedFormat='';
+let sharing=false,reportFormat='pdf',sharePending=false,blockedFormat='';
 function messageForChat(){
  const n=data.second?data.m:data.n,z=calc(data,data.h,n),v=data.rooms[data.h];
  const lines=[data.estimateName||'Бюджет свадьбы'];
  if(data.example)lines.push('Учебный пример · вымышленные суммы');
  if(provisional(v))lines.push('Предварительный расчёт. Минимальный заказ учтён по меню, обслуживание сверху.');
- lines.push([data.day?dateString(data.day):'',v.name,(n+data.k)+' чел.'].filter(Boolean).join(' · '),'');
+ lines.push([(v.plus?.quoteDay||data.day)?dateString(v.plus?.quoteDay||data.day):'',v.name,(n+childrenAt(data))+' чел.'].filter(Boolean).join(' · '),'');
  lines.push('Итого с резервом — '+money(z.total));
  if(data.limit)lines.push('Лимит — '+money(data.limit),delta(z.free));
  lines.push('','Расходы по категориям');
  z.parts.forEach((value,i)=>{if(value)lines.push((i?groupsOf(data)[i-1].name:'Банкет и аренда')+' — '+money(value))});
  if(z.reserve)lines.push('Резерв '+data.buffer+'% — '+money(z.reserve));
  lines.push('','Уже внесено — '+money(z.paid),'Осталось оплатить — '+money(z.due));
- const due=z.payments.filter(t=>t.left>0&&t.due).map(t=>t.due).sort()[0];
- if(due)lines.push('Ближайшая дата · '+dateString(due)+' — '+money(sum(z.payments.filter(t=>t.due===due&&t.left>0).map(t=>t.left))));
+ const due=billsFor(z.payments).filter(t=>t.left>0&&t.due).map(t=>t.due).sort()[0];
+ if(due)lines.push('Ближайшая дата · '+dateString(due)+' — '+money(sum(billsFor(z.payments).filter(t=>t.due===due&&t.left>0).map(t=>t.left))));
  if(z.payments.some(t=>t.left<0))lines.push('Есть переплата. Она не уменьшает сумму по другим договорам.');
  lines.push('',creditTitle,creditInvite);
  return lines.join('\n')
 }
-function canSend(isText){
+function canSend(mode){
  if(typeof navigator.share!=='function')return false;
  try{
-  if(isText)return !navigator.canShare||navigator.canShare({text:'Смета'});
-  return !!navigator.canShare?.({files:[new File(['%PDF-1.7'],'smeta.pdf',{type:'application/pdf'})]})
+  if(mode==='text')return !navigator.canShare||navigator.canShare({text:'Смета'});
+  const excel=mode==='xlsx';
+  const probe=new File([excel?'PK':'%PDF-1.7'],excel?'smeta.xlsx':'smeta.pdf',{type:excel?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'application/pdf'});
+  return !!navigator.canShare?.({files:[probe]})
  }catch{return false}
 }
 function syncShare(){
- const isText=sharing&&shareTextMode,mode=isText?'text':'pdf';
- const direct=sharing&&blockedFormat!==mode&&canSend(isText);
+ const isText=reportFormat==='text',excel=reportFormat==='xlsx',pdf=reportFormat==='pdf';
+ const direct=sharing&&blockedFormat!==reportFormat&&canSend(reportFormat);
  reportDialog.classList.toggle('sharing',sharing);
- el('reportHeading').textContent=sharing?'Поделиться сметой':'Скачать PDF';
- el('shareFormats').hidden=!sharing;
- el('textPanel').hidden=!isText;
- el('reportChoices').hidden=el('brandOptions').hidden=isText;
- el('shareAsFile').setAttribute('aria-pressed',String(!isText));
+ el('reportHeading').textContent=sharing?'Поделиться сметой':'Скачать смету';
+ el('shareAsText').hidden=!sharing;el('textPanel').hidden=!isText;
+ el('spreadsheetInfo').hidden=!excel;el('sheetChanges').hidden=!data.baselines?.length;
+ el('reportChoices').hidden=el('brandOptions').hidden=!pdf;
+ el('shareAsFile').setAttribute('aria-pressed',String(pdf));
+ el('shareAsExcel').setAttribute('aria-pressed',String(excel));
  el('shareAsText').setAttribute('aria-pressed',String(isText));
  el('sendReport').hidden=!direct;
  el('copyReport').hidden=!isText;
  el('downloadReport').hidden=isText;
- el('reportHint').textContent=!sharing?'PDF создаётся на устройстве.':direct?
+ setReportBusy(reportBusy);
+ el('reportHint').textContent=!sharing?(excel?'Таблица содержит текущие суммы без формул.':'PDF создаётся на устройстве.'):direct?
   'Нажмите «Поделиться», затем выберите приложение и получателя.':isText?
   'Скопируйте текст и вставьте его в нужный чат.':
-  'Браузер не поддерживает отправку PDF напрямую. Скачайте файл и прикрепите его в чате или выберите «Текст».';
+  'Скачайте файл и прикрепите его в чате или выберите «Текст».';
  if(isText)el('shareText').value=messageForChat();
  reportOptions()
 }
-function setFormat(text){
- shareTextMode=text;
+function setFormat(mode){
+ if(sharePending||reportBusy)return;
+ reportFormat=mode;
  el('shareFeedback').textContent=el('reportError').textContent='';
  syncShare()
 }
 function reportFile(){
+ if(reportFormat==='xlsx')return excelReportFile(data);
  const full=fullReport();
  const blob=buildWeddingReport(data,full,reportOptions());
- const name=estimateFilename(data).slice(0,-5)+(full?' - Подробная смета.pdf':' - Краткая смета.pdf');
+ const name=estimateFilename(data).slice(0,-5)+(reportDialog.querySelector('[value=compare]').checked?' - Сравнение залов.pdf':full?' - Подробная смета.pdf':' - Краткая смета.pdf');
  return {name,blob}
 }
 el('shareEstimate').onclick=()=>openReport(true);
-el('shareAsText').onclick=()=>setFormat(true);
-el('shareAsFile').onclick=()=>setFormat(false);
+el('shareAsText').onclick=()=>setFormat('text');
+el('shareAsFile').onclick=()=>setFormat('pdf');
+el('shareAsExcel').onclick=()=>setFormat('xlsx');
 el('copyReport').onclick=async()=>{
  const field=el('shareText');
  const feedback=el('shareFeedback');
@@ -2381,7 +2714,7 @@ el('copyReport').onclick=async()=>{
 };
 el('sendReport').onclick=async()=>{
  if(reportBusy||sharePending||!sharing||!reportDialog.open||el('exportPDF').disabled)return;
- const isText=shareTextMode;
+ const mode=reportFormat,isText=mode==='text';
  el('reportError').textContent=el('shareFeedback').textContent='';
  sharePending=true;
  el('sendReport').disabled=true;
@@ -2391,7 +2724,7 @@ el('sendReport').onclick=async()=>{
   if(isText)payload={text:el('shareText').value};
   else{
    const {name,blob}=reportFile();
-   payload={files:[new File([blob],name,{type:'application/pdf'})]};
+   payload={files:[new File([blob],name,{type:blob.type})]};
    if(!navigator.canShare?.(payload))throw Error('file')
   }
   await navigator.share(payload);
@@ -2399,9 +2732,9 @@ el('sendReport').onclick=async()=>{
  }catch(e){
   if(reportVersion!==version||!reportDialog.open||!sharing)return;
   if(e.name==='AbortError')return;
-  if(isText===shareTextMode){
-   blockedFormat=isText?'text':'pdf';syncShare();
-   el('reportHint').textContent=isText?'Не удалось открыть список приложений. Скопируйте текст для чата.':'Не удалось передать PDF. Скачайте его и прикрепите к сообщению вручную или выберите «Текст».'
+  if(mode===reportFormat){
+   blockedFormat=mode;syncShare();
+   el('reportHint').textContent=isText?'Не удалось открыть список приложений. Скопируйте текст для чата.':'Не удалось передать файл. Скачайте его и прикрепите к сообщению вручную или выберите «Текст».'
   }
  }finally{
   sharePending=false;el('sendReport').disabled=reportBusy
@@ -2449,8 +2782,8 @@ function blankEstimate(template=mainTemplate()){
  }
  return s
 }
-function newPersonal(template=mainTemplate()){
- const next=blankEstimate(template);
+function newPersonal(template=mainTemplate(),values={}){
+ const next=Object.assign(blankEstimate(template),values);
  next.viewRef=makeLocalId();
  if(template)try{localStorage.setItem(settingsKey+'.file'+next.viewRef,JSON.stringify(template.view))}catch{}
  init(next);personal.write();window.scrollTo(0,0);
@@ -2503,7 +2836,7 @@ el('templateList').onclick=e=>{
  const lib=library(),id=b.closest('[data-template]').dataset.template,t=lib.list.find(t=>t.id===id);
  if(!t){renderTemplates();return}
  if(b.dataset.tpl==='new'){
-  if(!document.body.classList.contains('teamLive')&&replaceOK()){viewDialog.close();newPersonal(t)}return
+  if(!document.body.classList.contains('teamLive')&&replaceOK()){viewDialog.close();startEstimate(t)}return
  }
  if(b.dataset.tpl==='use'){
   viewDraft=cleanView(t.view);viewDraft.reset=true;
@@ -2553,7 +2886,7 @@ function paintView(p){
  for(const k of sections)paint(el(k),p.colors[k]||p.theme)
 }
 function applyView(reset=false){
- paintView(userView);
+ paintView(userView);drawRoutes();
  const holder=el('paper').parentNode;
  for(const k of userView.order){
   const section=el(k),nav=navFor(k);
@@ -2663,6 +2996,640 @@ layoutRows.onpointerup=layoutRows.onpointercancel=layoutRows.onlostpointercaptur
  if(e.type==='pointerup'&&d.to!==undefined)shiftBlock(d.row.dataset.block,d.to);
  renderLayout()
 };
+// Editors operate on an isolated draft. Closing never changes the estimate.
+const plusBox=el('plusBox'),plusBody=el('plusBody');
+let editPlus,photoJobs=0;
+const pb=(action,label,arg='',cl='')=>'<button type="button" class="'+cl+'" data-plus="'+action+'" data-arg="'+arg+'">'+label+'</button>';
+const helpPlus=s=>'<p class="hint">'+s+'</p>';
+const pGrid=s=>'<div class="pGrid">'+s+'</div>';
+const pCard=(title,s)=>'<div class="pCard"><h3>'+title+'</h3>'+s+'</div>';
+function pField(path,title,type='text',max=100000000,fallback=''){
+ const val=path.split('.').reduce((a,k)=>a?.[k],editPlus.d)??fallback;
+ const attr=' data-path="'+path+'"';
+ if(type==='check')return '<label class="pTick"><input type="checkbox"'+attr+(val?' checked':'')+'>'+title+'</label>';
+ if(Array.isArray(type))return '<label>'+title+'<select'+attr+'>'+type.map((t,i)=>'<option value="'+i+'"'+(+val===i?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';
+ const num=type==='money'||type==='int';
+ return '<label>'+title+'<input '+attr+' type="'+(num?'number':type)+'" value="'+esc(num?val||0:val)+'" '+(num?'required min="0" max="'+max+'" step="'+(type==='int'?1:0.01)+'"':'maxlength="'+max+'"')+'></label>'
+}
+const pn=(k,t,max)=>pField(k,t,'money',max),pi=(k,t,max=1000)=>pField(k,t,'int',max),pt=(k,t,max)=>pField(k,t,'text',max),pd=(k,t)=>pField(k,t,'date'),pc=(k,t,f=false)=>pField(k,t,'check',0,f);
+const refFor=t=>t.ref||(t.ref=t._id?.slice(0,24)||makeLocalId());
+function openPlus(mode,i=0){
+ if(!check(data)||invalidFields().length){const f=invalidFields()[0];if(f)scrollToInvalid(f);else alert('Сначала проверьте поля сметы.');return}
+ const s=structuredClone(data),r=mode==='hall'?s.rooms[i]:mode==='item'?s.items[i]:null;
+ const d=r?(r.plus??={}):{};
+ if(r)d.steps??=[];
+ if(mode==='hall'){d.charges??=[];d.gifts=(d.gifts||[]).filter(x=>s.items.some(t=>t.ref===x.ref))}
+ if(mode==='item')d.candidates??=[];
+ if(mode==='guests'){d.guests=s.guests||[];d.apply=true;d.k2=s.k2??s.k}
+ if(mode==='versions'){d.title='План '+((s.baselines?.length||0)+1);d.index=(s.baselines?.length||1)-1}
+ if(mode==='memo'){s.memoKey??=makeLocalId();d.memo=localRead('memo.'+s.memoKey,'')}
+ editPlus={mode,i,s,d,r};
+ el('plusTitle').textContent=({hall:'Условия · ',item:'Детали · ',guests:'Список гостей',memo:'Личные заметки',versions:'План и изменения',export:'Напоминания'})[mode]+(r?.name||'');
+ el('plusSave').hidden=['versions','export'].includes(mode);
+ el('plusSave').textContent=mode==='guests'?'Сохранить список':'Сохранить';
+ el('plusError').textContent='';renderPlus();plusBox.showModal();plusBody.scrollTop=0;el('plusTabs').scrollLeft=0;el('plusTitle').tabIndex=-1;el('plusTitle').focus({preventScroll:true})
+}
+function stepsEditor(r,d){
+ return pCard('График платежей',helpPlus('Добавьте взносы до окончательного расчёта. Отметка «Оплачено» прибавляет взнос к уже внесённой сумме. Оставшаяся часть пойдёт на основной срок доплаты.')+
+ '<b id="pPaid">Внесено · '+money(r.paid)+'</b>'+
+ d.steps.map((a,i)=>'<div class="pSub">'+pGrid(pd('steps.'+i+'.due','Дата платежа')+pn('steps.'+i+'.value','Сумма, ₽'))+pc('steps.'+i+'.done','Оплачено')+pb('removeStep','Удалить взнос',i)+'</div>').join('')+pb('step','+ Добавить взнос'))
+}
+function hallEditor(s,r,d){
+ const mode=['Только меню','Меню и аренда','Меню и выбранные доплаты'];
+ const add=d.charges.map((x,i)=>{
+  const k='charges.'+i+'.';
+  return '<div class="pSub">'+pGrid(pt(k+'name','Услуга или сбор',55)+pField(k+'mode','Как считать',['Количество × цена','На гостя','На взрослого','На ребёнка'])+(!x.mode?pn(k+'qty','Количество',1000):'')+pn(k+'rate','Ставка, ₽',1e7))+
+   (r.rule===4?pc(k+'inMin','Входит в минимум'):'')+(d.service===2?pc(k+'service','Начислять обслуживание'):'')+pb('dropCharge','Убрать',i)+'</div>'
+ }).join('');
+ const gift=d.gifts.map((x,i)=>'<div class="pSub">'+pGrid('<label>Статья<select data-gift="'+i+'">'+s.items.map((t,j)=>'<option value="'+j+'" '+(t.ref===x.ref?'selected':'')+'>'+esc(t.name)+' · '+money(unitCost(t,s.second?s.m:s.n,childrenAt(s)))+'</option>').join('')+'</select></label>'+pn('gifts.'+i+'.value','Скидка, ₽ · 0 = вся статья'))+pb('dropGift','Отменить бонус',i)+'</div>').join('');
+ return pCard('Минимум и обслуживание',pGrid(pField('ruleEdit','Что входит в минимум',rules,0,r.rule)+pField('service','Начислять обслуживание на',mode))+
+ (r.rule===4?'<h4>В минимум кроме меню входят</h4>'+pc('minRent','Аренда')+pc('minGlass','Сбор со взрослого')+pc('minOther','Прочие расходы зала')+pc('serviceGap','Начислять обслуживание на добор до минимума',true):'')+
+ (d.service===2?'<h4>В базу обслуживания входят</h4>'+pc('serviceRent','Аренда')+pc('serviceGlass','Сбор со взрослого')+pc('serviceOther','Прочие расходы зала'):'')+helpPlus('Для отдельных услуг ниже можно выбрать те же правила. Суммы в «Прочие за весь зал» повторно не добавляйте.'))+
+ pCard('Доплаты площадке',add+'<div class="pBar">'+['Техника','Продление, ч','Сбор за бутылку','Фуршет','Трансфер','Другая услуга'].map((t,i)=>pb('charge','+ '+t,i)).join('')+'</div>')+
+ pCard('Что зал даёт в подарок',helpPlus('Выберите статью из «Остальных расходов». Бонус уменьшит её стоимость только для этого зала. Если уже был аванс, проверьте условия возврата.')+gift+pb('gift','+ Связать со статьёй'))+
+ pCard('Порции по договору',helpPlus('Укажите минимальное число оплачиваемых порций. Остальные расходы по-прежнему зависят от числа гостей.')+pGrid(pi('fixedAdults','Взрослых порций')+pi('fixedKids','Детских порций')+pd('freeze','Уточнить число гостей до')))+
+ pCard('Возвратный залог',pGrid(pn('hold','Залог, ₽')+pField('holdState','Статус',['Нужно внести','Внесён','Возвращён'])+pd('holdDue','Когда внести')+pd('returnDate','Ожидаем возврат'))+helpPlus('Залог показывается отдельно. Он не увеличивает стоимость свадьбы.'))+
+ pCard('Предложение менеджера',pGrid(pd('quoteDay','Дата этого варианта')+pd('until','Цена действует до')+pField('url','Ссылка на предложение','url',450))+pc('relative','Оплатить остаток до мероприятия')+(d.relative?pi('daysBefore','За сколько календарных дней',3650):'')+helpPlus('Если дата варианта не указана, используем дату свадьбы.'))+
+ stepsEditor(r,d)+pCard('Спросить у менеджера',helpPlus('Что входит в минимум? На что начисляется сервис? Есть ли сбор за подачу торта, уборку, монтаж и свой алкоголь? До какого часа можно шуметь? Как меняется заказ при отказе гостей?')+pb('copyAsk','Скопировать вопросы'))+
+ libraryEditor('hall')
+}
+function vendorFields(k){
+ return pGrid(pt(k+'person','Имя или компания',70)+pt(k+'phone','Телефон',48)+pField(k+'url','Ссылка на портфолио','url',450)+pt(k+'desc','Условия',160))
+}
+function contactOf(r){
+ const x=r.plus||{};return {person:x.person||'',phone:x.phone||'',url:x.url||'',desc:x.desc||'',price:r.cost,image:r.photos?.[0]||''}
+}
+function setContact(r,x){
+ for(const k of ['person','phone','url','desc'])r.plus[k]=x[k];
+ r.cost=x.price;
+ if(x.image)r.photos=[x.image];else delete r.photos
+}
+function itemEditor(s,r,d){
+ return pCard('Выбранный исполнитель',vendorFields('')+helpPlus('Цена · '+money(r.cost)+' · '+units[r.unit]+'. Изменить цену и фото выбранного исполнителя можно в строке расхода. Контакты и варианты доступны всем участникам сметы.'))+
+ pCard('Сравнить предложения',helpPlus('В смету входит только выбранный вариант. Сравнивайте цены за одну и ту же единицу.')+
+ d.candidates.map((x,i)=>'<div class="pSub">'+(x.image?'<img alt="Фото кандидата" src="'+esc(x.image)+'">':'')+vendorFields('candidates.'+i+'.')+
+ pGrid(pn('candidates.'+i+'.price','Цена, ₽',1e7)+'<label>Фото<input type="file" accept="image/*" data-shot="'+i+'"></label>')+'<div class="pBar">'+pb('pickVendor','Выбрать',i,'main')+pb('dropVendor','Удалить',i)+'</div></div>').join('')+
+ pb('vendor','+ Добавить кандидата'))+libraryEditor('item')+
+ stepsEditor(r,d)+pCard('Гонорар организатора',pc('fee','Считать процент вместо цены статьи')+
+ (d.fee?pGrid(pn('rate','Ставка, %',100)+pn('minimum','Не меньше, ₽'))+helpPlus('Выберите базу расчёта. Резерв, возвратный залог и другие процентные гонорары не учитываются.')+pc('includeHall','Банкет и аренда')+s.items.map((x,i)=>x===r||x.plus?.fee?'':'<label class="pTick"><input type="checkbox" data-fee="'+i+'" '+(d.include?.includes(x.ref)?'checked':'')+'>'+esc(x.name)+'</label>').join(''):''))
+}
+function guestTotals(g){
+ return [0,1,2].map(j=>g.filter(x=>x.status===j).reduce((a,x)=>[a[0]+x.a,a[1]+x.k],[0,0]))
+}
+function guestSummary(g){
+ const totals=guestTotals(g);return ['Подтвердили','Думают','Не придут'].map((t,i)=>t+' · '+(totals[i][0]+totals[i][1])).join('　')+'　Всего · '+totals.flat().reduce((a,b)=>a+b,0)
+}
+function guestsEditor(d){
+ return helpPlus('Добавляйте по одному человеку или целыми семьями. Включите молодожёнов, если они оплачиваются как гости. В общей смете список виден участникам.')+
+ '<div class="pInfo" id="guestTotals">'+guestSummary(d.guests)+'</div>'+
+ d.guests.map((x,i)=>{const k='guests.'+i+'.';return '<div class="pSub">'+pGrid(pt(k+'name','Имя или группа',80)+pField(k+'status','Ответ',['Да','Думают','Нет'])+pi(k+'a','Взрослых')+pi(k+'k','Детей'))+pb('dropGuest','Убрать',i)+'</div>'}).join('')+
+ pb('guest','+ Добавить гостей')+pc('apply','Перенести в расчёт при сохранении')+helpPlus('Вариант 1 — подтвердившие, вариант 2 — подтвердившие и думающие. При ручных изменениях чисел список не перезаписывается.')+(!d.apply?pi('k2','Детей во втором варианте'):'')
+}
+function localRead(key,fallback){
+ try{return JSON.parse(localStorage.getItem('wc.extra.'+key))??fallback}catch{return fallback}
+}
+function localPut(key,x){localStorage.setItem('wc.extra.'+key,JSON.stringify(x))}
+function libraryEditor(mode){
+ const rows=localRead(mode,[]);
+ return pCard(mode==='hall'?'Библиотека залов':'База подрядчиков',
+ helpPlus('Только в этом браузере. В справочник не попадают фотографии, данные гостей, авансы и сроки платежей.')+
+ pb('keep','Сохранить '+(mode==='hall'?'условия зала':'исполнителя'))+
+ rows.map((x,i)=>'<div class="pBar"><b>'+esc(x.title)+' · '+esc(x.day)+'</b>'+pb('reuse',mode==='hall'?'В новый зал':'В кандидаты',i)+pb('forget','Удалить',i)+'</div>').join(''))
+}
+function linesOf(s){
+ const z=calc(s,s.h,s.second?s.m:s.n);
+ return [...z.payments.map(t=>({name:t.name,value:t.amt})),{name:'Резерв',value:z.reserve}]
+}
+function changesOf(b,s){
+ const sums=new Map();
+ for(const [key,rows] of [['old',b.rows],['now',linesOf(s)]])for(const x of rows){
+  if(!sums.has(x.name))sums.set(x.name,{name:x.name,old:0,now:0});
+  const line=sums.get(x.name);line[key]=rnd(line[key]+x.value)
+ }
+ return [...sums.values()].filter(x=>x.old!==x.now)
+}
+function versionEditor(s,d){
+ const list=s.baselines||[],b=list[d.index],z=calc(s,s.h,s.second?s.m:s.n);
+ return helpPlus('Сохраните первоначальный план или согласованную сумму. Сравнение по названиям статей, одинаковые названия суммируются. Хранятся до 10 снимков сумм без фотографий.')+
+ pCard('Текущий итог · '+money(z.total),pt('title','Название версии',80)+'<div class="pBar">'+pb('record','Сохранить план')+pb('approve','Отметить согласование')+'</div>'+helpPlus('Согласование фиксирует вашу отметку и дату. В общей смете автор изменения будет виден в истории.'))+
+ (b?pCard('Изменения к версии',pField('index','Сравнить с',list.map(x=>x.title+' · '+dateString(x.day)))+'<div class="pInfo">'+money(b.total)+' → '+money(z.total)+' · '+signedMoney(rnd(z.total-b.total))+'</div>'+
+ (changesOf(b,s).map(x=>'<div class="pSub"><b>'+esc(x.name)+'</b><br>'+money(x.old)+' → '+money(x.now)+' · '+signedMoney(rnd(x.now-x.old))+'</div>').join('')||'Суммы совпадают.')+pb('dropVersion','Удалить версию',d.index)):'')
+}
+function signedMoney(n){return (n>0?'+':'')+money(n)}
+function renderPlus(){
+ const {mode,s,r,d}=editPlus;
+ plusBody.innerHTML=mode==='hall'?hallEditor(s,r,d):mode==='item'?itemEditor(s,r,d):mode==='guests'?guestsEditor(d):mode==='versions'?versionEditor(s,d):mode==='memo'?
+ helpPlus('Только в этом браузере. Не передаются другим участникам, в файлы и отчёты. На общем компьютере заметки видны тем, кто пользуется этим профилем.')+'<label>Внутренние заметки<textarea id="privateText" rows="9" maxlength="4000">'+esc(d.memo)+'</textarea></label>':
+ pCard('Календарь телефона',helpPlus('Импортируйте файл в календарь телефона. Для каждой даты добавляется напоминание за день. После изменений обновите события в календаре вручную.')+pb('ics','Скачать календарь .ics'));
+ const tabs=el('plusTabs');
+ tabs.hidden=!r;
+ if(r){
+  const sections=mode==='hall'?['Расчёт','Услуги','Бонусы','Порции','Залог','Даты','Платежи','Вопросы','База залов']:['Контакты','Сравнение','База','Платежи','Гонорар'];
+  tabs.innerHTML=sections.map((name,i)=>'<button data-tab="'+i+'">'+name+'</button>').join('');
+  const cards=[...plusBody.querySelectorAll(':scope > .pCard')];
+  const jump=i=>{const target=cards[i];plusBody.scrollTop+=target.getBoundingClientRect().top-plusBody.getBoundingClientRect().top-10};
+  tabs.onclick=e=>{if(e.target.dataset.tab)jump(+e.target.dataset.tab)};
+  const track=()=>{const pos=Math.max(0,cards.filter(c=>c.getBoundingClientRect().top<=plusBody.getBoundingClientRect().top+25).length-1);[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===pos)));
+   if(tabs.dataset.active!==String(pos)){tabs.dataset.active=String(pos);const t=tabs.children[pos];if(t)tabs.scrollLeft=t.offsetLeft-tabs.offsetLeft-14}};
+  plusBody.onscroll=track;track()
+ }else plusBody.onscroll=null;
+ el('plusLive').textContent='';
+ livePlus()
+}
+function livePlus(){
+ const {s,d,r,mode}=editPlus;
+ if(el('guestTotals'))el('guestTotals').textContent=guestSummary(d.guests);
+ if(!r)return;
+ const z=calc(s,s.h,s.second?s.m:s.n),a=mode==='hall'?calc(s,editPlus.i,z.n).room.full:z.payments[editPlus.i+1].amt;
+ const left=rnd(a-r.paid),planned=sum(d.steps.filter(x=>!x.done).map(x=>x.value));
+ el('pPaid').textContent='Внесено · '+money(r.paid);
+ el('plusLive').textContent=Number.isFinite(left)?'Стоимость '+money(a)+' · '+(left<0?'Переплата '+money(-left):'Остаток '+money(left))+(planned?' · По графику '+money(planned):''):'Проверьте значения'
+}
+function plusError(msg){el('plusError').textContent=msg}
+function validPanel(){
+ const f=plusBody.querySelector('input:invalid');if(f){f.reportValidity();return false}
+ if(photoJobs){plusError('Дождитесь загрузки фото.');return false}return true
+}
+function commitPlus(s){
+ if(!check(s)){plusError('Проверьте названия, суммы, ссылки (https://) и даты.');return}
+ if(new Blob([JSON.stringify(s)]).size>maxBudgetBytes){plusError('Смета больше 72 МБ. Удалите часть фотографий.');return}
+ const {mode,i}=editPlus,groups=openGroups(),open=[...el('venues').querySelectorAll('details[open]')].map(e=>e.id);
+ data=s;
+ if(mode==='item')drawGroups(groups);
+ if(mode==='hall'){
+  el('venues').innerHTML=s.rooms.map(box).join('');
+  open.forEach(k=>{if(el(k))el(k).open=true})
+ }
+ for(const k of ['n','m','k'])el(k).value=s[k];
+ plusBox.close();mark();refresh()
+}
+function savePlus(){
+ if(!validPanel())return;
+ const {mode,s,d,r}=editPlus;
+ if(r){
+  if(d.steps.some(x=>x.value<=0||!x.due)){plusError('Для каждого взноса укажите дату и сумму больше нуля.');return}
+  if(d.steps.some(x=>x.done)&&sum(d.steps.filter(x=>x.done).map(x=>x.value))>r.paid){plusError('Отмеченные платежи превышают внесённую сумму. Проверьте аванс.');return}
+  if(mode==='hall'){
+   if(d.charges.some(x=>!x.name.trim()))return plusError('Укажите название услуги.');
+   if(d.relative&&!d.quoteDay&&!s.day)return plusError('Укажите дату свадьбы или дату варианта.');
+   if(new Set(d.gifts.map(x=>x.ref)).size!==d.gifts.length)return plusError('Статья уже выбрана для бонуса.');
+   if(d.relative)d.daysBefore??=0;
+   if(d.relative&&!whenDay(d.quoteDay||s.day,-d.daysBefore))return plusError('Проверьте срок и дату мероприятия.');
+   d.gifts=d.gifts.filter(x=>s.items.some(t=>t.ref===x.ref))
+  }
+  if(mode==='item'&&d.fee&&(!d.rate||(!d.includeHall&&!d.include?.length)))return plusError('Укажите процент и выберите хотя бы одну статью.');
+  const z=calc(s,mode==='hall'?editPlus.i:s.h,s.second?s.m:s.n),p=z.payments[mode==='hall'?0:editPlus.i+1];
+  if(sum(d.steps.filter(x=>!x.done).map(x=>x.value))>Math.max(0,p.left))return plusError('Сумма будущих взносов больше остатка. Уменьшите график.');
+ }
+ if(mode==='guests'){
+  s.guests=d.guests;
+  if(d.guests.some(x=>!x.a&&!x.k))return plusError('Укажите хотя бы одного человека в каждой группе.');
+  if(d.apply){
+   const [[a,k],[b,l]]=guestTotals(d.guests);
+   if(!a||a+b>1000||k+l>1000)return plusError('Для двух расчётов нужен хотя бы один подтверждённый взрослый. Максимум 1000 взрослых и 1000 детей. Можно сохранить только список, сняв галочку.');
+   Object.assign(s,{n:a,m:a+b,k,k2:k+l})
+  }else if(d.k2!==s.k)s.k2=d.k2;else delete s.k2;
+  if(s.k2===s.k)delete s.k2
+ }
+ if(mode==='memo'){try{localPut('memo.'+s.memoKey,el('privateText').value)}catch{return plusError('Не удалось сохранить заметку.')}if(data.memoKey){plusBox.close();return}}
+ commitPlus(s)
+}
+plusBody.addEventListener('input',e=>{
+ const f=e.target,{d,s,r}=editPlus,keys=f.dataset.path?.split('.');
+ plusError('');
+ if(f.dataset.fee!==undefined){
+  const value=refFor(s.items[+f.dataset.fee]);d.include=(d.include||[]).filter(x=>x!==value);if(f.checked)d.include.push(value);livePlus();return
+ }
+ if(f.dataset.gift!==undefined){d.gifts[f.dataset.gift].ref=refFor(s.items[+f.value]);livePlus();return}
+ if(!keys)return;
+ const key=keys.pop(),obj=keys.reduce((a,k)=>a[k],d),val=f.type==='checkbox'?f.checked:f.type==='number'||f.tagName==='SELECT'?+f.value:f.value;
+ if(key==='ruleEdit')r.rule=val;
+ else{
+  if(keys[0]==='steps'){
+   const paid=rnd(r.paid-(obj.done?obj.value:0)+((key==='done'?val:obj.done)?(key==='value'?val:obj.value):0));
+   if(paid<0||paid>1e8){if(key==='done')f.checked=obj.done;else f.value=obj[key];return plusError('Проверьте внесённую сумму.')}
+   r.paid=paid
+  }
+  obj[key]=val
+ }
+ if(['ruleEdit','service','mode','fee','relative','apply','index'].includes(key))renderPlus();else livePlus()
+});
+plusBody.addEventListener('change',async e=>{
+ const i=e.target.dataset.shot,file=e.target.files?.[0];if(i===undefined||!file)return;
+ const target=editPlus,entry=target.d.candidates[i];photoJobs++;
+ try{entry.image=await compressPhoto(file);if(target===editPlus)renderPlus()}catch(err){plusError(err.message)}finally{photoJobs--}
+});
+function duplicateHall(s,r){
+ if(s.rooms.length>=4)return plusError('Можно добавить до четырёх залов.');
+ const v=structuredClone(r);delete v._id;delete v.ref;v.visible=true;v.paid=0;v.due='';
+ if(v.plus){v.plus.steps=[];v.plus.holdState=0;for(const k of ['holdDue','returnDate','freeze','quoteDay','until'])delete v.plus[k]}
+ v.name=(v.name.slice(0,32)+' · копия');s.rooms.push(v);
+ commitPlus(s);if(!plusBox.open)el('v'+(s.rooms.length-1)+'name').select()
+}
+function runPlus(action,i,button){
+ const {mode,s,d,r}=editPlus;
+ const lib=()=>localRead(mode,[]);
+ if(!action.startsWith('drop')&&action!=='removeStep'&&!validPanel())return;
+ const at=plusBody.scrollTop;
+ switch(action){
+  case 'step':if(d.steps.length>=24)return plusError('До 24 взносов.');d.steps.push({due:'',value:0,done:false});break;
+  case 'removeStep':if(d.steps[i].done){if(!confirm('Убрать платёж из внесённой суммы?'))return;r.paid=rnd(r.paid-d.steps[i].value)}d.steps.splice(i,1);break;
+  case 'charge':if(d.charges.length>=25)return plusError('До 25 услуг.');d.charges.push({name:button.textContent.slice(2),qty:1,rate:0,mode:i===3?1:0,service:false,inMin:false});break;
+  case 'dropCharge':d.charges.splice(i,1);break;
+  case 'gift':{
+   const t=s.items.find(t=>!d.gifts.some(x=>x.ref===t.ref)&&t.name==='Торт')||s.items.find(t=>!d.gifts.some(x=>x.ref===t.ref));
+   if(!t)return plusError('Нет свободных статей. Добавьте расход.');d.gifts.push({ref:refFor(t),value:0});break
+  }
+  case 'dropGift':d.gifts.splice(i,1);break;
+  case 'guest':if(d.guests.length>=1000)return plusError('До 1000 групп.');d.guests.push({name:'',a:1,k:0,status:0});break;
+  case 'dropGuest':d.guests.splice(i,1);break;
+  case 'vendor':if(d.candidates.length>=8)return plusError('До восьми альтернатив.');d.candidates.push({person:'',phone:'',desc:'',url:'',price:0,image:''});break;
+  case 'dropVendor':d.candidates.splice(i,1);break;
+  case 'pickVendor':{
+   if(d.fee)return plusError('Сначала отключите процентный гонорар.');
+   if(r.paid||d.steps.length)return plusError('В статье есть платежи. Проверьте возврат аванса и график перед заменой.');
+   if(r.due&&!confirm('При смене исполнителя срок доплаты нужно будет указать заново. Продолжить?'))return;r.due='';
+   const old=contactOf(r);setContact(r,d.candidates[i]);if(Object.values(old).some(Boolean))d.candidates[i]=old;else d.candidates.splice(i,1);break
+  }
+  case 'record':case 'approve':{
+   if(!calc(s,s.h,s.second?s.m:s.n).valid)return plusError('Выберите зал с достаточным числом мест.');
+   s.baselines??=[];if(s.baselines.length>=10)return plusError('Сначала удалите старую версию.');
+   s.baselines.push({title:((action==='approve'?'Согласовано · ':'')+(d.title.trim()||'План')).slice(0,80),rows:linesOf(s),day:todayISO(),total:calc(s,s.h,s.second?s.m:s.n).total});return commitPlus(s)
+  }
+  case 'dropVersion':if(confirm('Удалить снимок сумм?')){s.baselines.splice(i,1);commitPlus(s)}return;
+  case 'keep':{
+   let value=mode==='hall'?structuredClone(r):contactOf(r);
+   if(mode==='hall'){
+    delete value._id;delete value.ref;delete value.photos;value.paid=0;value.due='';value.bonus='';
+    for(const k of ['steps','gifts','holdDue','holdState','returnDate','quoteDay','freeze','fixedAdults','fixedKids'])delete value.plus[k]
+   }else value.image='';
+   if(!check(s))return plusError('Проверьте условия и ссылки.');
+   const arr=lib();arr.unshift({title:value.name||value.person||r.name,day:dateString(todayISO()),value});localPut(mode,arr);break
+  }
+  case 'forget':{const arr=lib();arr.splice(i,1);localPut(mode,arr);break}
+  case 'reuse':{
+   const x=lib()[i].value;
+   if(mode==='hall'){
+    const next=structuredClone(data),j=editPlus.i;
+    if(!r.paid&&!r.flat&&!r.p&&!r.kid&&!r.min&&!r.extra&&!r.glass&&!r.photos?.length&&!r.plus?.charges?.length&&!r.plus?.steps?.length&&!r.plus?.hold&&!r.bonus&&!r.due&&confirm('Подставить сохранённые условия в эту пустую карточку?')){
+     next.rooms[j]={...x,visible:true};if(r._id)next.rooms[j]._id=r._id
+    }else{
+     if(data.rooms.length>=4)return plusError('Уже добавлены четыре зала.');
+     if(!confirm('Добавить зал из справочника? Несохранённые изменения открытой карточки будут отменены.'))return;
+     next.rooms.push({...x,visible:true})
+    }
+    return commitPlus(next)
+   }
+   if(d.candidates.length>=8)return plusError('Удалите лишний вариант.');d.candidates.push(x);break
+  }
+  case 'copyAsk':{const t=button.previousElementSibling.textContent;navigator.clipboard?.writeText(t).then(()=>button.textContent='Скопировано').catch(()=>prompt('Вопросы',t))??prompt('Вопросы',t);return}
+  case 'ics':return downloadCalendar(s)
+ }
+ renderPlus();plusBody.scrollTop=at;
+ const kind={charge:'charges',gift:'gifts',step:'steps',guest:'guests',vendor:'candidates'}[action];
+ if(kind)plusBody.querySelector('[data-path^="'+kind+'.'+(d[kind].length-1)+'."]')?.focus();
+ if(action==='pickVendor')plusBody.scrollTop=0;
+ if(action==='keep')el('plusLive').textContent='Сохранено в справочнике этого браузера';
+ if(action==='reuse'&&mode==='item')plusBody.querySelector('[data-path="candidates.'+(d.candidates.length-1)+'.person"]')?.focus()
+}
+el('plusSave').onclick=savePlus;
+el('plusCancel').onclick=()=>plusBox.close();
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-plus]');if(!b)return;
+ const action=b.dataset.plus,i=+b.dataset.arg;
+ try{
+  if(plusBox.contains(b))runPlus(action,i,b);
+  else if(action==='dup'){if(check(data)){editPlus={mode:'hall'};duplicateHall(structuredClone(data),data.rooms[i])}}
+  else openPlus(action,i)
+ }catch(e){if(plusBox.open)plusError('Не удалось выполнить действие. Проверьте данные и доступ к хранилищу.');else throw e}
+});
+
+function offerRows(s){
+ return visibleIds(s).flatMap(h=>[0,1].flatMap(j=>{
+  if(j&&s.n===s.m&&childrenAt(s,1)===s.k)return [];
+  const z=calc(s,h,j?s.m:s.n,j),r=z.room,v=s.rooms[h];
+  return [[v.name+(v.plus?.quoteDay?' · '+dateString(v.plus.quoteDay):''),z.n,z.k,r.menu,r.gap,r.service,r.flat,r.drink+r.extra,z.saved,r.full,z.valid?z.total:'Мало мест',provisional(v)?'Предварительно':'']]
+ }))
+}
+function deadlineRows(s,z){
+ const p=s.rooms[s.h].plus||{},rows=billsFor(z.payments).filter(x=>x.due).map(x=>[x.name,x.left,x.due]);
+ if(p.hold&&p.holdState!==2){
+  if(!p.holdState&&p.holdDue)rows.push(['Внести залог',p.hold,p.holdDue]);
+  if(p.returnDate)rows.push(['Проверить возврат залога',p.hold,p.returnDate])
+ }
+ if(p.freeze)rows.push(['Подтвердить порции',0,p.freeze]);
+ if(p.until)rows.push(['Проверить цену зала',0,p.until]);
+ return rows.sort((a,b)=>a[2].localeCompare(b[2]))
+}
+function downloadCalendar(s){
+ const z=calc(s,s.h,s.second?s.m:s.n);
+ if(!z.valid)return plusError('Проверьте вместимость выбранного зала.');
+ const name=estimateFilename(s).slice(0,-5)+'.ics';
+  const rows=deadlineRows(s,z);if(!rows.length)return plusError('Сначала укажите даты платежей или сроки по залу.');
+  const clean=x=>x.replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[;,]/g,t=>'\\'+t);
+  const stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const raw=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding//Budget RU//RU',...rows.flatMap(([label,amount,day],i)=>[
+   'BEGIN:VEVENT','UID:'+makeLocalId()+'@wedding.local','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+day.replaceAll('-',''),'SUMMARY:'+clean(label+(amount?' · '+money(amount):'')),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+clean(label),'END:VALARM','END:VEVENT'
+  ]),'END:VCALENDAR',''];
+  const enc=new TextEncoder(),blob=new Blob([raw.map(l=>{let out='',n=0;for(const c of l){const w=enc.encode(c).length;if(n+w>74){out+='\r\n ';n=1}out+=c;n+=w}return out}).join('\r\n')],{type:'text/calendar'});
+ downloadAttachment({name,blob})
+}
+function excelReportFile(s){
+  const z=calc(s,s.h,s.second?s.m:s.n);
+  if(!z.valid)throw Error('Invalid venue');
+  const header=['Статья','Стоимость','Внесено','Доплата','Срок'];
+  const row=x=>[x.name,x.amt,x.paid,Math.max(0,x.left),x.due?dateString(x.due):''];
+  const sheets=[
+   ['Смета',[header,...z.payments.map(row),['Расходы',z.base,z.paid,z.due],['Резерв',z.reserve],['Итого с резервом',z.total],['Внести залог отдельно',z.hold]]],
+   ['Доплаты',[header,...billsFor(z.payments).map(row),['К оплате','','',z.due]]],
+   ['Сравнение',[['Зал','Взрослые','Дети','Меню','Добор','Сервис','Аренда','Прочее и сборы','Бонусы','За зал','Вся смета','Статус'],...offerRows(s)]],
+   ['Сроки',[['Событие','Сумма','Дата'],...deadlineRows(s,z).map(([a,b,c])=>[a,b,dateString(c)])]]
+  ];
+  if(s.baselines?.length)sheets.push(['Изменения',[['Статья','План','Сейчас','Разница'],...changesOf(s.baselines.at(-1),s).map(x=>[x.name,x.old,x.now,rnd(x.now-x.old)])]]);
+  return {blob:makeXlsx(sheets),name:estimateFilename(s).slice(0,-5)+'.xlsx'}
+}
+// Minimal OOXML. All user-provided strings are literal inline strings, never formulas.
+function makeXlsx(sheets){
+ const ns='http://schemas.openxmlformats.org/',doc=ns+'officeDocument/2006/relationships',main=ns+'spreadsheetml/2006/main',type='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+ const xml=x=>esc(x).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+ const rel=rows=>'<Relationships xmlns="'+ns+'package/2006/relationships">'+rows.map(([t,path],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+doc+'/'+t+'" Target="'+path+'"/>').join('')+'</Relationships>';
+ const files={'[Content_Types].xml':'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+type+'sheet.main+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="'+type+'worksheet+xml"/>').join('')+'</Types>',
+ '_rels/.rels':rel([['officeDocument','xl/workbook.xml']]),
+ 'xl/_rels/workbook.xml.rels':rel(sheets.map((_,i)=>['worksheet','worksheets/sheet'+(i+1)+'.xml'])),
+ 'xl/workbook.xml':'<workbook xmlns="'+main+'" xmlns:r="'+doc+'"><sheets>'+sheets.map(([name],i)=>'<sheet name="'+xml(name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>'};
+ sheets.forEach(([,rows],i)=>{
+  files['xl/worksheets/sheet'+(i+1)+'.xml']='<worksheet xmlns="'+main+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="46" customWidth="1"/><col min="2" max="12" width="21" customWidth="1"/></cols><sheetData>'+
+   rows.map((row,j)=>'<row r="'+(j+1)+'">'+row.map((v,k)=>'<c r="'+String.fromCharCode(65+k)+(j+1)+'" '+(typeof v==='number'?'><v>'+rnd(v)+'</v>':'t="inlineStr"><is><t>'+xml(v)+'</t></is>')+'</c>').join('')+'</row>').join('')+'</sheetData></worksheet>'
+ });
+ const u16=x=>[x&255,x>>>8&255],u32=x=>[...u16(x),...u16(x>>>16)],enc=new TextEncoder(),parts=[],central=[];
+ let off=0;
+ for(const [path,text] of Object.entries(files)){
+  const name=enc.encode(path),bytes=enc.encode(text);let crc=-1;
+  for(let b of bytes){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  const common=[20,0,0,0,0,0,0,0,33,0,...u32(~crc),...u32(bytes.length),...u32(bytes.length),...u16(name.length),0,0];
+  const header=Uint8Array.from([80,75,3,4,...common,...name]);
+  parts.push(header,bytes);central.push(80,75,1,2,20,0,...common,...Array(10).fill(0),...u32(off),...name);off+=header.length+bytes.length
+ }
+ const count=u16(parts.length/2);
+ return new Blob([...parts,Uint8Array.from(central),Uint8Array.from([80,75,5,6,0,0,0,0,...count,...count,...u32(central.length),...u32(off),0,0])],{type:type+'sheet'})
+}
+function calendarExtra(s,z,bills){
+ const p=s.rooms[z.h].plus||{},today=todayISO(),week=whenDay(today,6);
+ const overdue=sum(bills.filter(t=>t.due&&t.due<today).map(t=>t.left)),soon=sum(bills.filter(t=>t.due>=today&&t.due<=week).map(t=>t.left));
+ const holdSoon=z.hold&&p.holdDue&&p.holdDue<=week?p.hold:0;
+ const bad=z.payments.filter(t=>sum((t.plus?.steps||[]).filter(x=>!x.done).map(x=>x.value))>Math.max(t.left,0)||sum((t.plus?.steps||[]).filter(x=>x.done).map(x=>x.value))>t.paid);
+ return (bad.length?note('Сверьте график со стоимостью и авансом · '+bad.map(t=>esc(t.name)).join(', ')+'. В календаре взносы ограничены остатком.'):'')+
+ (overdue?note('Просрочено · '+money(overdue)):'')+'<div class="pInfo">Доплаты за ближайшие 7 дней · '+money(soon)+(holdSoon?'<br>Вместе с залогом и просроченными · '+money(sum([holdSoon,soon,overdue])):'')+
+ (p.hold?'<br>Возвратный залог · '+money(p.hold)+' · '+(['внести '+(p.holdDue?dateString(p.holdDue):'без даты'),'внесён','возвращён'][p.holdState||0])+(p.returnDate&&p.holdState!==2?' · возврат '+dateString(p.returnDate):'')+(z.hold?'<br>Подготовить с залогом без резерва · '+money(rnd(z.due+z.hold)):''):'')+'</div>'
+}
+function updatePlus(s,z){
+ el('guestNote').textContent=(s.guests?.length?guestSummary(s.guests)+' · ':'')+(s.k2!==undefined?'Детей во втором варианте · '+s.k2:'');
+ const b=s.baselines?.at(-1);
+ el('baselineNote').textContent=b?b.title+' · '+signedMoney(rnd(z.total-b.total)):'';
+ s.items.forEach((t,i)=>{
+  const p=t.plus||{},a=z.payments[i+1];
+  el('x'+i+'cost').disabled=!!p.fee;
+  el('x'+i+'unit').disabled=!!p.fee;
+  if(p.fee)el('x'+i+'cost').placeholder='По ставке';
+  el('x'+i+'cost').title=p.fee?'Цена рассчитывается как процент от выбранных статей':'';
+  el('detail'+i).textContent=[p.person,p.fee?p.rate+'% от '+money(a.feeBase):'',p.candidates?.length?'Вариантов · '+(1+p.candidates.length):'',p.steps?.length?'Взносов · '+p.steps.length:'',a.gift?'В подарок · '+money(a.gift):''].filter(Boolean).join(' · ')
+ });
+ s.rooms.forEach((v,i)=>{
+  const p=v.plus||{},r=compute(v,z.n,z.k);
+  el('hallPlus'+i).textContent=[p.quoteDay?dateString(p.quoteDay):'',p.service?'Сервис от '+money(r.base):'',p.charges?.length?'Доплаты · '+money(sum(r.charges.map(x=>x.amt))):'',p.gifts?.length?'Бонусов · '+p.gifts.length:'',p.fixedAdults||p.fixedKids?'Порций · '+(r.a+r.c):'',p.freeze?'Подтвердить до '+dateString(p.freeze):'',p.until?'Цена до '+dateString(p.until):'',p.hold?'Залог · '+money(p.hold):''].filter(Boolean).join(' · ');
+  el('v'+i+'due').disabled=!!(p.relative&&(p.quoteDay||s.day));
+  if(el('v'+i+'due').disabled)el('v'+i+'due').value=whenDay(p.quoteDay||s.day,-(p.daysBefore||0));else el('v'+i+'due').value=v.due;
+  el('dup'+i).hidden=s.rooms.length>=4
+ })
+}
+
+// Small forms share the same validation, draft and collaboration flow as the worksheet.
+const quick=el('quickBox'), readOnlyView=()=>document.body.classList.contains('viewOnly');
+function quickForm(title,content,submit,accept){
+ const form=el('quickForm');
+ el('quickTitle').textContent=title;
+ el('quickError').textContent='';
+ el('quickContent').innerHTML=content;
+ el('quickSubmit').disabled=false;el('quickSubmit').textContent=submit;
+ el('quickSubmit').hidden=!submit;
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(!quick.open||!submit||readOnlyView())return;
+  const problem=accept();
+  if(problem)el('quickError').textContent=problem
+ };
+ quick.showModal();quick.scrollTop=0
+}
+el('quickClose').onclick=()=>quick.close();
+quick.onclose=()=>{if(quick.open)return;el('quickForm').onsubmit=null;el('quickContent').replaceChildren()};
+const amountBox=(id,label,max,value='')=>'<label>'+label+'<input autocomplete="off" type="number" inputmode="decimal" id="'+id+'" min="0.01" step="0.01" required max="'+max+'" value="'+value+'"></label>';
+function startEstimate(template=mainTemplate()){
+ if(readOnlyView()||document.body.classList.contains('teamLive'))return;
+ const finish=values=>{quick.close();newPersonal(template,values)};
+ quickForm('Новая смета','<p>'+(template?'По шаблону «'+esc(template.name)+'». ':'')+'Параметры можно изменить в любой момент.</p>'+
+ '<label>Название сметы<input id="qName" maxlength="80" placeholder="Свадьба Ивановых"></label><div class="qGrid">'+
+ '<label>Дата свадьбы<input type="date" id="qDay"></label>'+num('qLimit','Бюджет, ₽',0,1e9)+
+ num('qAdults','Взрослых',40,1000,1,1)+num('qKids','Детей',0,1000,0,1)+num('qReserve','Резерв, %',10,100)+
+ '<div class="qRates">'+[5,10,15].map(n=>'<button type="button" data-rate="'+n+'">'+n+'%</button>').join('')+'</div></div>'+
+ '<button type="button" id="skipStart">Пропустить и открыть пустую смету</button>','Начать расчёт',()=>{
+  const values={day:el('qDay').value,n:+el('qAdults').value,m:+el('qAdults').value,k:+el('qKids').value,limit:+el('qLimit').value,buffer:+el('qReserve').value};
+  const name=el('qName').value.trim();if(name)values.estimateName=name;
+  if(!check({...initial(false),...values}))return 'Проверьте дату и параметры сметы.';
+  finish(values)
+ });
+ el('skipStart').onclick=()=>finish({});
+ quick.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>el('qReserve').value=b.dataset.rate)
+}
+function addFast(){
+ if(readOnlyView())return;
+ if(!check(data)||invalidFields().length)return scrollToInvalid(invalidFields()[0]);
+ if(!groupsOf(data).length)return el('newGroup').click();
+ if(data.items.length>=150)return alert('В смете уже 150 статей.');
+ const original=data;
+ quickForm('Добавить расход','<label>Категория<select id="qGroup">'+groupsOf(data).map(g=>'<option value="'+g.id+'">'+esc(g.name)+'</option>').join('')+'</select></label>'+
+ '<label>Статья<input required maxlength="60" id="qItem" placeholder="Например, аренда проектора"></label>'+
+ '<div class="qGrid">'+num('qPrice','За всё, ₽',0,1e7)+num('qPaid','Внесено, ₽',0,1e8)+'</div><label>Срок доплаты<input type="date" id="qDue"></label>'+
+ '<p>После добавления можно изменить способ расчёта, прикрепить фото и составить график взносов.</p>','Добавить',()=>{
+  if(original!==data)return 'Смета обновилась. Откройте форму ещё раз.';
+  const item={g:+el('qGroup').value,name:el('qItem').value.trim(),cost:+el('qPrice').value,paid:+el('qPaid').value,unit:0,due:el('qDue').value};
+  if(!item.name)return 'Укажите название статьи.';
+  if(item.paid>item.cost)return 'Аванс превышает стоимость.';
+  if(!check({...data,items:[...data.items,item]}))return 'Проверьте поля расхода.';
+  quick.close();resetSearch();data.items.push(item);drawGroups([...openGroups(),item.g]);el('costs').open=true;mark();refresh();
+  const i=data.items.length-1;
+  el('line'+i).scrollIntoView({block:'center'});el('line'+i).querySelector('[data-edit]').focus({preventScroll:true})
+ });
+ el('qGroup').value=String(openGroups().at(-1)??groupsOf(data)[0].id)
+}
+function openPayment(index,stepIndex){
+ if(readOnlyView()||!check(data)||invalidFields().length)return;
+ const s=data, z=calc(s,s.h,s.second?s.m:s.n),t=z.payments[index];
+ if(!z.valid||!t||t.left<=0)return;
+ const owner=index?s.items[index-1]:s.rooms[s.h],steps=owner.plus?.steps||[];
+ const bill=scheduleFor(t).find(x=>x.stepIndex===stepIndex);
+ if(!bill)return;
+ const max=bill.left;
+ const over=sum(steps.filter(x=>!x.done).map(x=>x.value))>t.left||sum(steps.filter(x=>x.done).map(x=>x.value))>owner.paid;
+ if(over){alert('Суммы графика не совпадают с остатком. Сначала проверьте взносы в разделе «График платежей».');return}
+ const paidBefore=owner.paid,selected=s.h,variant=s.second;
+ const kind=stepIndex>=0?'Взнос по графику':steps.some(x=>!x.done)?'Окончательный платёж':'Осталось внести';
+ quickForm('Внести оплату','<h3>'+esc(t.name)+'</h3><p>'+kind+(bill.due?' · '+dateString(bill.due):'')+'</p>'+
+ '<div class="qBalance">'+money(max)+'</div>'+amountBox('qAmount','Внести сейчас, ₽',max,max)+
+ '<div class="qGrid"><button type="button" id="qPart">Внести часть</button><button type="button" id="qFull">'+(stepIndex>=0?'Весь взнос':'Весь остаток')+'</button></div><p id="afterPay" aria-live="polite"></p>'+
+ '<small>Запись в смете. Деньги с карты не списываются.</small>','Записать оплату',()=>{
+  const amount=el('qAmount').valueAsNumber;
+  if(s!==data||s.h!==selected||s.second!==variant||owner.paid!==paidBefore||owner!==(index?s.items[index-1]:s.rooms[s.h]))return 'Смета изменилась. Откройте платёж ещё раз.';
+  if(!valid(amount,max,0.01))return 'Укажите сумму в пределах остатка.';
+  const updated={...owner,paid:sum([paidBefore,amount])};
+  if(stepIndex>=0){
+   const parts=steps.slice(),part=parts[stepIndex];
+   if(amount===max)parts[stepIndex]={...part,done:true};
+   else{
+    parts[stepIndex]={...part,value:rnd(max-amount)};
+    // With a full schedule the partial payment remains in the total advance.
+    if(parts.length<24)parts.splice(stepIndex,0,{...part,value:amount,done:true})
+   }
+   updated.plus={...owner.plus,steps:parts}
+  }
+  const key=index?'items':'rooms',pos=index?index-1:selected,copy=s[key].slice();
+  copy[pos]=updated;
+  if(!check({...s,[key]:copy}))return 'Проверьте сумму платежа и лимит поля «Внесено».';
+  s[key][pos]=updated;el((index?'x'+pos:'v'+pos)+'paid').value=updated.paid;
+  quick.close();mark();refresh();setMessage('Внесено '+money(amount)+' · '+t.name+' · Осталось '+money(rnd(t.left-amount)),true)
+ });
+ const preview=()=>{
+  const field=el('qAmount'),v=field.valueAsNumber;
+  el('afterPay').textContent=field.validity.valid?'После оплаты по статье останется '+money(rnd(t.left-v)):'Введите сумму от 0,01 ₽ до '+money(max);
+  el('quickSubmit').disabled=!field.validity.valid
+ };
+ el('qAmount').oninput=preview;
+ el('qPart').onclick=()=>{if(el('qAmount').valueAsNumber===max)el('qAmount').value='';el('qAmount').focus();preview()};
+ el('qFull').onclick=()=>{el('qAmount').value=max;preview()};
+ el('qAmount').onfocus=e=>e.target.select();preview()
+}
+function financeSummary(s,z,bills){
+ const first=bills.find(x=>x.due),day=first?bills.filter(x=>x.due===first.due):[];
+ const next=!bills.length?'Всё оплачено':!first?'Сроки не указаны':(first.due<todayISO()?'Просрочено · ':'')+dateString(first.due)+' · '+(day.length===1?first.name:'Платежи за день');
+ const box=document.createElement('div');box.className='cashPanel';
+ el('breakdown').before(box);
+ box.innerHTML='<div class="cashCard screen"><div><small>Внесено</small><b>'+money(z.paid)+'</b></div><div><small>Осталось без резерва</small><b>'+money(z.due)+'</b></div><button data-go="plan"><span>'+esc(next)+'</span><strong>'+(first?money(sum(day.map(t=>t.left))):'Календарь')+' →</strong></button></div>';
+ box.append(el('breakdown'))
+}
+function comparisonBadges(optionsData){
+ for(const {h,j,x} of optionsData){
+  if(!x.valid||!x.room.full)continue;
+  const node=el('variants').querySelector('[data-h="'+h+'"][data-j="'+j+'"]');
+  const rivals=optionsData.filter(o=>o.j===j&&o.h!==h&&o.x.valid&&o.x.room.full).sort((a,b)=>a.x.total-b.x.total);
+  const target=rivals[0];let extra='';
+  if(target&&!provisional(data.rooms[h])&&!provisional(data.rooms[target.h])){
+   const diff=rnd(x.total-target.x.total);
+   extra='<span class="rank '+(diff<=0?'win':'')+'">'+(diff===0?'Столько же, сколько в зале '+letters[target.h]:(diff<0?'Дешевле':'Дороже')+' зала '+letters[target.h]+' на '+money(Math.abs(diff)))+'</span>';
+  }
+  node.querySelector('.mark').insertAdjacentHTML('beforebegin','<span class="venuePrice">Банкет · '+money(x.room.full)+'<br>'+money(x.room.person)+' на гостя</span>'+extra)
+ }
+}
+
+// A search filters the visible rows only. It never rewrites the estimate.
+let priorGroups=null;
+const searchBox=el('expenseFind');
+const textKey=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').trim();
+function filterCosts(){
+ const q=textKey(searchBox.value);
+ if(q&&!priorGroups)priorGroups=openGroups();
+ const found=new Set();let count=0;
+ data.items.forEach((t,i)=>{
+  const p=t.plus||{};
+  const matches=!q||textKey([t.name,groupName(data,t.g),p.person,p.phone,...(p.candidates||[]).flatMap(x=>[x.person,x.desc,x.phone])].join(' ')).includes(q);
+  el('line'+i).classList.toggle('filtered',!matches);
+  if(matches){found.add(t.g);count++}
+ });
+ groupsOf(data).forEach(({id})=>{
+  const group=el('gr'+id);
+  group.classList.toggle('filtered',!!q&&!found.has(id));
+  if(q)group.open=found.has(id);
+  else if(priorGroups)group.open=priorGroups.includes(id)
+ });
+ if(!q)priorGroups=null;
+ el('findCount').textContent=q?(count?'Найдено · '+count+' из '+data.items.length+'. Итоги по всей смете.':'Совпадений нет. Попробуйте другое название.'):'';
+ el('resetFind').hidden=!q
+}
+function resetSearch(){searchBox.value='';filterCosts()}
+searchBox.oninput=filterCosts;el('resetFind').onclick=()=>{resetSearch();searchBox.focus()};
+function compactRows(s,z){
+ s.items.forEach((t,i)=>{
+  const line=el('line'+i),a=z?.payments[i+1],bills=a?scheduleFor(a):[];
+  const bill=bills[0];
+  const pay=line.querySelector('[data-pay]');
+  pay.hidden=!bill||!z.valid;
+  pay.dataset.step=bill?.stepIndex??-1;
+  pay.textContent=bill?.stepIndex>=0?'Внести взнос':'Внести оплату';
+  const rest=!a?'Проверьте поля':a.left<0?'Проверьте взнос':!a.left?(a.paid?'Оплачено':a.gift?'В подарок':'Указать цену'):'Осталось '+money(a.left);
+  const title=el('compact'+i);
+  title.innerHTML='<span class="cName">'+esc(t.name||'Укажите название')+(t.plus?.person?'<small>'+esc(t.plus.person)+'</small>':'')+'</span>'+
+   '<span class="cAmount">'+(a?money(a.amt):'—')+(a?.paid?'<small>Внесено '+money(a.paid)+'</small>':'')+'</span>'+
+   '<span class="cDue '+(a?.left<0?'bad':'')+'">'+rest+(bill?.due?'<small class="'+(bill.due<todayISO()?'bad':'')+'">'+(bills.length>1?money(bill.left)+' · ':'')+dateString(bill.due)+'</small>':'')+'</span>'+
+   '<span class="editLabel">Изменить</span>';
+  title.setAttribute('aria-label',(readOnlyView()?'':'Изменить · ')+t.name+' · '+rest);title.disabled=readOnlyView();
+ });
+}
+function displayLine(i,open){
+ const line=el('line'+i);
+ line.classList.toggle('editing',open);
+ if(open){const input=el('x'+i+'name');input.focus();input.select()}
+ else el('compact'+i).focus({preventScroll:true})
+}
+const routeNames={top:'Обзор',parameters:'Параметры',sc:'Сравнение',halls:'Залы',costs:'Расходы',plan:'Платежи',guests:'Гости',analysis:'Анализ',help:'Помощь',view:'Настроить вид',more:'Ещё'};
+const routePaths={top:'M3 11 12 3 21 11 M5 10v11h14V10 M10 21v-7h4v7',parameters:'M4 5h16M4 12h16M4 19h16 M8 3v4m8 3v4m-6 3v4',sc:'M4 20V4h6v16z M14 20V9h6v11z',halls:'M2 19h20M4 16h16a8 8 0 0 0-16 0M12 8V5m-2 0h4',costs:'M20 9V6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h15V9H4M20 12h-6v4h6M5 6l11-3v3',plan:'M4 5h16v16H4z M4 10h16M8 3v4m8-4v4M9 15l2 2 4-4',more:'M5 12h.2M12 12h.2M19 12h.2',guests:'M3 21v-2a6 6 0 0 1 12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 4q6 3 0 7m1 3q5 1 4 7',analysis:'M3 3v18h18M8 16v-4m5 4V5m5 11V8',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17v.2',view:'M4 6h16M4 12h16M4 18h16M9 4v4m6 2v4m-6 2v4'};
+function routeButton(k){
+ return '<button data-go="'+k+'" title="'+routeNames[k]+'" aria-label="'+routeNames[k]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='more'?3.5:1.75)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+routePaths[k]+'"/></svg><span>'+routeNames[k]+'</span></button>'
+}
+function drawRoutes(){
+ el('railRoutes').innerHTML=['top','parameters',...userView.order,'guests','analysis','help','view'].map(routeButton).join('');
+ el('dock').innerHTML=['top','halls','costs','plan','more'].map(routeButton).join('');
+ showRoute()
+}
+function showRoute(){
+ const blocks=['parameters',...userView.order,'analysis','help'];
+ const current=blocks.find(k=>{const target=el(k),rect=target.getBoundingClientRect();return target.open&&rect.top<innerHeight*.44&&rect.bottom>100})||'top';
+ for(const b of document.querySelectorAll('#railRoutes button,#dock button')){
+  const active=b.dataset.go===current||b.dataset.go==='more'&&!['top','halls','costs','plan'].includes(current);
+  if(active)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current')
+ }
+}
+let routeFrame;
+function requestRoute(){if(!routeFrame)routeFrame=requestAnimationFrame(()=>{routeFrame=0;showRoute()})}
+window.addEventListener('scroll',requestRoute,{passive:true});
+document.addEventListener('toggle',requestRoute,true);
+el('foldRail').onclick=()=>{
+ const folded=document.body.classList.toggle('foldRail');
+ el('foldRail').setAttribute('aria-expanded',!folded);
+ el('foldRail').title=folded?'Развернуть меню':'Свернуть меню'
+};
+function goToBlock(k){
+ if(quick.open)quick.close();
+ if(k==='more'){
+  quickForm('Ещё','<div class="moreRoutes">'+['parameters','sc','guests','analysis','help','view'].map(routeButton).join('')+'</div><button type="button" class="main fastAdd">+ Добавить расход</button>','');
+ }else if(k==='guests'){if(!readOnlyView())openPlus('guests')}
+ else if(k==='view')el('viewButton').click();
+ else{
+  const target=el(k);
+  if(k!=='top')target.open=true;
+  (target.querySelector('summary')||target).focus({preventScroll:true});target.scrollIntoView({block:'start'})
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.go)goToBlock(d.go);
+ if(b.classList.contains('fastAdd')){if(quick.open)quick.close();addFast()}
+ if(d.pay!==undefined)openPayment(+d.pay,+d.step);
+ if(d.edit!==undefined&&!readOnlyView()){
+  const line=el('line'+d.edit),open=!line.classList.contains('editing');
+  const error=!open&&invalidFields().find(x=>line.contains(x));
+  if(error)scrollToInvalid(error);else displayLine(d.edit,open)
+ }
+});
+
 loadView();
 init(initial(true))
 personal.load();
