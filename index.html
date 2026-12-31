@@ -919,7 +919,7 @@ body:has(#quickBox[open]){overflow:hidden}
 @media(max-width:980px){
  .expenseLine .compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
  .compact .cName{grid-column:1/-1}
- .compact .editLabel{display:none}
+ .compact .editLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
 @media screen and (max-width:740px){
  #dock{display:grid;position:fixed;z-index:16;bottom:0;left:0;right:0;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -4px 18px #162b220b}
@@ -1350,7 +1350,7 @@ body.setupHome header{justify-content:center}
 <p>Нажмите на камеру. К залу можно добавить до пяти фото, к расходу — одно. Коснитесь миниатюры, чтобы заменить или удалить фото. В подробном PDF фото включены по умолчанию. Чтобы скачать отчёт без них, снимите галочку «Включить фотографии».</p>
 <p>Если галерея не открывается в мессенджере, попробуйте Chrome на Android или Safari на iPhone. В другом браузере может понадобиться новое приглашение. Поддержка HEIC зависит от браузера.</p></details>
 <details><summary>Как настроить вид и шаблоны?</summary>
-<p>Откройте ☰ → «Настроить вид», чтобы поменять порядок и цвета разделов. Для возврата нажмите «Сбросить» и «Сохранить вид».</p>
+<p>Откройте <a class="guideLink" data-guide="view" href="#viewDialog" aria-haspopup="dialog">«Настроить вид»</a> в меню ☰. Цвета и порядок разделов видны только вам в этом браузере. В общей смете каждый участник настраивает их сам. Для возврата нажмите «Сбросить» и «Сохранить вид».</p>
 <p>В «Шаблонах» сохраните оформление, названия категорий, статьи и способ расчёта. Основной шаблон применяется к новым сметам в этом браузере.</p></details></div></details>
 </div></aside>
 <footer>Личные сметы сохраняются в этом браузере в разделе «Мои сметы». Для резервной копии скачайте JSON.</footer>
@@ -2327,7 +2327,7 @@ el('help').addEventListener('click',e=>{
  const link=e.target.closest('a[data-guide]');if(!link)return;
  e.preventDefault();
  const key=link.dataset.guide;
- if(['parameters','halls','costs','plan'].includes(key))goToBlock(key);
+ if(['parameters','halls','costs','plan','view'].includes(key))goToBlock(key);
  else followGuide(key)
 });
 const actionSheet=el('fileOther'),wideFiles=matchMedia('(min-width:1200px)');
@@ -3034,8 +3034,13 @@ const personal=(()=>{
  async function remove(entry){
   if(!await ready())return;
   const current=entry.id===active?.id;
+  const localKeys=[];
   const next=await transaction(async(store,rows)=>{
    if(!rows.some(x=>x.id===entry.id&&x.rev===entry.rev))throw Error('missing');
+   const saved=await read(store.get(slot(entry.id)));
+   // Only the private keys of this estimate. Imports get their own IDs.
+   if(saved?.memoKey)localKeys.push('wc.extra.memo.'+saved.memoKey);
+   if(saved?.viewRef)localKeys.push(settingsKey+'.file'+saved.viewRef);
    const pointer=await read(store.get(head)),rest=rows.filter(x=>x.id!==entry.id);
    store.delete(slot(entry.id));store.put(rest,index);
    const other=rest.find(x=>x.id===pointer?.personalId)||rest[0];
@@ -3046,6 +3051,12 @@ const personal=(()=>{
     return {entry:other,state}
    }
   });
+  // Wait for the IndexedDB commit so a failed deletion keeps the note and view.
+  let cleanupFailed=false;
+  for(const key of localKeys){
+   try{localStorage.removeItem(key)}catch{cleanupFailed=true}
+  }
+  if(cleanupFailed)el('shelfAlert').textContent='Смета удалена. Браузер мог сохранить её личную заметку или настройки вида. Проверьте доступ к хранилищу.';
   if(current){
    if(next)show(next.entry,next.state);
    else{active=null;unsafe=false;backedUp=false;personalState('ok','');showHome()}
@@ -3128,7 +3139,7 @@ el('shelfRows').onclick=async e=>{
  const entry=shelfItems.find(x=>x.id===id);
  if(!entry)return;
  el('shelfAlert').removeAttribute('data-success');el('shelfAlert').textContent='';
- if(remove&&!confirm('Удалить «'+entry.title+'»'+(entry.day?' от '+dateString(entry.day):'')+' из этого браузера? Восстановить смету можно только из ранее скачанной копии JSON.'))return;
+ if(remove&&!confirm('Удалить «'+entry.title+'»'+(entry.day?' от '+dateString(entry.day):'')+'?\n\nСмета, личная заметка и настройки её вида удалятся из этого браузера. Шаблоны и другие сметы останутся.\n\nИз JSON можно вернуть расчёт, но не личную заметку.'))return;
  shelf.dataset.busy='1';el('shelfNew').disabled=el('shelfClose').disabled=true;
  try{
   if(remove){await personal.remove(entry);await refreshShelf()}
@@ -5885,7 +5896,8 @@ function compactRows(s,z){
    '<span class="cAmount">'+(a?money(a.amt):'—')+(a?.paid?'<small>Внесено '+money(a.paid)+'</small>':'')+'</span>'+
    '<span class="cDue '+(a?.left<0?'bad':'')+'">'+rest+(bill?.due?'<small class="'+(bill.due<todayISO()?'bad':'')+'">'+(bills.length>1?money(bill.left)+' · ':'')+dateString(bill.due)+'</small>':'')+'</span>'+
    '<span class="editLabel">Изменить</span>';
-  title.setAttribute('aria-label',(readOnlyView()?'':'Изменить · ')+t.name+' · '+rest);title.disabled=readOnlyView();
+  // The text of the button includes the price, payment, due date and action.
+  title.disabled=readOnlyView();
  });
 }
 function displayLine(i,open,newLine=false){
